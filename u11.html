@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U11 · Fine-Tuning II: Healthcare Applications｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Post-training</a>
+      <a href="#s2">2 RLHF</a>
+      <a href="#s3">3 PEFT</a>
+      <a href="#s4">4 Healthcare</a>
+      <a href="#s5">5 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 11 · Week 13 (5/18) · Finetuning Methods for LLMs 2</div>
+    <h1>Fine-Tuning II: Aligning Models &amp; Adapting Them to Healthcare</h1>
+    <p class="h1-zh">微調（二）：對齊模型，並讓它走進醫療</p>
+    <div class="bi">
+      <p class="en lead">A freshly pre-trained LLM is a brilliant text-continuer and nothing more. Ask it a question, and it might continue with another question. <b>Post-training</b> turns it into an assistant: instruction tuning teaches it to follow tasks, RLHF aligns it with human preferences — and <b>PEFT</b> makes domain adaptation affordable enough for a hospital's own GPU. Today we follow that pipeline all the way to Med-PaLM.</p>
+      <p class="zh">剛預訓練完的 LLM 只是個很會「接話」的模型：問它問題，它可能接著再問一句。<b>後訓練</b>把它變成助理：指令微調教它聽懂任務、RLHF 讓它對齊人類偏好——而 <b>PEFT</b> 把領域適配的成本降到醫院自己的 GPU 也負擔得起。今天沿著這條管線一路走到 Med-PaLM。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Instruction tuning 指令微調</span>
+      <span class="chip">RLHF &amp; alignment 對齊</span>
+      <span class="chip">PEFT / LoRA 參數高效微調</span>
+      <span class="chip">Medical LLMs 醫療模型</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | Also this week 本週同時: <b><a href="u12.html">U12 Evaluations &amp; Applications begins 評估與應用開講</a></b></p>
+  </section>
+
+  <!-- ============ 1 Post-training ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>From Text-Continuer to Assistant</h2><p class="h2-zh">從接話機器到助理</p></div></div>
+    <div class="bi">
+      <p class="en"><b>Instruction tuning (SFT)</b> is supervised fine-tuning on (instruction, input, output) triples — thousands of examples of tasks being followed. After it, the model generalizes to instructions it has never seen: that is the zero-shot ability you used since Unit 3. Instruction datasets come in three flavours: reformatted NLP tasks, daily-chat data, and synthetic (model-generated) data.</p>
+      <p class="zh"><b>指令微調（SFT）</b>是在（指令、輸入、輸出）三元組上做監督式微調——數千個「任務被完成」的示範。之後模型能泛化到沒見過的指令：這就是你從第三單元用到現在的零樣本能力。指令資料集有三種來源：改寫的 NLP 任務、日常對話資料、合成（模型生成）資料。</p>
+    </div>
+    <div class="bi">
+      <p class="en">But following instructions is not the same as being <em>good</em>. Alignment targets three H's:</p>
+      <p class="zh">但「聽懂指令」不等於「答得好」。對齊瞄準三個 H：</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>Helpful 有幫助</h4><ul><li>Actually solves the user's problem, asks when unclear.<span class="zh">真正解決問題，不清楚時會追問。</span></li></ul></div>
+      <div class="card"><h4>Honest 誠實</h4><ul><li>States uncertainty; doesn't fabricate — the anti-hallucination H.<span class="zh">表達不確定性、不捏造——對抗幻覺的那個 H。</span></li></ul></div>
+      <div class="card"><h4>Harmless 無害</h4><ul><li>Refuses dangerous requests; avoids toxic output.<span class="zh">拒絕危險請求、避免有害輸出。</span></li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ 2 RLHF ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>RLHF: Learning From Human Preferences</h2><p class="h2-zh">RLHF：從人類偏好中學習</p></div></div>
+    <div class="bi">
+      <p class="en">You cannot write a formula for "a good answer" — but humans can <em>compare</em> two answers. RLHF exploits that:</p>
+      <p class="zh">「好回答」寫不成公式——但人類會<em>比較</em>兩個回答。RLHF 利用的正是這一點：</p>
+    </div>
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🎯 The RLHF pipeline RLHF 管線</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="rl-prev">← Prev</button>
+          <span class="stepno" id="rl-no"></span>
+          <button class="btn primary" id="rl-next">Next →</button>
+          <button class="btn" id="rl-play">▶ Auto-play</button>
+          <button class="btn" id="rl-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="rl-msg"></div>
+      <div class="pdv-strip" id="rl-flow" style="margin-bottom:12px"></div>
+      <div class="inspect-note" id="rl-panel" style="min-height:120px"></div>
+    </div>
+    <div class="callout info"><span class="mark">Full circle<br>首尾呼應</span><span>
+      Remember Unit 2's table: traditional AI needs hand-designed numerical rewards. RLHF <em>learns</em> the reward from human comparisons — that learned reward model is what makes "be helpful" trainable at all.
+      <span class="zh">回想第二單元的表格：傳統 AI 需要人工設計數值獎勵。RLHF 從人類比較中<em>學出</em>獎勵——這個學來的獎勵模型，讓「要有幫助」變成可訓練的目標。</span>
+    </span></div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 3 PEFT ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>PEFT: Fine-Tuning Without the Supercomputer</h2><p class="h2-zh">PEFT：不用超級電腦的微調</p></div></div>
+    <div class="bi">
+      <p class="en">Full fine-tuning updates <em>every</em> parameter — for a 70B model that means hundreds of GB of GPU memory and a copy of the whole model per task. <b>Parameter-Efficient Fine-Tuning</b> freezes the base model and trains only small added pieces. The star is <b>LoRA</b> (Low-Rank Adaptation): inject tiny low-rank matrices beside the frozen weights and train just those — typically <b>&lt;1% of parameters</b> — for performance close to full fine-tuning.</p>
+      <p class="zh">全量微調要更新<em>每一個</em>參數——70B 模型意味著數百 GB 的 GPU 記憶體，而且每個任務都要存一份完整模型。<b>參數高效微調（PEFT）</b>凍結基礎模型，只訓練外掛的小零件。主角是 <b>LoRA</b>（低秩適配）：在凍結權重旁插入小小的低秩矩陣、只訓練它們——通常<b>不到 1% 的參數</b>——效果卻逼近全量微調。</p>
+    </div>
+    <div class="widget">
+      <div class="sim-title" style="margin-bottom:8px">⚖️ Full fine-tuning vs LoRA — a 70B model 全量微調 vs LoRA</div>
+      <div class="ctable-wrap">
+        <table class="ctable">
+          <thead><tr><th></th><th>Full fine-tuning 全量微調</th><th>LoRA (PEFT)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Trainable params 可訓練參數</b></td><td>70B (100%)</td><td>~0.1–1% (adapters only 只有外掛)</td></tr>
+            <tr><td><b>Hardware 硬體</b></td><td>Multi-GPU cluster 多卡叢集</td><td>A single high-end GPU 一張高階 GPU</td></tr>
+            <tr><td><b>Artifact per task 每任務產物</b></td><td>A full model copy (~140GB) 一份完整模型</td><td>A small adapter file (MBs) 一個小適配檔</td></tr>
+            <tr><td><b>Swap tasks 切換任務</b></td><td>Reload everything 整個重載</td><td>Swap adapters on one base model 同一底座換外掛</td></tr>
+            <tr><td><b>Quality 品質</b></td><td>Reference 基準</td><td>Close to full FT on most tasks 多數任務逼近全量</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">This economics is why a hospital IT department can realistically fine-tune: one self-hosted open model + one adapter per department. 這套經濟學讓醫院資訊室真的做得起微調：一個自架開源模型＋每科一個適配檔。</p>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 4 Healthcare ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Adapting LLMs to Medicine</h2><p class="h2-zh">讓 LLM 走進醫療</p></div></div>
+    <div class="bi">
+      <p class="en">The recipe from Unit 10's data curriculum, applied to medicine: take a strong general model, continue with medical instruction tuning. The landmark is <b>Med-PaLM</b> (Singhal et al., 2023): PaLM instruction-tuned toward medical question answering, evaluated against physician answers — the demonstration that domain alignment works, and the case study your U12 ethics reading (TREGAI) uses as its reporting example.</p>
+      <p class="zh">把第十單元「資料課表」的配方用到醫學上：拿一個強大的通用模型，接著做醫療指令微調。里程碑是 <b>Med-PaLM</b>（Singhal et al., 2023）：把 PaLM 朝醫療問答指令微調、與醫師答案對照評估——證明了領域對齊可行，也是第十二單元倫理閱讀（TREGAI）用來示範申報的案例。</p>
+    </div>
+
+    <h3>Fine-tune, RAG, or just prompt? The hospital decision <span class="zh">微調、RAG、還是提示就好？醫院的選擇題</span></h3>
+    <div class="bi">
+      <p class="en">Unit 2 introduced the three improvement paths. With PEFT now on the table, here is the decision as scenarios — click each:</p>
+      <p class="zh">第二單元介紹過三條改善路。現在你懂 PEFT 了，把決策變成情境題——逐一點開：</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+      <button class="filebox hc" data-note="<b>Scenario: cite current in-house SOPs 引用最新院內 SOP → RAG</b><br>Knowledge changes monthly and answers must cite sources. Fine-tuned knowledge goes stale the day the SOP updates; retrieval stays current.<span class='zh'>知識每月更新、回答必須附出處。微調進權重的知識在 SOP 改版當天就過期；檢索永遠是最新版。</span>"><span class="fb-code">→ RAG</span><span class="fb-name">SOP 問答機器人</span><span class="fb-en">fresh + citable</span></button>
+      <button class="filebox hc" data-note="<b>Scenario: department writing style 全科統一的病歷書寫風格 → PEFT fine-tune</b><br>Style and format are stable, pervasive behaviours — exactly what lives well in weights. Train a LoRA adapter on past (de-identified!) notes.<span class='zh'>風格與格式是穩定、無處不在的行為——最適合長在權重裡。用（去識別化的！）過往病歷訓練一個 LoRA 適配器。</span>"><span class="fb-code">→ PEFT</span><span class="fb-name">病歷風格助手</span><span class="fb-en">stable, pervasive behaviour</span></button>
+      <button class="filebox hc" data-note="<b>Scenario: one-off summarization task 一次性的摘要需求 → Prompt engineering</b><br>A good system prompt with format examples solves it today at zero training cost. Always try prompting before training anything.<span class='zh'>一個好的系統提示＋格式範例今天就能解決、訓練成本為零。任何訓練之前，先試提示工程。</span>"><span class="fb-code">→ Prompt</span><span class="fb-name">會議紀錄摘要</span><span class="fb-en">try this first 先試這個</span></button>
+      <button class="filebox hc" data-note="<b>Scenario: medical QA product 醫療問答產品 → All three, layered 三層並用</b><br>Med-PaLM-style instruction tuning for domain competence + RAG for current guidelines + careful prompting for safety framing. Real systems stack the paths.<span class='zh'>Med-PaLM 式指令微調給領域能力＋RAG 接最新指引＋提示工程做安全框架。真實系統是三條路疊著用的。</span>"><span class="fb-code">→ 全部</span><span class="fb-name">醫療問答產品</span><span class="fb-en">stack the paths</span></button>
+    </div>
+    <div class="filedetail" id="hc-note"><b>Click a scenario.</b> 點擊情境看該走哪條路、為什麼。</div>
+
+    <div class="callout"><span class="mark">Known limits<br>已知侷限</span><span>
+      Even fine-tuned medical LLMs inherit the survey's warning list: <b>hallucination</b>, <b>knowledge recency</b> (cutoff dates), <b>reasoning inconsistency</b>, and weak <b>numerical computation</b>. Mitigations exist — RAG grounding, self-consistency, tool use — but none removes the need for professional review. That thought carries us into Unit 12.
+      <span class="zh">即使微調過的醫療 LLM，也繼承綜述點名的弱點：<b>幻覺</b>、<b>知識時效</b>（斷點）、<b>推理不一致</b>、<b>數值計算</b>不可靠。緩解手段都有——RAG 錨定、自我一致性、工具呼叫——但沒有一項能取代專業審核。這個念頭正好接到第十二單元。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 5 Quiz ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u10.html"><span class="dir">← Previous · Unit 10</span>LLM Foundations 大型語言模型原理（一）</a>
+    <a href="u12.html"><span class="dir">Next · Unit 12 →</span>Evaluation, Ethics &amp; Law 評估、倫理與法律</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- RLHF stepper ---- */
+  (function(){
+    const NODES = ["SFT 指令微調","Compare 人類比較","Reward model 獎勵模型","RL 強化學習"];
+    const flow = document.getElementById("rl-flow");
+    flow.innerHTML = NODES.map((n,i)=>'<div class="pdv-cell" id="rlc'+i+'" style="min-width:120px"><span class="nm">'+n+'</span></div>').join("");
+    makeStepper({
+      steps:[
+        {hi:0, msg:"<b>Stage 0 · Start from an instruction-tuned model.</b><span class='zh'>起點：先有一個會聽指令的 SFT 模型。</span>",
+         panel:"SFT gives task-following; RLHF will add judgment about which answers humans actually prefer.<span class='zh'>SFT 給了「會做事」；RLHF 要補上「做得讓人滿意」的判斷。</span>"},
+        {hi:1, msg:"<b>Stage 1 · Collect human preferences.</b> The model produces several answers; humans rank them.<span class='zh'>收集人類偏好：模型對同一提示產生多個回答，由人類排序。</span>",
+         panel:"Prompt: “Explain my lab report.” Answer A is accurate but cold; B is warm and accurate; C is warm but wrong. Human ranks: B &gt; A &gt; C.<span class='zh'>提示：「解釋我的檢驗報告」。A 正確但冰冷；B 溫暖且正確；C 溫暖但錯誤。人類排序：B＞A＞C。</span>"},
+        {hi:2, msg:"<b>Stage 2 · Train a reward model.</b> A separate model learns to score answers like the humans did.<span class='zh'>訓練獎勵模型：另一個模型學會像人類那樣為回答打分。</span>",
+         panel:"Thousands of rankings compress into one scoring function — the 'taste' of the human raters, now automated and infinitely patient.<span class='zh'>數千筆排序濃縮成一個評分函數——人類評審的「品味」被自動化，而且永不疲倦。</span>"},
+        {hi:3, msg:"<b>Stage 3 · Reinforcement learning.</b> The LLM is optimized to maximize the reward model's score.<span class='zh'>強化學習：優化 LLM，讓獎勵模型給出的分數最大化。</span>",
+         panel:"The model explores answers, the reward model scores them, and the policy shifts toward helpful-honest-harmless — with constraints keeping it from drifting too far from the SFT base.<span class='zh'>模型嘗試回答、獎勵模型評分，行為逐步偏向 3H——並以約束防止離 SFT 底座太遠。</span>"}
+      ],
+      render(s){
+        document.getElementById("rl-msg").innerHTML = '<span>'+s.msg+'</span>';
+        document.getElementById("rl-panel").innerHTML = s.panel;
+        NODES.forEach((_,i)=>document.getElementById("rlc"+i).classList.toggle("hi", i===s.hi));
+      },
+      prev:"rl-prev", next:"rl-next", play:"rl-play", reset:"rl-reset", no:"rl-no"
+    });
+  })();
+
+  initPicker(".filebox.hc", "hc-note");
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"Why does RLHF train a reward MODEL instead of letting humans score every answer during RL?",
+    zh:"為什麼 RLHF 要訓練一個「獎勵模型」，而不是讓人類在強化學習中直接為每個回答打分？",
+    opts:["Humans are biased 人類有偏見",
+          "RL needs millions of scores — humans can't scale, so their preferences are distilled into a model 強化學習需要數百萬次評分——人力不可能，因此把偏好蒸餾成模型",
+          "Reward models are more honest 獎勵模型更誠實"],
+    ans:1,
+    exp_en:"A few thousand human rankings train the reward model once; it then supplies unlimited scores during RL.",
+    exp_zh:"數千筆人類排序訓練一次獎勵模型；之後它在強化學習中提供無限次評分。"
+  });
+  initCheckpoint("cp2", {
+    en:"Your hospital wants five departments, each with its own tuned assistant, on ONE self-hosted 70B model. PEFT makes this feasible because…",
+    zh:"醫院想在「一個」自架 70B 模型上，讓五個科各有客製助理。PEFT 讓這可行，因為……",
+    opts:["it makes the model smaller 它讓模型變小",
+          "each department is just a small adapter file swapped onto the same frozen base 每科只是一個小適配檔，掛在同一個凍結底座上切換",
+          "it removes the need for GPUs 不再需要 GPU"],
+    ans:1,
+    exp_en:"One base model + five MB-scale LoRA adapters, hot-swappable — versus five full 140GB model copies with full fine-tuning.",
+    exp_zh:"一個底座＋五個 MB 級 LoRA 適配檔隨插隨用——對比全量微調要存五份 140GB 的完整模型。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"Instruction tuning (SFT) trains on…",
+      zh:"指令微調（SFT）的訓練資料是……",
+      opts:["raw web text 原始網頁文本",
+            "(instruction, input, output) demonstrations （指令、輸入、輸出）示範三元組",
+            "human preference rankings 人類偏好排序"],
+      ans:1,
+      exp_en:"Demonstrations of tasks being followed. Preference rankings belong to the next stage — RLHF.",
+      exp_zh:"是「任務被完成」的示範。偏好排序屬於下一階段的 RLHF。"
+    },
+    {
+      en:"Which of the 3H alignment goals most directly targets hallucination?",
+      zh:"3H 對齊目標中，哪個最直接對付幻覺？",
+      opts:["Helpful 有幫助","Honest — state uncertainty, don't fabricate 誠實——表達不確定、不捏造","Harmless 無害"],
+      ans:1,
+      exp_en:"Honesty means admitting ignorance instead of inventing — the alignment-level counterpart of Unit 1's hallucination fixes.",
+      exp_zh:"誠實＝承認不知道而非編造——是第一單元幻覺對策在對齊層的版本。"
+    },
+    {
+      en:"LoRA reduces fine-tuning cost by…",
+      zh:"LoRA 降低微調成本的方式是……",
+      opts:["deleting model layers 刪除模型層",
+            "freezing the base model and training small low-rank matrices beside it 凍結底座、只訓練旁掛的小型低秩矩陣",
+            "training on less data 用更少資料"],
+      ans:1,
+      exp_en:"Typically under 1% of parameters train; the artifact is a small adapter, not a new model copy.",
+      exp_zh:"通常訓練不到 1% 的參數；產物是小適配檔，不是一份新模型。"
+    },
+    {
+      en:"Med-PaLM was built by…",
+      zh:"Med-PaLM 是怎麼來的？",
+      opts:["training a new model from scratch on PubMed 用 PubMed 從零訓練新模型",
+            "instruction-tuning a strong general model (PaLM) toward medical QA 把強大的通用模型（PaLM）朝醫療問答指令微調",
+            "prompt engineering alone 純提示工程"],
+      ans:1,
+      exp_en:"General first, specialty second — the data-curriculum pattern; evaluated against physician answers.",
+      exp_zh:"先通才後專科——資料課表模式；並與醫師答案對照評估。"
+    },
+    {
+      en:"A chatbot must always reflect THIS month's clinical guidelines with citations. Fine-tuning alone is wrong because…",
+      zh:"聊天機器人必須永遠反映「本月」臨床指引並附引用。單靠微調不對，因為……",
+      opts:["fine-tuning is illegal in hospitals 醫院禁止微調",
+            "weights bake in knowledge that goes stale and can't cite sources — use RAG for freshness 權重裡的知識會過期又無法附出處——時效性需求該用 RAG",
+            "fine-tuned models are slower 微調後較慢"],
+      ans:1,
+      exp_en:"Stable behaviours → weights; fresh, citable knowledge → retrieval. Real products stack both.",
+      exp_zh:"穩定行為放權重；新鮮可引用的知識靠檢索。真實產品兩者疊用。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U12 · Evaluation, Healthcare Ethics &amp; Law｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Evaluation</a>
+      <a href="#s2">2 AI 醫材</a>
+      <a href="#s3">3 紅黃綠燈</a>
+      <a href="#s4">4 Risks &amp; Cases</a>
+      <a href="#s5">5 Law 法規</a>
+      <a href="#s6">6 Practice</a>
+      <a href="#s7">7 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 12 · Weeks 13–14 (5/18 &amp; 5/25) · Evaluations and Applications · Project due 5/25 專題繳交</div>
+    <h1>Evaluation, Healthcare Applications, Ethics &amp; Law</h1>
+    <p class="h1-zh">評估、醫療應用與倫理法律</p>
+    <div class="bi">
+      <p class="en lead">The course's final question is not "what can GenAI do?" but "how do we know it's good enough — and use it without hurting anyone?" This unit covers how LLMs are evaluated, why your phone's ChatGPT is not a medical device, where GenAI belongs in a hospital (and where it doesn't), six risks with five real-world cases, Taiwan's legal map, and the habits of responsible use.</p>
+      <p class="zh">課程最後的問題不是「GenAI 能做什麼」，而是「我們怎麼知道它夠好——又怎麼用得不傷人？」本單元涵蓋：LLM 如何被評估、為什麼你手機上的 ChatGPT 不是醫療器材、GenAI 在醫院裡該待在哪（不該待在哪）、六大風險與五個真實案例、台灣法規地圖，以及負責任使用的習慣。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">LLM evaluation 評估方法</span>
+      <span class="chip">GenAI vs AI 醫材</span>
+      <span class="chip">Red-yellow-green 紅黃綠燈</span>
+      <span class="chip">6 risks · 5 cases 六風險五案例</span>
+      <span class="chip">Taiwan law 台灣法規</span>
+    </div>
+    <p class="meta">Time: <b>2 sessions</b> | In-class case discussion counts toward <b>Participation 14% 個案討論計入課堂參與</b></p>
+  </section>
+
+  <!-- ============ 1 Evaluation ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>How Do We Know a Model Is Good?</h2><p class="h2-zh">怎麼知道模型夠好？</p></div></div>
+    <div class="bi">
+      <p class="en">Three families of benchmarks dominate: <b>MMLU</b> (multi-subject knowledge, 57 fields including medicine), <b>BIG-bench</b> (crowd-sourced hard tasks; BBH is its hardest subset), and <b>HELM</b> (holistic evaluation across accuracy, robustness, fairness, and more). Metrics match the task: accuracy and F1 for classification, pass@k for code, perplexity for language modeling. But numbers come from one of three evaluation approaches, each with trade-offs:</p>
+      <p class="zh">三大基準家族：<b>MMLU</b>（57 個學科的知識測驗，含醫學）、<b>BIG-bench</b>（群眾外包的困難任務，BBH 是最難子集）、<b>HELM</b>（涵蓋準確、穩健、公平等面向的全人評估）。指標依任務而定：分類看 accuracy／F1、程式看 pass@k、語言建模看 perplexity。但這些數字來自三種評估取徑，各有代價：</p>
+    </div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Approach 取徑</th><th>Pros 優點</th><th>Cons 缺點</th></tr></thead>
+        <tbody>
+          <tr><td><b>Benchmark-based 基準測驗</b></td><td>Cheap, reproducible, comparable 便宜、可重現、可比較</td><td>Test-set contamination; teaching to the test 考題可能混入訓練資料；為考試而學</td></tr>
+          <tr><td><b>Human-based 人類評估</b></td><td>Judges what actually matters to users 評的是使用者真正在乎的</td><td>Expensive, slow, inconsistent between raters 昂貴、慢、評審間不一致</td></tr>
+          <tr><td><b>Model-based 模型評估</b></td><td>Scales like a benchmark, flexible like a human 有基準的規模、近似人類的彈性</td><td>Judge model has its own biases and blind spots 裁判模型自己也有偏見與盲點</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="mark">Clinic ≠ leaderboard<br>診間不是排行榜</span><span>
+      A model acing MMLU's medicine section has NOT been validated on your patients, your language, your workflows. Benchmark scores are entry tickets, not clinical evidence — which is exactly why regulators ask for more (§2).
+      <span class="zh">在 MMLU 醫學題拿高分的模型，並沒有在你的病人、你的語言、你的流程上被驗證過。基準分數是入場券，不是臨床證據——這正是監管機關要求更多的原因（§2）。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 2 GenAI vs medical AI ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>GenAI vs. Regulated Medical AI</h2><p class="h2-zh">生成式 AI 與受監管的醫療 AI</p></div></div>
+    <div class="bi">
+      <p class="en">One sentence to understand an LLM: it is a supremely powerful <b>text-continuation machine</b> — given the preceding text, it produces the statistically most likely continuation. Its goal is "sounds right", not "is right". In medicine the most dangerous error is not the absurd one but the <em>professionally-fluent wrong one</em> — precisely what GenAI produces best.</p>
+      <p class="zh">一句話懂 LLM：它是一台超級強大的<b>「文字接龍機」</b>——給它前文，它接出統計上最可能的下一段話。它的目標是「聽起來合理」，不是「正確」。在醫療，最危險的錯不是明顯荒謬的錯，而是<em>「聽起來非常專業、但其實是錯」</em>的錯——這正是 GenAI 最擅長製造的。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>CADe 電腦輔助偵測</h4>
+        <ul><li>Finds and <b>marks lesion locations</b> — e.g. flagging suspected lung nodules on chest CT. Keyword: find it, mark it.<span class="zh">自動抓出可疑病變並<b>標記位置</b>——如胸部 CT 標出疑似肺結節。重點：找出來、標位置。</span></li></ul>
+      </div>
+      <div class="card"><h4>CADx 電腦輔助診斷</h4>
+        <ul><li><b>Quantitative</b> outputs: values, risk scores, diagnostic options. More quantitative than CADe.<span class="zh">以<b>定量數據</b>呈現：數值、風險評估、診斷選項。比 CADe 更強調定量。</span></li></ul>
+      </div>
+      <div class="card"><h4>CAT 電腦輔助檢傷</h4>
+        <ul><li>Rapid screening for triage — e.g. brain-hemorrhage detection to fast-track ER cases. Keyword: buy time.<span class="zh">特定症狀快速篩檢協助分流——如腦出血偵測幫急診搶時間。重點：快速分流。</span></li></ul>
+      </div>
+    </div>
+    <div class="bi">
+      <p class="en">These are <b>medical devices</b>: task-specific, clinically validated, and requiring <b>TFDA registration</b> (查驗登記). The one-sentence rule from the CADe/CADx technical guideline (updated 2025/8): <em>any software claiming to detect lesions or provide diagnosis/risk assessment is a medical device and must be registered</em>. The guideline itself is soft law — it tells vendors how to prepare data-quality, performance-validation, and algorithm-change (PCCP) documentation.</p>
+      <p class="zh">這些是<b>醫療器材</b>：任務專一、經臨床驗證、須 <b>TFDA 查驗登記</b>。CADe/CADx 技術指引（2025/8 修正，FDA器字第1141617758號）的一句話原則：<em>只要軟體宣稱能「偵測病灶」或「給出診斷／風險評估」，就屬醫療器材、須查驗登記</em>。指引本身是 soft law——告訴業者如何準備資料品質、性能驗證與演算法變更管理（PCCP）文件。</p>
+    </div>
+    <div class="callout"><span class="mark">Be very clear<br>一定要分清楚</span><span>
+      Your phone's ChatGPT is <b>not a medical device</b>: no clinical performance validation, no TFDA registration, not governed by the Medical Devices Act — and its own developer warns against high-risk use. Legitimate AI medical devices are a separate, regulated category. This is why general GenAI cannot serve as a basis for clinical diagnosis.
+      <span class="zh">你手機上的 ChatGPT <b>不是醫療器材</b>：未經臨床效能驗證、沒有查驗登記、不在《醫療器材管理法》管理之列——開發商自己也明示不應用於高風險場域。合法 AI 醫材是另一個受監管的類別。這就是通用 GenAI 不能當臨床診斷依據的原因。</span>
+    </span></div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 3 Traffic light ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Four Application Zones: the Traffic Light</h2><p class="h2-zh">四大應用場域：紅黃綠燈</p></div></div>
+    <div class="bi">
+      <p class="en">Hospitals see GenAI in four zones, from low to high risk: ① administration &amp; documents 🟢 (encouraged — no identifiable data, human final check), ② clinical documentation support 🟡 (ambient scribes, discharge summaries — a draft is always just a draft), ③ clinical decision support 🔴 (most caution — general GenAI invents drug names and doses; use registered tools), ④ patient-facing education 🟡 (patients will ask AI anyway — guide them). Test yourself:</p>
+      <p class="zh">醫院裡的 GenAI 分四個場域、風險由低到高：① 行政文書 🟢（鼓勵——不放可識別個資＋人工最終把關）、② 臨床文件輔助 🟡（環境臨床紀錄、出院摘要——草稿永遠只是草稿）、③ 臨床決策輔助 🔴（最謹慎——通用 GenAI 會杜撰藥名劑量；請用查驗登記工具）、④ 病人端衛教 🟡（病人反正會去問 AI——重點是引導）。測測你的判斷：</p>
+    </div>
+
+    <div class="widget" id="tl-widget">
+      <div class="sim-title" style="margin-bottom:4px">🚦 Traffic-light judgment 紅黃綠燈判斷</div>
+      <p class="q-text" id="tl-q" style="margin:8px 0 2px"></p>
+      <p class="q-zh" id="tl-qzh" style="margin:0 0 10px"></p>
+      <div class="widget-row">
+        <button class="btn tlb" data-a="G">🟢 Green 鼓勵</button>
+        <button class="btn tlb" data-a="Y">🟡 Yellow 須查核</button>
+        <button class="btn tlb" data-a="R">🔴 Red 禁止</button>
+      </div>
+      <div class="inspect-note" id="tl-fb" style="min-height:70px;margin-top:10px"><b>Pick a light for each scenario.</b> 為每個情境選一個燈。</div>
+      <p class="note" id="tl-progress"></p>
+    </div>
+  </section>
+
+  <!-- ============ 4 Risks & cases ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Six Risks, Five Real Cases</h2><p class="h2-zh">六大風險、五個真實案例</p></div></div>
+    <div class="cards2">
+      <div class="card"><h4>① Hallucination 幻覺</h4><ul><li>Confidently generates wrong or fabricated content — AI never says "I don't know"; it makes something up.<span class="zh">自信地產生錯誤或虛構內容——AI 不說「不知道」，它會「編一個」。</span></li></ul></div>
+      <div class="card"><h4>② Bias 偏差</h4><ul><li>Learns and amplifies the inequalities in its data — in medicine, bias decides who gets care.<span class="zh">把資料裡的不平等學起來、放大化——在醫療，偏差直接決定誰被救、誰被漏掉。</span></li></ul></div>
+      <div class="card"><h4>③ Privacy 隱私</h4><ul><li>Data pasted into public AI leaves your control; health records are top-tier protected data.<span class="zh">貼進公開 AI 的資料就離開掌控；病歷是保護最嚴的特種個資。</span></li></ul></div>
+      <div class="card"><h4>④ Autonomy 自主</h4><ul><li>Patients have the right to know AI participated in their care — informed consent must grow with AI's role.<span class="zh">病人有權知道 AI 參與照護——AI 越深入，知情同意範圍越要擴大。</span></li></ul></div>
+      <div class="card"><h4>⑤ Accountability 問責</h4><ul><li>"The AI said so" is no legal shield — responsibility stays with the practitioner.<span class="zh">「AI 說的」不能免責——責任在執行的醫事人員。</span></li></ul></div>
+      <div class="card"><h4>⑥ Over-reliance 過度依賴</h4><ul><li>Automation bias: AI is right so often that we stop checking — judgment atrophies.<span class="zh">自動化偏誤：AI 大多時候都對，我們慢慢不再查核——判斷力退化。</span></li></ul></div>
+    </div>
+
+    <h3>The case files <span class="zh">案例檔案</span></h3>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Case 1 · 風險①</span> Whisper's hallucinated transcripts (Nabla) 語音轉錄的幻覺</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">OpenAI's Whisper, embedded in the medical transcription product Nabla (30,000+ clinicians, ~40 health systems, ~7 million visits), was found to invent sentences never spoken — including a nonexistent drug, "hyperactivated antibiotics". Worse: the product auto-deleted original recordings for data safety, leaving no way to verify afterwards. Researchers found hallucinations in 8 of 10 sampled files (academic study: 187 of 13,140 segments, ~1%). OpenAI itself warns Whisper should not be used in high-risk decision domains.</p>
+        <p class="zh">OpenAI 的 Whisper 被整合進醫療轉錄產品 Nabla（逾 3 萬名臨床人員、約 40 個醫療系統、約 700 萬次門診），研究發現它會憑空生成沒說過的句子——包括杜撰不存在的藥「hyperactivated antibiotics」。更糟的是產品為資料安全自動刪除原始錄音，事後無從比對。研究者在 10 段音檔中的 8 段發現幻覺（學術研究：13,140 段中 187 段，約 1%）。OpenAI 自己也警告 Whisper 不應用於高風險決策場域。</p></div>
+        <div class="callout info"><span class="mark">討論題</span><span>If your hospital adopts ambient clinical documentation, what non-negotiable conditions would you set? 若院內要導入環境臨床紀錄，你會設下哪些「不可妥協」的條件？</span></div>
+        <p class="note">Sources 出處: AP investigation (Burke &amp; Schellmann, 2024/10); Koenecke et al., “Careless Whisper”, ACM FAccT 2024.</p>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Case 2 · 風險①</span> Fabricated case law — Mata v. Avianca 杜撰判例</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">A US lawyer cited six precedents supplied by ChatGPT in a court filing — all six were fabricated. When the lawyer asked ChatGPT whether they were real, it insisted they could be found on Westlaw and LexisNexis. The court fined him US$5,000. Transposed to medicine: the same mechanism "cites" nonexistent clinical guidelines, invents doses, fabricates study conclusions — in perfectly formatted, highly credible prose.</p>
+        <p class="zh">美國律師在法院文件中引用 ChatGPT 提供的六件判例——全數為 AI 杜撰。律師反問是否為真時，它仍堅稱可在 Westlaw 與 LexisNexis 查到。法院裁罰 5,000 美元。換到醫療：同樣機制會「引用」不存在的臨床指引、編造劑量、虛構研究結論——而且格式工整、極為可信。</p></div>
+        <div class="callout info"><span class="mark">討論題</span><span>Can you think of a scenario where an AI-invented dose "sounds just right" — and is therefore most dangerous? 你能想到一個情境，AI 杜撰的劑量「剛好聽起來合理」而最危險嗎？</span></div>
+        <p class="note">Source 出處: Mata v. Avianca, Inc., 678 F.Supp.3d 443 (S.D.N.Y. 2023), Judge P. Kevin Castel, 2023/6/22.</p>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Case 3 · 風險②</span> Racial bias in a health-risk algorithm (Optum) 演算法種族偏差</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">A US health-risk algorithm affecting tens of millions (Optum Impact Pro) was shown in <em>Science</em> to carry systematic racial bias. Root cause: using <b>past medical spending</b> as a proxy for health need. Disadvantaged groups see doctors less and spend less → the algorithm reads them as healthier → they get less referral to extra care. Fixing the bias raised the share of Black patients receiving additional care from 17.7% to 46.5%. The AI had learned "unequal access" as "better health".</p>
+        <p class="zh">一套影響上千萬人的美國健康風險演算法（Optum Impact Pro）被《Science》研究揭露存在系統性種族偏差。根源：用<b>過去醫療花費</b>當健康需求的代理指標。弱勢族群就醫少、花費低 → 被誤判為較健康 → 更難被轉介加強照護。修正偏差後，獲得額外照護的黑人病患比例從 17.7% 升到 46.5%。AI 把「就醫不平等」學成了「比較健康」。</p></div>
+        <div class="callout info"><span class="mark">討論題</span><span>What biases of our own might hide in a model trained on Taiwan's NHI data? 用台灣健保資料訓練的模型，可能藏著哪些我們自己的偏差？</span></div>
+        <p class="note">Source 出處: Obermeyer Z, et al. Science. 2019;366(6464):447–453. DOI:10.1126/science.aax2342.</p>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Case 4 · 風險③</span> Pasting confidential data into public AI (Samsung) 資料外洩</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">In 2023 Samsung engineers pasted confidential source code into ChatGPT. Within <b>20 days</b> of opening access (3/11), at least three leaks occurred (source code, defect-detection code, meeting transcripts); the company then banned generative AI entirely. Hospital version: pasting a progress note with name and chart number into public AI to rush a discharge summary. Health records are "special category" personal data — once on an external server, retrieval or deletion is practically impossible, and the act may constitute unlawful data processing.</p>
+        <p class="zh">2023 年三星工程師把機密原始碼貼進 ChatGPT。開放使用（3/11）後 <b>20 天</b>內至少發生三起外洩（原始碼、缺陷檢測程式碼、會議轉錄），公司隨即全面禁用生成式 AI。醫院版本：為趕出院摘要，把含姓名、病歷號的病程整段貼進公開 AI。病歷屬個資法「特種個人資料」——資料一到外部伺服器就難以取回或刪除，可能構成違法個資處理。</p></div>
+        <div class="callout info"><span class="mark">討論題</span><span>What counts as REAL de-identification? Is masking the name enough? 怎樣才算「真正」去識別化？只把名字遮掉夠不夠？</span></div>
+        <p class="note">Sources 出處: Bloomberg (Gurman, 2023/5/2); confirmed by CNBC, Fortune.</p>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Case 5 · 平衡觀點</span> Ambient clinical documentation — the positive evidence 正面證據</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">Balance matters: objective-EHR studies show AI documentation tools genuinely cut documentation time — Duggan et al. report 20.4% less time per visit (10.3 → 8.2 minutes); an RCT found ~2.5 fewer after-hours documentation hours weekly and reduced burnout. NEJM AI (Atrium/Wake Forest) found 24% faster drafting and 11.3 more patients seen daily, though organization-level metrics didn't uniformly improve. With human verification, traceability, and informed consent in place, the benefits are real.</p>
+        <p class="zh">平衡很重要：使用客觀 EHR 資料的研究顯示 AI 文件工具真的省時——Duggan 等人：每次門診紀錄時間下降 20.4%（10.3 → 8.2 分鐘）；RCT 顯示每週減少約 2.5 小時下班後文書並降低倦怠。NEJM AI（Atrium／Wake Forest）：草擬時間少 24%、每日可多看 11.3 位病人，但組織層級指標未一致改善。在「人工查核、可回溯、知情同意」三者到位時，效益是真實的。</p></div>
+        <div class="callout info"><span class="mark">討論題</span><span>If the benefits are this clear, what three preconditions should we require before approving deployment? 如果效益這麼明確，我們應該設下哪三個前提才放行？</span></div>
+        <p class="note">Sources 出處: narrative review (Cardiovasc Diagn Ther, 2026); NEJM AI (Atrium Health/Wake Forest).</p>
+      </div>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 5 Law ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Taiwan's Legal &amp; Regulatory Map</h2><p class="h2-zh">台灣法律與監管地圖</p></div></div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Law 法規</th><th>Authority 主管機關</th><th>Governs 管什麼</th><th>Key point for hospitals 對醫院的關鍵</th></tr></thead>
+        <tbody>
+          <tr><td><b>人工智慧基本法 AI Basic Act</b></td><td>國科會 NSTC</td><td>AI governance framework 治理框架法</td><td>Effective 2026/1/14; MOHW sector rules within 2 years 施行；衛福部 2 年內訂作用法</td></tr>
+          <tr><td><b>醫療器材管理法＋TFDA 指引</b></td><td>衛福部 TFDA</td><td>SaMD / AI medical devices AI 醫材</td><td>Diagnostic claims require registration 宣稱診療功能須查驗登記</td></tr>
+          <tr><td><b>個人資料保護法 PDPA</b></td><td>個資主管機關</td><td>Personal data 個資保護</td><td>Health records = special category data 病歷＝特種個資，保護最嚴</td></tr>
+          <tr><td><b>醫療法／醫師法</b></td><td>衛福部 MOHW</td><td>Medical practice &amp; liability 醫療行為與責任</td><td>AI never transfers liability 責任在醫事人員，AI 不轉移責任</td></tr>
+          <tr><td><b>通訊診察治療辦法</b></td><td>衛福部 MOHW</td><td>Telemedicine 遠距醫療（2024 修正）</td><td>AI-integrated telehealth must comply too AI 整合遠距須一併符合</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">深入</span> AI Basic Act — principles &amp; the countdown clock 人工智慧基本法：七原則與施行時鐘</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">A principles-based framework law (unlike the EU AI Act, it imposes no immediate obligations on the private sector). Seven principles: sustainability &amp; well-being, human autonomy, privacy &amp; data governance, security &amp; safety, transparency &amp; explainability, fairness &amp; non-discrimination, accountability. The Ministry of Digital Affairs is preparing an AI risk-classification framework (expected 2026 Q1).</p>
+        <p class="zh">原則導向的框架法（不同於歐盟 AI Act，未對民間立即課予義務）。七大原則：永續發展與福祉、人類自主、隱私保護與資料治理、資安與安全、透明與可解釋、公平與不歧視、問責。數位發展部推動「AI 風險分類框架」（預計 2026 Q1）。</p></div>
+        <ul class="bl">
+          <li><b>+6 months</b>: government completes risk assessment of existing AI use. <span class="zh">6 個月內：政府完成既有 AI 使用之風險評估。</span></li>
+          <li><b>+12 months</b>: usage rules and internal controls established. <span class="zh">12 個月內：訂使用規範與內控機制。</span></li>
+          <li><b>+24 months</b>: each ministry (incl. MOHW) reviews and amends its sector laws. <span class="zh">24 個月內：各部會（含衛福部）檢討修正主管法規。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">深入</span> Medical Devices Act + TFDA — the registration red line 醫材法：查驗登記紅線</button>
+      <div class="acc-b">
+        <ul class="bl">
+          <li>Software claiming diagnosis/treatment = medical device → TFDA registration required. <span class="zh">宣稱可診斷／治療的軟體＝醫療器材，須查驗登記。</span></li>
+          <li>Guidelines in place: AI/ML SaMD, CADe/CADx (updated 2025/8), cybersecurity, and PCCP (pre-determined change control plans for evolving algorithms). <span class="zh">指引到位：AI/ML SaMD、CADe/CADx（2025/8 更新）、資安、預變更控制計畫（PCCP）。</span></li>
+          <li>MOHW's three centers: Responsible AI Implementation / Clinical AI Validation / AI Impact Research. <span class="zh">衛福部三大中心：負責任 AI 執行中心、臨床 AI 取證驗證中心、AI 影響性研究中心。</span></li>
+          <li>2023: first NHI reimbursement of an AI medical device (anesthesia high-risk surgical monitoring). <span class="zh">2023 年底健保首度給付 AI 醫材（麻醉高風險手術病人監測）。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">補充</span> TREGAI — reporting ethics in GenAI research 研究倫理申報清單</button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">From the academic side (course supplementary reading): <b>TREGAI</b> — Transparent Reporting of Ethics for Generative AI — is a checklist for research papers using GenAI in health, demonstrated on the Med-PaLM study (Singhal et al., 2023). If your term project becomes a paper, this is the reporting standard to know.</p>
+        <p class="zh">學術端補充（課程延伸閱讀）：<b>TREGAI</b>——生成式 AI 倫理透明申報清單——供健康領域 GenAI 研究論文使用，並以 Med-PaLM 研究（Singhal et al., 2023）示範填寫。若你的期末專題要寫成論文，這是該認識的申報標準。</p></div>
+      </div>
+    </div>
+    <div class="callout"><span class="mark">Two red lines<br>兩條紅線</span><span>
+      🔒 <b>PDPA</b>: identifiable patient data into public AI = high-risk unlawful processing. Principle: de-identify + closed, approved in-hospital environments. ⚖️ <b>Medical/Physicians Acts</b>: the tool doesn't go to court — the person using it does. “The AI told me” is not a shield.
+      <span class="zh">🔒 <b>個資法</b>：可識別病人資料貼進公開 AI＝高風險違法個資處理。原則：去識別化＋院內封閉核可環境。⚖️ <b>醫療法／醫師法</b>：工具不會上法庭，用工具的人會。「AI 跟我說的」不是擋箭牌。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 6 Practice ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Practice: Five Questions, Three Actions, One Principle</h2><p class="h2-zh">實務：五問、三行動、一個原則</p></div></div>
+    <div class="bi">
+      <p class="en">Before using AI on anything work-related, walk the five questions — check each one you have honestly cleared:</p>
+      <p class="zh">用 AI 處理任何工作之前，先走一遍五個問題——誠實通過一項就勾一項：</p>
+    </div>
+    <div class="widget" id="fiveq">
+      <div id="fq-list"></div>
+      <p class="note" id="fq-note"></p>
+    </div>
+
+    <h3>Three actions for managers <span class="zh">給管理者的三個行動</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>1 · Inventory 盤點</h4><ul><li>Find out what AI tools units actually use — usually more than you think.<span class="zh">先搞清楚各單位實際在用哪些工具——多半比你想的多。</span></li></ul></div>
+      <div class="card"><h4>2 · Policy 訂政策</h4><ul><li>Approved-tool lists and usage rules, not blanket bans — bans just push use underground.<span class="zh">訂使用規範與核可清單，而非一律禁止——禁止只會逼到檯面下。</span></li></ul></div>
+      <div class="card"><h4>3 · Training 做培訓</h4><ul><li>AI literacy in continuing education — teach judgment and red lines, not just prompts.<span class="zh">把 AI 素養納入在職教育——重點不是教 prompt，是教判斷與紅線。</span></li></ul></div>
+    </div>
+
+    <div class="callout good"><span class="mark">人在迴路<br>Humans in the loop</span><span>
+      The future is not "AI replaces clinicians" but "clinicians who use AI well, helping those who don't". The stronger AI gets, the more your <b>judgment</b> is worth. AI literacy grows in stages — being at stage 3 in one skill and stage 1 in another is normal. Same closing thought as Unit 1: 盡信 AI，不如無 AI.
+      <span class="zh">未來不是「AI 取代醫護」，而是「會用 AI 的醫護，協助不太會用的」。AI 越強，你的<b>判斷</b>就越值錢。AI 素養是分階段長出來的——某個面向在階段 3、另一個還在階段 1，很正常。與第一單元同一句結語：盡信 AI，不如無 AI。</span>
+    </span></div>
+    <div class="callout info"><span class="mark">課堂活動<br>In-class</span><span>
+      Case discussion (counts toward Participation 14%): pick one of the five cases, apply the five questions + traffic light, and present your group's non-negotiable deployment conditions.
+      <span class="zh">個案討論（計入課堂參與 14%）：擇一案例，套用「五問＋紅綠燈」框架，報告你們小組的不可妥協導入條件。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 7 Quiz ============ -->
+  <section class="unit" id="s7">
+    <div class="sec-label"><span class="sec-num">§7</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u11.html"><span class="dir">← Previous · Unit 11</span>Fine-Tuning II: Healthcare 微調（二）</a>
+    <a href="resources.html"><span class="dir">Next →</span>Self-learning resources 自主學習資源</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- traffic light game ---- */
+  (function(){
+    const SC = [
+      {q:"Draft a patient-education flyer about flu vaccination (no patient data involved).", zh:"草擬流感疫苗衛教單張初稿（不涉病人資料）。", a:"Y",
+       fb:"🟡 Yellow. Drafting education material is encouraged — but it reaches patients, so it must be reviewed before release. Pure personal brainstorming would be green; anything published needs a check. 衛教單張屬「草擬須審稿」的黃燈：可以用 AI 起草，發出前必須人工審閱。純個人發想才是綠燈。"},
+      {q:"Paste a progress note including the patient's name and chart number into public ChatGPT to draft a discharge summary.", zh:"把含姓名、病歷號的病程貼進公開 ChatGPT 草擬出院摘要。", a:"R",
+       fb:"🔴 Red — identifiable special-category data into an unapproved public AI. This is the Samsung-case pattern and potentially unlawful data processing. De-identify + approved in-hospital environment, or don't. 可識別特種個資進公開 AI＝紅燈，即三星案例的醫院版，可能構成違法個資處理。"},
+      {q:"Ask a general chatbot which antibiotic and dose to prescribe, then follow its answer.", zh:"問通用聊天機器人該開哪種抗生素與劑量，並照做。", a:"R",
+       fb:"🔴 Red — clinical decisions from an unregistered general GenAI, unverified. It fabricates drug names and doses fluently (Mata v. Avianca's medical twin). Registered, evidence-based tools + professional judgment only. 未查驗登記的通用 GenAI 直接用於處方＝紅燈。"},
+      {q:"Use AI to brainstorm ideas for teaching materials, with no patient data.", zh:"用 AI 腦力激盪教材點子，不涉病人資料。", a:"G",
+       fb:"🟢 Green — personal learning, idea generation, and admin efficiency without patient data are exactly what the encouraged zone is for. 個人學習與發想、不涉病資的效率工作＝綠燈。"},
+      {q:"Sign an ambient-scribe-generated clinic note after reading only the first line.", zh:"環境臨床紀錄生成的病歷草稿，只看第一行就簽名。", a:"R",
+       fb:"🔴 Red — AI content entering the official record unverified. The iron rule: a draft is only a draft; verify word by word before signing (remember Whisper's invented sentences). AI 內容未確認即當正式病歷＝紅燈；鐵則是簽名前逐字確認。"},
+      {q:"Use AI to translate discharge instructions for a foreign patient, then have a colleague double-check the key medication lines.", zh:"用 AI 翻譯外籍病人的出院指導，重要醫囑再請同事複核。", a:"Y",
+       fb:"🟡 Yellow — AI translation for clinician-patient communication is allowed with verification of critical content; you did the double-check, which is exactly the requirement. AI 翻譯醫病溝通＝黃燈，重要醫囑須複核——你做對了。"}
+    ];
+    let idx = 0, score = 0, locked = false;
+    const q = document.getElementById("tl-q"), qzh = document.getElementById("tl-qzh"),
+          fb = document.getElementById("tl-fb"), prog = document.getElementById("tl-progress");
+    function show(){
+      if(idx >= SC.length){
+        q.textContent = "Done! 完成！"; qzh.textContent = "";
+        fb.innerHTML = "<b>Score 成績: " + score + " / " + SC.length + ".</b> " +
+          (score === SC.length ? "Perfect judgment — you're ready for the case discussion. 判斷全對——可以上場個案討論了。"
+                               : "Review the zones in §3 and try the scenarios again mentally. 回顧 §3 的場域分級，把情境再想一遍。");
+        prog.textContent = "";
+        document.querySelectorAll(".tlb").forEach(b=>b.disabled = true);
+        return;
+      }
+      q.textContent = "Scenario " + (idx+1) + ": " + SC[idx].q;
+      qzh.textContent = SC[idx].zh;
+      prog.textContent = "Scenario " + (idx+1) + " / " + SC.length + " · answered correctly so far 目前答對: " + score;
+      locked = false;
+    }
+    document.querySelectorAll(".tlb").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        if(locked || idx >= SC.length) return;
+        locked = true;
+        const right = b.dataset.a === SC[idx].a;
+        if(right) score++;
+        fb.innerHTML = (right ? "<b>✅ Correct 答對.</b> " : "<b>❌ Not quite 再想想.</b> ") + SC[idx].fb;
+        idx++;
+        setTimeout(show, 2600);
+      });
+    });
+    show();
+  })();
+
+  /* ---- five questions checklist ---- */
+  (function(){
+    const QS = [
+      {t:"1 · Does my input contain anything that could identify a patient?", zh:"我輸入的內容，有沒有能認出病人是誰的資訊？", g:"If yes → de-identify first, or don't use AI. 有 → 先去識別化，或不要用。"},
+      {t:"2 · Will this output be used directly on a patient?", zh:"這個輸出，我會不會直接用在病人身上？", g:"If yes → human verification required; I own the result. 會 → 必須人工查核，由我負責。"},
+      {t:"3 · Is this tool hospital-approved, or something I downloaded myself?", zh:"這個工具是院方核可的、還是我自己下載的？", g:"Self-downloaded → check the policy first. 自己下載 → 先確認政策。"},
+      {t:"4 · If this content is wrong, what are the consequences?", zh:"如果這段內容是錯的，會造成什麼後果？", g:"The graver the consequence, the stricter the check. 後果越嚴重，查核越嚴格。"},
+      {t:"5 · Does the patient need to know AI was involved?", zh:"病人需不需要知道 AI 參與了這個過程？", g:"Where clinical judgment is involved → lean toward disclosure. 涉及診療判斷 → 傾向告知。"}
+    ];
+    const list = document.getElementById("fq-list"), note = document.getElementById("fq-note");
+    list.innerHTML = QS.map((x,i)=>
+      '<label style="display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;background:var(--bg)">'
+      + '<input type="checkbox" class="fqc" data-i="'+i+'" style="margin-right:10px">'
+      + '<b>'+x.t+'</b><span class="zh" style="display:block;color:var(--muted);font-size:13.5px;margin-left:24px">'+x.zh+'</span>'
+      + '<span style="display:block;color:var(--accent-deep);font-size:13px;margin:4px 0 0 24px">'+x.g+'</span></label>'
+    ).join("");
+    function update(){
+      const n = document.querySelectorAll(".fqc:checked").length;
+      note.textContent = n === 5
+        ? "✅ All five cleared — proceed, and stay in the loop. 五關全過——可以動手，但人要留在迴圈裡。"
+        : "Cleared " + n + " / 5 — every unchecked question is a stop sign. 通過 " + n + "／5——每個沒勾的問題都是一個停止訊號。";
+    }
+    document.querySelectorAll(".fqc").forEach(c=>c.addEventListener("change", update));
+    update();
+  })();
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"An app claims: “our AI detects diabetic retinopathy from fundus photos.” Under Taiwan's rules this software…",
+    zh:"某 App 宣稱：「我們的 AI 能從眼底照片偵測糖尿病視網膜病變。」依台灣規範，這個軟體……",
+    opts:["is just a wellness app 只是健康生活 App",
+          "claims lesion detection → it is a medical device requiring TFDA registration 宣稱偵測病灶 → 屬醫療器材，須 TFDA 查驗登記",
+          "is legal as long as it's free 免費就合法"],
+    ans:1,
+    exp_en:"The one-sentence rule: claim detection or diagnosis/risk assessment → medical device → registration. Diabetic-retinopathy fundus imaging is explicitly covered by the CADe/CADx guideline.",
+    exp_zh:"一句話原則：宣稱偵測或診斷／風險評估 → 醫療器材 → 查驗登記。糖尿病視網膜病變眼底影像正是 CADe/CADx 指引明列的範疇。"
+  });
+  initCheckpoint("cp2", {
+    en:"The Optum case's root failure was choosing past medical spending as the target proxy. The general lesson is…",
+    zh:"Optum 案的根本錯誤是選了「過去醫療花費」當代理指標。一般化的教訓是……",
+    opts:["never use algorithms in healthcare 醫療永遠不要用演算法",
+          "a biased proxy silently converts social inequality into model 'truth' — audit what the model actually optimizes 有偏的代理指標會把社會不平等悄悄變成模型的「真理」——要稽核模型實際優化的目標",
+          "bigger models fix bias 更大的模型能修正偏差"],
+    ans:1,
+    exp_en:"The model was 'accurate' at predicting spending — the target itself encoded unequal access. Always ask: validated on my population? optimizing what?",
+    exp_zh:"模型對「花費」的預測很準——但目標本身就編碼了就醫不平等。永遠要問：在我的族群驗證過嗎？它優化的到底是什麼？"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"Test-set contamination is a weakness of which evaluation approach?",
+      zh:"「考題混入訓練資料」是哪種評估取徑的弱點？",
+      opts:["Benchmark-based 基準測驗","Human-based 人類評估","Model-based 模型評估"],
+      ans:0,
+      exp_en:"Public benchmarks can leak into training corpora, inflating scores — one reason benchmark results are entry tickets, not clinical evidence.",
+      exp_zh:"公開基準可能滲入訓練語料、灌高分數——基準分數只是入場券、不是臨床證據的原因之一。"
+    },
+    {
+      en:"CADe differs from CADx in that CADe focuses on…",
+      zh:"CADe 與 CADx 的差別在於 CADe 著重……",
+      opts:["quantitative risk scores 定量風險分數",
+            "finding and marking lesion locations 找出並標記病灶位置",
+            "triage speed 檢傷速度"],
+      ans:1,
+      exp_en:"CADe = detect and mark; CADx = quantitative diagnosis/risk; CAT = rapid triage.",
+      exp_zh:"CADe＝偵測標位置；CADx＝定量診斷／風險；CAT＝快速檢傷分流。"
+    },
+    {
+      en:"Why did the Nabla/Whisper case make verification impossible after the fact?",
+      zh:"Nabla／Whisper 案例為什麼「事後無法查核」？",
+      opts:["The hospital lost the files 醫院弄丟檔案",
+            "The product auto-deleted original recordings for data safety 產品為資料安全自動刪除原始錄音",
+            "Whisper encrypts its output Whisper 加密輸出"],
+      ans:1,
+      exp_en:"No original audio → no way to compare the transcript against what was actually said. Convenience must never destroy auditability.",
+      exp_zh:"沒有原始錄音 → 無從比對逐字稿與實際對話。方便性不能犧牲可查核性。"
+    },
+    {
+      en:"Under Taiwan's Medical Act / Physicians Act, if an AI-influenced decision harms a patient, liability falls on…",
+      zh:"依台灣醫療法／醫師法，AI 影響的決策造成病人受害時，責任落在……",
+      opts:["the AI vendor AI 廠商","the practitioner who made the decision 做出決策的醫事人員","no one — AI errors are exempt 無人——AI 錯誤免責"],
+      ans:1,
+      exp_en:"AI is a tool; tools don't stand trial. 'The AI told me' is not a legal shield — one of the two red lines.",
+      exp_zh:"AI 是工具，工具不會上法庭。「AI 跟我說的」不是擋箭牌——兩條紅線之一。"
+    },
+    {
+      en:"Taiwan's AI Basic Act (effective 2026/1/14) is best described as…",
+      zh:"台灣人工智慧基本法（2026/1/14 施行）最貼切的描述是……",
+      opts:["an EU-style act with immediate private-sector obligations 立即課予民間義務的歐盟式法案",
+            "a principles-based framework law with a 6/12/24-month government implementation clock 原則導向的框架法，附政府 6／12／24 個月的施行時鐘",
+            "a ban on medical AI 醫療 AI 禁令"],
+      ans:1,
+      exp_en:"Seven principles, NSTC as competent authority, no immediate private obligations; ministries (incl. MOHW) must review sector laws within 24 months.",
+      exp_zh:"七大原則、國科會主管、未立即課予民間義務；各部會（含衛福部）24 個月內檢討主管法規。"
+    },
+    {
+      en:"A colleague says: “The AI is usually right, I've stopped double-checking its summaries.” Which risk is speaking?",
+      zh:"同事說：「AI 大多是對的，我已經不再複查它的摘要了。」這是哪個風險在說話？",
+      opts:["Privacy 隱私","Over-reliance / automation bias 過度依賴／自動化偏誤","Autonomy 自主"],
+      ans:1,
+      exp_en:"Risk ⑥: precisely because AI is usually right, checking atrophies — and the rare fluent error walks straight into the record.",
+      exp_zh:"風險⑥：正因 AI 大多是對的，查核才會退化——罕見但流暢的錯誤就這樣直接進了病歷。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

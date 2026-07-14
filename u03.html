@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3 · Prompt Engineering I: Fundamentals｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Mindset</a>
+      <a href="#s2">2 Settings</a>
+      <a href="#s3">3 Anatomy</a>
+      <a href="#s4">4 Zero/Few-shot</a>
+      <a href="#s5">5 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 3 · Week 3 (3/9) · Online course week 線上課程週</div>
+    <h1>Prompt Engineering I: Fundamentals</h1>
+    <p class="h1-zh">提示工程（一）：基礎</p>
+    <div class="bi">
+      <p class="en lead">A large language model never asks you to clarify — it just answers, well or badly, based on what you typed. Prompt engineering is the craft of typing the right thing: giving the model a role, context, clear instructions, and the sampling settings that fit the task. This unit covers the fundamentals; Unit 4 adds the advanced reasoning techniques.</p>
+      <p class="zh">大型語言模型從不主動反問你——它只會依你輸入的內容直接作答，答得好或壞全看提示。提示工程就是「把話說對」的技藝：給模型角色、背景、明確指令，以及符合任務的取樣參數。本單元先打基礎，第四單元再進入進階推理技巧。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Prompt mindset &amp; CRISPE 提示心法與框架</span>
+      <span class="chip">LLM settings 模型參數</span>
+      <span class="chip">Prompt anatomy 提示四要素</span>
+      <span class="chip">Zero-shot / Few-shot 零樣本與少樣本</span>
+    </div>
+    <p class="meta">Assigned online resources 指定線上教材: <b><a href="https://cloud.google.com/discover/what-is-prompt-engineering?hl=zh-TW" target="_blank" rel="noopener">Google Cloud — What is prompt engineering</a></b> · <b><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompt Engineering Guide</a></b> | Time: <b>3 hours</b> | <a href="hw.html#hw1">HW1 released this week 本週釋出作業一（3/23 截止）</a></p>
+  </section>
+
+  <!-- ============ 1 Mindset & frameworks ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>The Prompting Mindset: Boss, not Chat Partner</h2><p class="h2-zh">提示心法：把它當員工，不是聊天對象</p></div></div>
+    <div class="bi">
+      <p class="en">An LLM is an <b>information processor, not a chat companion</b>. Treat yourself as the boss and the model as a capable new employee: it knows a lot, but it won't ask follow-up questions — so the quality of the output depends on the quality of your briefing.</p>
+      <p class="zh">LLM 是<b>訊息處理器，不是聊天機器人</b>。把自己當老闆、把它當能力很強的新員工：它懂很多，但不會主動追問——產出的品質完全取決於你交辦的品質。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>Be explicit &amp; specific 明確、具體</h4>
+        <ul>
+          <li>GenAI rarely asks back — spell out every detail.<span class="zh">GenAI 不太會主動提問，細節要儘可能交待。</span></li>
+          <li>More information = fewer empty generalities.<span class="zh">提供越多資訊，它越不會講空話。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Give the full brief 完整交辦</h4>
+        <ul>
+          <li>State the problem, give examples, say what you expect back.<span class="zh">明確給出問題、範例與預期產出。</span></li>
+          <li>Guide it through the thinking path before it answers.<span class="zh">引導它回答前先走過完整思考路徑。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Assume it can — if you ask well 假設它都會</h4>
+        <ul>
+          <li>Assume it knows how; the bottleneck is usually your question.<span class="zh">假設它什麼都會——問不出來的通常是自己。</span></li>
+          <li>Put your effort into the communication process.<span class="zh">把心力放在溝通過程上。</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Source 來源：中研院黃瀚萱助研究員（授課講義引用）。</p>
+
+    <h3>CRISPE — a five-part prompt framework <span class="zh">五段式提示框架：定角色、敘背景、提要求、定風格、多方案</span></h3>
+    <div class="bi">
+      <p class="en">CRISPE turns a vague request into a complete briefing. Pick one option in each row and watch the prompt assemble itself — then adapt the pattern to your own tasks.</p>
+      <p class="zh">CRISPE 把模糊的請求變成完整的交辦。每一列選一個選項，看提示語即時組裝出來——之後再套用到自己的任務。</p>
+    </div>
+    <div class="widget" id="crispe">
+      <div class="widget-row"><label style="min-width:190px">C+R · Capacity &amp; Role 能力與角色</label><select id="cr-c">
+        <option value="You are an experienced hospital quality-improvement specialist.">Hospital QI specialist 醫院品管專家</option>
+        <option value="You are a senior health-data analyst who explains numbers to clinicians.">Health-data analyst 健康數據分析師</option>
+        <option value="You are a patient educator who writes at a 6th-grade reading level.">Patient educator 衛教師</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:190px">I · Insight 背景洞察</label><select id="cr-i">
+        <option value="Our clinic's no-show rate rose from 8% to 15% in the last quarter.">Clinic no-show rate rose 門診爽約率上升</option>
+        <option value="The audience is new nurses with no statistics background.">Audience: new nurses 對象是新進護理師</option>
+        <option value="We are preparing a 10-minute briefing for the hospital director.">10-min director briefing 院長簡報</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:190px">S · Statement 指令</label><select id="cr-s">
+        <option value="List the five most likely causes and one intervention for each.">List causes + interventions 列原因與對策</option>
+        <option value="Summarize the key ideas in three short paragraphs.">Summarize in 3 paragraphs 三段摘要</option>
+        <option value="Draft an outline with time allocation per section.">Draft a timed outline 擬時間分配大綱</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:190px">P · Personality 風格</label><select id="cr-p">
+        <option value="Use a professional, concise tone with bullet points.">Professional &amp; concise 專業精簡</option>
+        <option value="Use a warm, encouraging tone with everyday words.">Warm &amp; plain 親切白話</option>
+        <option value="Use a neutral academic tone with references where possible.">Academic 學術中性</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:190px">E · Experiment 多方案</label><select id="cr-e">
+        <option value="Give me two alternative versions so I can compare.">Two versions 給兩個版本</option>
+        <option value="Provide three options ranked by feasibility.">Three ranked options 三案排序</option>
+        <option value="">— (single answer 單一答案)</option>
+      </select></div>
+      <pre class="code" id="cr-out" style="white-space:pre-wrap"></pre>
+    </div>
+    <div class="callout info"><span class="mark">PTCF<br>對照</span><span>
+      Google Workspace teaches the same idea as <b>PTCF: Persona → Task → Context → Format</b>. Different acronym, same discipline: role first, task clearly, context fully, output format explicitly.
+      <span class="zh">Google Workspace 用的是 PTCF：角色（Persona）→ 任務（Task）→ 脈絡（Context）→ 格式（Format）。縮寫不同、紀律相同：先定角色、講清任務、給足脈絡、明定格式。</span>
+    </span></div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 2 LLM settings ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>LLM Settings: the Dials Behind Every Answer</h2><p class="h2-zh">模型參數：每個回答背後的旋鈕</p></div></div>
+    <div class="bi">
+      <p class="en">Before the model writes a single word, sampling settings decide <em>how</em> it picks the next token. Two dials matter most: <b>Temperature</b> reshapes the probability distribution (low = deterministic and factual, high = diverse and creative); <b>Top-P</b> trims the candidate pool to the smallest set whose probabilities add up to P.</p>
+      <p class="zh">模型還沒寫出半個字之前，取樣參數就已決定它「怎麼」挑下一個 token。最重要的兩個旋鈕：<b>Temperature</b> 重塑機率分布（低＝穩定務實、適合事實型任務；高＝多樣有創意）；<b>Top-P</b> 把候選字池修剪到累積機率達 P 的最小集合。</p>
+    </div>
+
+    <div class="sim" id="sampler">
+      <div class="sim-head">
+        <span class="sim-title">🎛️ Sampling Simulator — pick the next token 取樣模擬器：挑下一個 token</span>
+      </div>
+      <div class="sim-msg"><span id="sam-msg"><b>Prompt:</b> “After the flu shot, the patient should ___” — adjust the dials, then press Sample.<span class="zh">提示：「打完流感疫苗後，病人應該 ___」——調整旋鈕後按 Sample 抽一個字。</span></span></div>
+      <div class="widget-row">
+        <label>Temperature <span id="sam-t-v" class="stepno">1.0</span></label>
+        <input type="range" id="sam-t" min="0.1" max="2" step="0.1" value="1" style="flex:1;min-width:140px">
+        <label>Top-P <span id="sam-p-v" class="stepno">1.00</span></label>
+        <input type="range" id="sam-p" min="0.1" max="1" step="0.05" value="1" style="flex:1;min-width:140px">
+        <button class="btn primary" id="sam-go">🎲 Sample 抽樣</button>
+      </div>
+      <div id="sam-bars" style="margin-top:12px"></div>
+      <p class="note" id="sam-note"></p>
+    </div>
+
+    <h3>The other four dials <span class="zh">其他四個旋鈕</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Max Length 最大長度</h4>
+        <ul><li>Caps the number of generated tokens — controls cost and prevents rambling.<span class="zh">限制生成 token 數——控制成本、避免離題長篇。</span></li></ul>
+      </div>
+      <div class="card"><h4>Stop Sequences 停止序列</h4>
+        <ul><li>Strings that halt generation, e.g. stop at <code class="inline">"11"</code> to keep a list under 10 items.<span class="zh">碰到即停的字串，例如設 "11" 讓清單不超過 10 項。</span></li></ul>
+      </div>
+      <div class="card"><h4>Frequency Penalty 頻率懲罰</h4>
+        <ul><li>Penalty grows <em>with each repetition</em> of a token — the more it repeats, the stronger the push away.<span class="zh">懲罰隨重複次數累加——同一字出現越多次，越被壓低。</span></li></ul>
+      </div>
+      <div class="card"><h4>Presence Penalty 存在懲罰</h4>
+        <ul><li>Flat penalty once a token has appeared <em>at all</em> — nudges the model toward new topics.<span class="zh">只要出現過就吃同等懲罰——推動模型談新內容。</span></li></ul>
+      </div>
+    </div>
+    <div class="callout"><span class="mark">Rule of thumb<br>經驗法則</span><span>
+      Tune <b>temperature or top-p, not both</b>; and frequency or presence penalty, not both. Experiment per task — results vary across LLM versions.
+      <span class="zh">Temperature 與 Top-P <b>擇一調整</b>；兩種懲罰也擇一。依任務實驗——不同模型版本結果會不同。</span>
+    </span></div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 3 Prompt anatomy & design tips ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Prompt Anatomy: Four Core Elements</h2><p class="h2-zh">提示解剖：四大要素</p></div></div>
+    <div class="bi">
+      <p class="en">Every solid prompt is built from up to four elements: <b>Instruction</b> (the task), <b>Context</b> (external information that steers the answer), <b>Input Data</b> (the thing to process), and <b>Output Indicator</b> (the format you want back). Click each highlighted part below.</p>
+      <p class="zh">扎實的提示最多由四個要素組成：<b>指令</b>（要做的任務）、<b>脈絡</b>（引導回答的外部資訊）、<b>輸入資料</b>（要處理的內容）、<b>輸出指示</b>（期望的回傳格式）。點擊下方各個標記片段看解說。</p>
+    </div>
+    <div class="inspector">
+      <pre class="code" id="anat"><span class="c"># A clinical text-classification prompt 臨床文本分類提示</span>
+<span class="tok" data-note="<b>Instruction 指令</b> — the specific task: classify. Command verbs (Write / Classify / Summarize / Translate / Order) put the model in the right mode.<span class='zh'>指令——明確任務：分類。命令動詞（寫出／分類／摘要／翻譯／排序）讓模型進入正確模式。</span>">Classify the text into neutral, negative, or positive.</span>
+<span class="tok" data-note="<b>Context 脈絡</b> — extra information that steers the response. Here: who wrote the text, so the model reads it as patient feedback, not a movie review.<span class='zh'>脈絡——引導回應的補充資訊。這裡說明文字出處，讓模型把它當病人回饋、而不是影評來讀。</span>">The text is patient feedback collected after a clinic visit.</span>
+Text: <span class="tok" data-note="<b>Input Data 輸入資料</b> — the content to be processed. Keep it clearly delimited from the instruction.<span class='zh'>輸入資料——要被處理的內容，須與指令明確區隔。</span>">I think the waiting time was okay.</span>
+<span class="tok" data-note="<b>Output Indicator 輸出指示</b> — the format cue. Ending with『Sentiment:』tells the model to answer with a single label, not an essay.<span class='zh'>輸出指示——格式提示。以「Sentiment:」結尾，模型就會回一個標籤而不是一篇文章。</span>">Sentiment:</span></pre>
+      <div class="inspect-note" id="anat-note"><b>Click a highlighted segment.</b> 點擊程式碼中的標記片段查看該要素的解說。</div>
+    </div>
+
+    <h3>General design tips <span class="zh">通用設計技巧</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>1 · Start simple 從簡單開始</h4>
+        <ul><li>Begin with a basic prompt, then iterate in a playground.<span class="zh">先寫基本版，再在測試環境中迭代。</span></li></ul>
+      </div>
+      <div class="card"><h4>2 · Be specific 具體明確</h4>
+        <ul><li>Detailed, relevant instructions — but only relevant details.<span class="zh">指令要詳細、切題——但只放相關細節。</span></li></ul>
+      </div>
+      <div class="card"><h4>3 · Use separators 善用分隔符</h4>
+        <ul><li>Use <code class="inline">###</code> or tags to separate instruction from content.<span class="zh">用 ### 或標籤把指令與內容分開。</span></li></ul>
+      </div>
+    </div>
+
+    <h3>Common pitfalls — say what to do, not what to avoid <span class="zh">常見陷阱：說要做什麼，別說不要做什麼</span></h3>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pitfall 1</span> Impreciseness 不精確 <span class="zh">「短一點、別太囉唆」是多短？</span></button>
+      <div class="acc-b">
+        <pre class="code" style="white-space:pre-wrap"><span class="c">✗ Vague 模糊:</span> Explain prompt engineering. Keep it short, only a few
+sentences, and don't be too descriptive.
+
+<span class="c">✓ Improved 改良:</span> Use 2-3 sentences to explain the concept of prompt
+engineering to a high school student.</pre>
+        <div class="bi"><p class="en">The improved version specifies length (2–3 sentences) and audience (a high-school student) — both measurable.</p><p class="zh">改良版明確定義長度（2–3 句）與對象（高中生）——都可以被檢驗。</p></div>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pitfall 2</span> Negative instructions 負面指令 <span class="zh">「不要問興趣」反而讓它去問興趣</span></button>
+      <div class="acc-b">
+        <pre class="code" style="white-space:pre-wrap"><span class="c">✗ "DO NOT ASK FOR INTERESTS. DO NOT ASK FOR PERSONAL INFORMATION."</span>
+→ Output: "Sure! What kind of movie would you like to watch?" 😱
+
+<span class="c">✓ "The agent recommends a movie from the top global trending movies.
+   It should refrain from asking users for their preferences. If it has
+   no movie to recommend, respond: 'Sorry, couldn't find a movie to
+   recommend today.'"</span>
+→ Output: a trending-movie list, no questions asked. ✅</pre>
+        <div class="bi"><p class="en">Telling the model what <em>to do</em> (recommend from trending titles; fixed fallback sentence) beats a list of forbidden behaviours.</p><p class="zh">告訴模型「要做什麼」（從趨勢榜推薦、指定備援句）勝過列一堆禁止事項。</p></div>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pitfall 3</span> Overcomplication 過度複雜 <span class="zh">一個提示塞太多任務</span></button>
+      <div class="acc-b">
+        <div class="bi"><p class="en">Keep each prompt focused. If a task has clearly separable stages, that is a signal to split it — Unit 4's <em>prompt chaining</em> makes this a formal technique.</p><p class="zh">每個提示保持聚焦。若任務有明顯可拆的階段，就該拆開——第四單元的「提示鏈」把這件事變成正式技巧。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 Zero-shot & Few-shot ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Zero-Shot and Few-Shot Prompting</h2><p class="h2-zh">零樣本與少樣本提示</p></div></div>
+    <div class="bi">
+      <p class="en"><b>Zero-shot</b> means asking without any examples — possible because instruction tuning and RLHF taught models to follow plain instructions. <b>Few-shot</b> adds a handful of demonstrations so the model can imitate the pattern. Compare:</p>
+      <p class="zh"><b>零樣本</b>＝完全不給範例直接問——因為指令微調與 RLHF 已教會模型聽懂白話指令。<b>少樣本</b>＝附上幾個示範，讓模型模仿其模式。比較看看：</p>
+    </div>
+
+    <div class="tabs" id="shot-tabs">
+      <button class="tab sel" data-pane="pane-zero">Zero-shot 零樣本</button>
+      <button class="tab" data-pane="pane-few">Few-shot 少樣本</button>
+      <button class="tab" data-pane="pane-new">Few-shot：教新單字</button>
+    </div>
+    <div class="tabpanes">
+      <div class="tabpane sel" id="pane-zero">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span>
+Classify the text into neutral, negative, or positive.
+Text: I think the vaccination was okay.
+Sentiment:
+
+<span class="k">Output:</span> <span class="s">Neutral</span></pre>
+        <div class="bi"><p class="en">No examples given — the model already "knows" the task from training. Works well for common tasks: sentiment, keyword extraction, summarization.</p><p class="zh">一個範例都沒給——模型從訓練中已「認得」這種任務。情感分析、抽關鍵字、寫摘要等常見任務都適用。</p></div>
+      </div>
+      <div class="tabpane" id="pane-few">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span>
+"This is the best day of my life!" =&gt; Positive
+"I guess it could have been worse." =&gt; Neutral
+"This was the worst experience I've ever had." =&gt; Negative
+"I love this new song." =&gt;
+
+<span class="k">Output:</span> <span class="s">Positive</span></pre>
+        <div class="bi"><p class="en">Three demonstrations pin down the label space and the exact output format (<code class="inline">=&gt; Label</code>).</p><p class="zh">三個示範同時定住了標籤空間與輸出格式（=&gt; 標籤）。</p></div>
+      </div>
+      <div class="tabpane" id="pane-new">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span>
+A "whatpu" is a small, furry animal native to Tanzania.
+Example sentence: We were traveling in Africa and we saw
+these very cute whatpus.
+To do a "farduddle" means to jump up and down really fast.
+Example sentence:
+
+<span class="k">Output:</span> <span class="s">When we won the game, we all started to farduddle
+in celebration.</span></pre>
+        <div class="bi"><p class="en">One demonstration is enough for the model to learn a brand-new word and use it correctly — the classic <em>whatpu / farduddle</em> example.</p><p class="zh">只要一個示範，模型就能學會全新單字並正確使用——經典的 whatpu／farduddle 例子。</p></div>
+      </div>
+    </div>
+
+    <h3>What makes few-shot work <span class="zh">少樣本為什麼有效</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Label space 標籤空間</h4>
+        <ul><li>Showing the set of possible labels matters — even with some wrong labels, performance holds up.<span class="zh">讓模型看到可能的標籤集合很重要——就算部分標籤標錯，效果仍在。</span></li></ul>
+      </div>
+      <div class="card"><h4>Format 格式</h4>
+        <ul><li>A consistent demonstration format is the strongest signal of all.<span class="zh">一致的示範格式是最強的訊號。</span></li></ul>
+      </div>
+      <div class="card"><h4>Distribution 分布</h4>
+        <ul><li>Matching the true label distribution of the task helps.<span class="zh">貼近任務真實的標籤分布有幫助。</span></li></ul>
+      </div>
+    </div>
+
+    <div class="callout"><span class="mark">Where it breaks<br>失效之處</span><span>
+      Ask “The odd numbers in this group add up to an even number: 15, 32, 5, 13, 82, 7, 1” — even with four few-shot demonstrations the model happily answers <b>“True”</b> (the odd numbers sum to 41: false!). Pattern imitation is not reasoning. The fix is <b>Chain-of-Thought</b> — the opening act of Unit 4.
+      <span class="zh">問「這組數字中的奇數加總為偶數：15, 32, 5, 13, 82, 7, 1」——就算給了四個示範，模型仍自信回答「True」（奇數和其實是 41，答案為 False！）。模仿模式不等於推理。解方是「思維鏈」——正是第四單元的開場。</span>
+    </span></div>
+    <div id="cp3"></div>
+  </section>
+
+  <!-- ============ 5 Practice + Quiz ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Practice &amp; Self-Check</h2><p class="h2-zh">練習與自我檢測</p></div></div>
+    <div class="callout good"><span class="mark">Practice 1<br>課堂練習</span><span>
+      Follow the examples on <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">promptingguide.ai</a> to reproduce this unit's techniques with your own topics, and upload your results to eCourse2. This flows directly into <a href="hw.html#hw1">HW1 (due 3/23)</a>.
+      <span class="zh">依 promptingguide.ai 的範例，用自己的題目重現本單元技巧，成果上傳 eCourse2。內容直接銜接作業一（3/23 截止）。</span>
+    </span></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u02.html"><span class="dir">← Previous · Unit 2</span>AI Agents &amp; Text Representation AI 代理與文字數值化</a>
+    <a href="u04.html"><span class="dir">Next · Unit 4 →</span>Prompt Engineering II: Advanced Reasoning 提示工程（二）：進階推理</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- CRISPE builder ---- */
+  (function(){
+    const ids = ["cr-c","cr-i","cr-s","cr-p","cr-e"];
+    const out = document.getElementById("cr-out");
+    function build(){
+      const parts = ids.map(id => document.getElementById(id).value).filter(v => v);
+      out.textContent = parts.join("\n");
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener("change", build));
+    build();
+  })();
+
+  /* ---- Sampling simulator (temperature / top-p) ---- */
+  (function(){
+    const TOKENS = [
+      {t:"rest 休息",        p:0.38},
+      {t:"hydrate 多喝水",   p:0.22},
+      {t:"monitor 觀察反應", p:0.16},
+      {t:"exercise 運動",    p:0.10},
+      {t:"celebrate 慶祝",   p:0.08},
+      {t:"yodel 唱山歌",     p:0.06}
+    ];
+    const tEl = document.getElementById("sam-t"), pEl = document.getElementById("sam-p");
+    const tV = document.getElementById("sam-t-v"), pV = document.getElementById("sam-p-v");
+    const bars = document.getElementById("sam-bars"), note = document.getElementById("sam-note");
+    const msg = document.getElementById("sam-msg");
+
+    function dist(){
+      const T = +tEl.value;
+      let w = TOKENS.map(x => Math.pow(x.p, 1/T));
+      const sum = w.reduce((a,b)=>a+b,0);
+      w = w.map(x => x/sum);
+      const order = w.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p);
+      const topP = +pEl.value;
+      let cum = 0; const keep = new Set();
+      for(const o of order){ if(cum < topP - 1e-9){ keep.add(o.i); cum += o.p; } }
+      if(keep.size === 0) keep.add(order[0].i);
+      return {w, keep};
+    }
+    function render(){
+      tV.textContent = (+tEl.value).toFixed(1);
+      pV.textContent = (+pEl.value).toFixed(2);
+      const {w, keep} = dist();
+      bars.innerHTML = TOKENS.map((x,i) => {
+        const pct = (w[i]*100);
+        const inPool = keep.has(i);
+        return '<div style="display:flex;align-items:center;gap:10px;margin:4px 0">'
+          + '<span style="min-width:130px;font-size:13px'+(inPool?'':';opacity:.35;text-decoration:line-through')+'">'+x.t+'</span>'
+          + '<div style="flex:1;height:16px;border-radius:6px;background:var(--line);overflow:hidden">'
+          + '<div style="height:100%;width:'+pct.toFixed(1)+'%;background:'+(inPool?'var(--accent)':'var(--muted)')+';border-radius:6px;transition:width .3s"></div></div>'
+          + '<span class="stepno" style="min-width:52px">'+pct.toFixed(1)+'%</span></div>';
+      }).join("");
+      const T = +tEl.value, P = +pEl.value;
+      note.textContent = (T <= 0.5
+        ? "Low temperature: probability piles onto the safest tokens. 低溫：機率集中在最保險的字上。"
+        : T >= 1.5
+        ? "High temperature: the distribution flattens — creative but risky. 高溫：分布被拉平——有創意但也可能亂講。"
+        : "Moderate temperature: a balanced distribution. 中等溫度：平衡的分布。")
+        + (P < 1 ? "  Top-P keeps only the highest-probability tokens whose sum ≤ " + P.toFixed(2) + ". Top-P 只保留累積機率達 " + P.toFixed(2) + " 的最高機率字。" : "");
+    }
+    document.getElementById("sam-go").addEventListener("click", () => {
+      const {w, keep} = dist();
+      const pool = [...keep];
+      const tot = pool.reduce((a,i)=>a+w[i],0);
+      let r = Math.random()*tot, pick = pool[0];
+      for(const i of pool){ r -= w[i]; if(r <= 0){ pick = i; break; } }
+      msg.innerHTML = '<b>Sampled 抽到:</b> “After the flu shot, the patient should <b>'
+        + TOKENS[pick].t + '</b>” — run it again: with high temperature you may get a different word.'
+        + '<span class="zh">再抽一次：溫度高時可能抽到不同的字。</span>';
+    });
+    tEl.addEventListener("input", render);
+    pEl.addEventListener("input", render);
+    render();
+  })();
+
+  /* ---- inspector / tabs ---- */
+  initInspector("anat", "anat-note");
+  initTabs("shot-tabs");
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"Your prompt is: “Help me with my report.” Which CRISPE element is MOST obviously missing?",
+    zh:"你的提示是「幫我弄一下報告」。最明顯缺少的 CRISPE 要素是？",
+    opts:["Experiment — no alternative versions requested 沒要求多版本",
+          "Statement — the actual task is undefined 指令：到底要做什麼沒說",
+          "Personality — no tone specified 沒指定語氣"],
+    ans:1,
+    exp_en:"“Help me” could mean outline, rewrite, critique… The Statement (what exactly to do) is the first thing to fix; the other elements refine an already-clear task.",
+    exp_zh:"「幫我弄」可能是擬大綱、改寫或評論……先把指令（到底做什麼）補清楚，其他要素才有意義。"
+  });
+  initCheckpoint("cp2", {
+    en:"You are drafting discharge instructions that must be accurate and consistent. Which setting combination fits best?",
+    zh:"你要產生必須準確一致的出院衛教單。哪組參數最合適？",
+    opts:["Temperature 1.8, Top-P 1.0","Temperature 0.2, Top-P 1.0","Temperature 1.8, Top-P 0.3"],
+    ans:1,
+    exp_en:"Factual, safety-critical text wants low temperature (deterministic, most-likely tokens). High temperature invites creative — and possibly wrong — variations.",
+    exp_zh:"事實型、攸關安全的文本要低溫（穩定、選最可能的字）。高溫會引來有創意但可能出錯的變化。"
+  });
+  initCheckpoint("cp3", {
+    en:"In the few-shot sentiment demo, researchers found the model still performs well even when some demonstration labels are wrong. What matters more than label correctness?",
+    zh:"少樣本情感分析實驗發現：就算示範的標籤有些標錯，模型表現仍不差。比標籤正確性更重要的是什麼？",
+    opts:["The length of each demonstration 示範的長度",
+          "Consistent format and showing the label space 一致的格式與標籤空間",
+          "Using at least ten demonstrations 至少十個示範"],
+    ans:1,
+    exp_en:"Few-shot works mainly by pinning down the format and the set of possible labels — the pattern, not the truth of each example.",
+    exp_zh:"少樣本主要靠定住格式與可能標籤的集合——是「模式」在起作用，不是每個範例的正確性。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"Lowering the temperature makes the model…",
+      zh:"調低 temperature 會讓模型……",
+      opts:["more random and creative 更隨機有創意",
+            "more deterministic, favouring the most likely next token 更穩定，偏向最可能的下一個字",
+            "generate longer answers 生成更長的回答"],
+      ans:1,
+      exp_en:"Low temperature sharpens the distribution toward high-probability tokens — good for factual tasks; high temperature flattens it for creative tasks.",
+      exp_zh:"低溫讓分布更尖、集中在高機率字——適合事實型任務；高溫拉平分布，適合創意任務。"
+    },
+    {
+      en:"Top-P = 0.1 means the model samples from…",
+      zh:"Top-P = 0.1 表示模型從哪裡取樣？",
+      opts:["the 10% longest tokens 最長的 10% 字",
+            "all tokens, but 10% more randomly 全部字但多 10% 隨機性",
+            "the smallest set of top tokens whose probabilities sum to 0.10 累積機率達 0.10 的最高機率字集合"],
+      ans:2,
+      exp_en:"Top-P (nucleus sampling) keeps only the highest-probability tokens whose cumulative probability reaches P — a low P means a very confident, narrow pool.",
+      exp_zh:"Top-P（核取樣）只保留累積機率達 P 的最高機率字——P 低代表候選池窄而保守。"
+    },
+    {
+      en:"Frequency penalty differs from presence penalty in that it…",
+      zh:"頻率懲罰與存在懲罰的差別在於……",
+      opts:["scales with how many times a token has repeated 懲罰隨重複次數累加",
+            "only applies to stop sequences 只作用於停止序列",
+            "is applied before the model reads the prompt 在模型讀提示前就作用"],
+      ans:0,
+      exp_en:"Frequency penalty grows with each repetition; presence penalty is a flat, one-time penalty once the token has appeared at all.",
+      exp_zh:"頻率懲罰隨出現次數遞增；存在懲罰則是只要出現過就吃同等的一次性懲罰。"
+    },
+    {
+      en:"In the prompt “Classify the text… Text: I think the food was okay. Sentiment:”, the final “Sentiment:” is the…",
+      zh:"提示「Classify the text… Text: … Sentiment:」中，結尾的 “Sentiment:” 屬於哪個要素？",
+      opts:["Instruction 指令","Output indicator 輸出指示","Context 脈絡"],
+      ans:1,
+      exp_en:"It signals the expected output type/format — answer with a sentiment label, nothing more.",
+      exp_zh:"它提示期望的輸出型式——回一個情感標籤就好，不要多話。"
+    },
+    {
+      en:"Why is “DO NOT ask for personal information” a weak prompt instruction?",
+      zh:"為什麼「不要詢問個人資訊」是弱的提示指令？",
+      opts:["Uppercase letters confuse the tokenizer 大寫字母會干擾分詞",
+            "Negative instructions leave the desired behaviour undefined — say what TO do instead 負面指令沒定義該做什麼，應改成正面敘述",
+            "It exceeds the max length 它超過長度上限"],
+      ans:1,
+      exp_en:"Models follow positive specifications far more reliably. Describe the desired behaviour and give a fallback response.",
+      exp_zh:"模型遵循正面規格可靠得多。描述期望行為並給備援回應。"
+    },
+    {
+      en:"Few-shot prompting fails on “do the odd numbers sum to an even number?” regardless of how many examples you give. The root cause is that few-shot…",
+      zh:"不管給幾個範例，少樣本提示在「奇數加總是否為偶數」上都會失敗。根本原因是少樣本……",
+      opts:["teaches surface patterns, not step-by-step reasoning 教的是表面模式，不是逐步推理",
+            "only works in English 只在英文有效",
+            "requires at least GPT-4 需要 GPT-4 以上"],
+      ans:0,
+      exp_en:"Demonstrations without reasoning steps only teach the answer format. Adding the reasoning chain — CoT, next unit — is what fixes it.",
+      exp_zh:"沒有推理步驟的示範只教會答案格式。把推理鏈寫進示範——下一單元的 CoT——才是解方。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

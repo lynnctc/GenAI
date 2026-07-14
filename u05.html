@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U5 · RPA I: Automation &amp; Chatbot｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 RPA</a>
+      <a href="#s2">2 Setup</a>
+      <a href="#s3">3 Make × LINE</a>
+      <a href="#s4">4 Project A</a>
+      <a href="#s5">5 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 5 · Week 5 (3/23) · HW1 due today 作業一今日截止</div>
+    <h1>RPA I: Robotic Process Automation &amp; Your First Chatbot</h1>
+    <p class="h1-zh">流程自動化（一）：RPA 與你的第一個聊天機器人</p>
+    <div class="bi">
+      <p class="en lead">Unit 2 promised that agents could act; the next three weeks make it real. Using <b>Make</b> (a no-code automation platform), <b>LINE</b> (the messaging app in everyone's pocket), and the <b>OpenAI API</b>, you will wire up software robots that read messages, think with GPT, and reply — starting today with Project A: a LINE summary chatbot.</p>
+      <p class="zh">第二單元說代理能「行動」，接下來三週就把它變成真的。用 <b>Make</b>（無程式碼自動化平台）、<b>LINE</b>（人人口袋裡的通訊軟體）與 <b>OpenAI API</b>，接出會讀訊息、用 GPT 思考、然後回覆的軟體機器人——今天先做 Project A：LINE 摘要聊天機器人。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">RPA concept 流程自動化概念</span>
+      <span class="chip">Make: Trigger + Action</span>
+      <span class="chip">LINE Messaging API 串接</span>
+      <span class="chip">Project A: summary chatbot 摘要機器人</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | Bring 請準備: <b>OpenAI account, LINE account, Make free account</b> | <a href="hw.html#hw1">HW1 due 3/23 作業一截止</a></p>
+  </section>
+
+  <!-- ============ 1 RPA concept ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>What Is RPA — and What Does AI Add?</h2><p class="h2-zh">什麼是 RPA？加上 AI 又有何不同？</p></div></div>
+    <div class="bi">
+      <p class="en"><b>Robotic Process Automation</b> is software technology for building, deploying, and managing <em>software robots</em> that emulate human actions on digital systems: understand what's on screen, complete keystrokes, navigate systems, extract data, perform defined actions — faster and more consistently than people, with no coffee breaks (UiPath's definition).</p>
+      <p class="zh"><b>機器人流程自動化（RPA）</b>是建置、部署與管理<em>軟體機器人</em>的技術，讓它模擬人類在數位系統上的操作：看懂畫面、按對按鍵、穿梭系統、擷取資料、執行既定動作——比人類更快更穩定，而且不用喝咖啡休息（UiPath 的定義）。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>Business benefits 商業效益</h4>
+        <ul>
+          <li>Streamlines workflows → more profitable, flexible, responsive.<span class="zh">流程更順 → 獲利、彈性、反應力都提升。</span></li>
+          <li>Removes mundane tasks → happier, more productive staff.<span class="zh">移除瑣事 → 員工更滿意、更有生產力。</span></li>
+          <li><b>Noninvasive</b>: ideal for legacy systems without APIs.<span class="zh"><b>非侵入式</b>：特別適合沒有 API 的舊系統。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>What robots take over 機器人接手什麼</h4>
+        <ul>
+          <li>Logging into systems, moving files, copying data, filling forms, routine reports.<span class="zh">登入系統、搬檔案、複製資料、填表單、例行報告。</span></li>
+          <li>Humans get back innovation, collaboration, and customer time.<span class="zh">人類拿回創新、協作與面對顧客的時間。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>+ AI = cognitive robots 認知型機器人</h4>
+        <ul>
+          <li>Interpreting text, holding conversations, understanding unstructured data, complex decisions.<span class="zh">解讀文字、對話、理解非結構化資料、複雜決策。</span></li>
+          <li>The LLM becomes the robot's brain; RPA is its hands.<span class="zh">LLM 是機器人的大腦；RPA 是它的手。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bi">
+      <p class="en"><b>Cloud RPA runs on APIs.</b> Instead of clicking a screen, cloud platforms call each service's API directly — which is why one Make account can orchestrate LINE, OpenAI, Dropbox, and Google Sheets in a single flow. The <b>LLM + RPA framework</b>: triggers collect events, the LLM interprets and decides, actions execute — exactly the agent loop from Unit 2, built from no-code blocks.</p>
+      <p class="zh"><b>雲端 RPA 靠 API 運作。</b>雲端平台不點擊畫面，而是直接呼叫各服務的 API——所以一個 Make 帳號能在同一條流程裡指揮 LINE、OpenAI、Dropbox 和 Google Sheets。<b>LLM＋RPA 框架</b>：觸發器收集事件、LLM 解讀決策、動作模組執行——正是第二單元的代理迴圈，用無程式碼積木搭出來。</p>
+    </div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 2 Setup ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Setup: OpenAI API Key &amp; Make</h2><p class="h2-zh">前置設定：OpenAI API 金鑰與 Make 平台</p></div></div>
+    <div class="cards2">
+      <div class="card"><h4>OpenAI API Key 申請</h4>
+        <ol>
+          <li>Sign in at platform.openai.com → API Keys → Create new secret key.<span class="zh">登入 platform.openai.com → API Keys → 建立新金鑰。</span></li>
+          <li>Copy the key immediately — it is shown only once.<span class="zh">立刻複製金鑰——它只顯示這一次。</span></li>
+          <li>Add a small credit; usage is billed per token.<span class="zh">加值小額額度；用量按 token 計費。</span></li>
+        </ol>
+      </div>
+      <div class="card"><h4>Make (free plan) 免費方案</h4>
+        <ol>
+          <li>Register at make.com — the free tier gives <b>1,000 operations per month</b>.<span class="zh">註冊 make.com——免費方案每月 <b>1,000 次操作</b>。</span></li>
+          <li>Key concepts: workspace 工作區, templates 範例模板, connections 已建連結.<span class="zh">核心概念：工作區、範例模板、已建連結。</span></li>
+          <li>A workflow (<b>Scenario</b>) = one <b>Trigger</b> + one or more <b>Actions</b>.<span class="zh">一條流程（Scenario）＝一個觸發器＋一至多個動作。</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout"><span class="mark">💳 Turn OFF<br>auto recharge</span><span>
+      After adding credit to OpenAI, <b>disable auto recharge</b>. A buggy loop that calls the API forever should exhaust your balance and stop — not refill your card automatically.
+      <span class="zh">OpenAI 加值後請<b>關閉自動儲值（auto recharge）</b>。萬一流程寫錯無限呼叫 API，額度用完就該停下——而不是自動刷卡續命。</span>
+    </span></div>
+    <div class="callout"><span class="mark">🔑 Key hygiene<br>金鑰衛生</span><span>
+      Treat API keys like passwords: never paste them in chat groups, screenshots, or homework PPTs. If a key leaks, revoke it and create a new one.
+      <span class="zh">API 金鑰視同密碼：不要貼進群組、截圖或作業簡報。若外洩，立即撤銷並重建。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 3 Make × LINE wiring ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Wiring Make to LINE, Step by Step</h2><p class="h2-zh">Make × LINE 串接步驟</p></div></div>
+    <div class="bi">
+      <p class="en">The trickiest part of the whole project is the handshake between Make and LINE: two tokens travel in opposite directions. Walk the simulator below until the two-way wiring makes sense — it is the exact sequence you'll perform in class.</p>
+      <p class="zh">整個專案最容易卡關的，就是 Make 與 LINE 的「握手」：兩個憑證往相反方向搬。跟著下方模擬器走完，你就懂這個雙向串接——這正是課堂上要做的順序。</p>
+    </div>
+
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🔌 Make × LINE handshake 串接模擬器</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="ln-prev">← Prev</button>
+          <span class="stepno" id="ln-no"></span>
+          <button class="btn primary" id="ln-next">Next →</button>
+          <button class="btn" id="ln-play">▶ Auto-play</button>
+          <button class="btn" id="ln-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="ln-msg"></div>
+      <div class="sim-grid">
+        <div>
+          <p class="panel-label">Make side</p>
+          <div class="inspect-note" id="ln-make" style="min-height:110px"></div>
+        </div>
+        <div>
+          <p class="panel-label">LINE Developers side</p>
+          <div class="inspect-note" id="ln-line" style="min-height:110px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout good"><span class="mark">✅ Success check<br>成功判斷</span><span>
+      Send a message to your LINE official account. If the Make scenario's execution log lights up with the event, the wiring works. (A Verify error on the webhook can be ignored — proceed to the next step.)
+      <span class="zh">傳一則訊息給你的 LINE 官方帳號，Make 情境的執行紀錄若亮起該事件，就串接成功。（Webhook Verify 出現 error 可暫時不理會，直接進下一步。）</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 4 Project A ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Project A: MAKE + LINE + ChatGPT Summary Bot</h2><p class="h2-zh">專案 A：LINE 摘要聊天機器人</p></div></div>
+    <div class="bi">
+      <p class="en">Flow: LINE <b>Watch Events</b> (trigger) → OpenAI <b>Create a Completion</b> (GPT-4o) → LINE <b>Send a Reply Message</b>. The system prompt turns GPT into a single-purpose employee. Click the highlighted parts:</p>
+      <p class="zh">流程：LINE <b>Watch Events</b>（觸發）→ OpenAI <b>Create a Completion</b>（GPT-4o）→ LINE <b>Send a Reply Message</b>。系統提示把 GPT 變成單一職責的員工。點擊標記片段：</p>
+    </div>
+    <div class="inspector">
+      <pre class="code" id="pa"><span class="c"># OpenAI module settings 模組設定</span>
+Model: <span class="tok" data-note="<b>gpt-4o</b> — the text brain of this bot. Later projects swap in DALL·E (images), GPT-4V (vision), TTS and Whisper (speech).<span class='zh'>本機器人的文字大腦。之後的專案會換上 DALL·E（圖像）、GPT-4V（視覺）、TTS 與 Whisper（語音）。</span>">gpt-4o</span>
+Message 1 — Role: <span class="tok" data-note="<b>Developer/system role</b> — instructions the end user never sees and cannot easily override. Put the bot's job description here, not in user messages.<span class='zh'>系統角色——使用者看不到、也不易覆蓋的指令。機器人的「職務說明」要放這裡，不是放在使用者訊息。</span>">Developer/system</span>
+Text: <span class="tok" data-note="<b>The job description 職務說明</b> — a CRISPE-style role + task + format, straight from Unit 3: summarize into a numbered list of key points and takeaways.<span class='zh'>角色＋任務＋格式——第三單元的功夫直接上場：摘要成編號的重點清單。</span>">You are a summary agent, always summarize the text
+in "zh-tw" language, with the most unique and helpful
+points, into a numbered list of key points and takeaways.</span>
+<span class="tok" data-note="<b>Language pinning 語言釘死</b> — the deck repeats the constraint twice (zh-tw + traditional chinese). Redundant-looking repetition is deliberate: it stops the model drifting into simplified Chinese or English.<span class='zh'>語言限制講了兩次（zh-tw＋traditional chinese）。看似冗餘的重複是刻意的：防止模型飄去簡體或英文。</span>">Must reply in "traditional chinese"</span>
+Message 2 — Role: User
+Text content: <span class="tok" data-note="<b>Event mapping 事件映射</b> — Make pipes the incoming LINE message (Event → Message.Text) into the user turn. This is the {{variable}} idea from prompt chaining, drawn as a no-code wire.<span class='zh'>Make 把收到的 LINE 訊息（Event → Message.Text）接進使用者回合。這就是提示鏈的 {{變數}} 概念，改用無程式碼的接線呈現。</span>">Event, Message.Text</span></pre>
+      <div class="inspect-note" id="pa-note"><b>Click a highlighted segment.</b> 點擊設定中的標記片段看解說。</div>
+    </div>
+
+    <h3>Three ways to send the reply — choose wisely <span class="zh">三種回傳模組：選對省很大</span></h3>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <button class="filebox snd" data-note="<b>Send a Broadcast 群體廣播</b> — messages EVERY follower of the official account. <b>Consumes the monthly message quota.</b> Right for announcements, wrong for replies.<span class='zh'>發給官方帳號的「所有」好友。<b>消耗每月訊息則數。</b>適合公告，不適合回覆。</span>"><span class="fb-code">A · quota 💸</span><span class="fb-name">Broadcast 群體廣播</span><span class="fb-en">everyone</span></button>
+      <button class="filebox snd" data-note="<b>Send a Push Message 個人推播</b> — messages one user; requires their <b>User ID</b> (LINE Developers → Basic settings). <b>Also consumes quota.</b> Right for proactive notifications — Projects B &amp; C use this.<span class='zh'>推播給單一使用者；需要 <b>User ID</b>（LINE Developers → Basic settings）。<b>同樣消耗則數。</b>適合主動通知——專案 B、C 用它。</span>"><span class="fb-code">B · quota 💸</span><span class="fb-name">Push 個人推播</span><span class="fb-en">one user, proactive</span></button>
+      <button class="filebox snd" data-note="<b>Send a Reply Message 回應模組</b> — answers an incoming message using its <b>Reply Token</b>; must be paired with Watch Events. <b>FREE — does not consume quota.</b> The right choice for chatbots like Project A.<span class='zh'>用 <b>Reply Token</b> 回覆剛收到的訊息；必須與 Watch Events 成對。<b>免費——不耗則數。</b>Project A 這類聊天機器人的正解。</span>"><span class="fb-code">C · free ✅</span><span class="fb-name">Reply 回應</span><span class="fb-en">needs Reply Token</span></button>
+    </div>
+    <div class="filedetail" id="snd-note"><b>Click a module.</b> 點擊比較三種傳送模組的差異。</div>
+    <div id="cp2"></div>
+
+    <h3>The road ahead: six projects <span class="zh">前方路線：六個專案</span></h3>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>#</th><th>Project 主題</th><th>AI tech 使用技術</th><th>Unit 單元</th></tr></thead>
+        <tbody>
+          <tr><td><b>A</b></td><td>LINE chatbot LINE 聊天機器人</td><td>LINE + OpenAI API 串接</td><td>U5 (today 本週)</td></tr>
+          <tr><td><b>B</b></td><td>Animal weather push 趣味動物天氣推播</td><td>DALL·E image generation 圖片生成</td><td><a href="u06.html">U6</a></td></tr>
+          <tr><td><b>C</b></td><td>Health-report reminder 健檢報告叮嚀推播</td><td>OCR · GPT-4V vision 視覺模型</td><td><a href="u06.html">U6</a></td></tr>
+          <tr><td><b>D</b></td><td>Text to speech 文字轉語音</td><td>TTS model 語音合成</td><td><a href="u07.html">U7</a></td></tr>
+          <tr><td><b>E</b></td><td>Video to transcript 影音轉逐字稿</td><td>Whisper</td><td><a href="u07.html">U7</a></td></tr>
+          <tr><td><b>F</b></td><td>Google Sheet consolidation 資料彙整更新</td><td>Read/write + Router 資料讀寫與路由</td><td><a href="u07.html">U7</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 5 Quiz ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u04.html"><span class="dir">← Previous · Unit 4</span>Prompt Engineering II 提示工程（二）</a>
+    <a href="u06.html"><span class="dir">Next · Unit 6 →</span>RPA II: Image &amp; Vision 流程自動化（二）：圖像與視覺</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- LINE handshake stepper ---- */
+  makeStepper({
+    steps:[
+      {msg:"<b>Step 1 · Create the scenario.</b> Make → Scenarios → Create a new scenario.<span class='zh'>在 Make 建立新情境（Scenario）。</span>",
+       mk:"Scenarios → <b>Create a new scenario</b> → add the LINE module.<span class='zh'>建立新情境，加入 LINE 模組。</span>", li:"—"},
+      {msg:"<b>Step 2 · Add the trigger.</b> LINE module → Watch Events; name your webhook.<span class='zh'>加入 LINE 模組 → Watch Events，為 webhook 取名。</span>",
+       mk:"LINE → <b>Watch Events</b> → name the webhook (any name works).<span class='zh'>Watch Events，webhook 名稱隨意。</span>", li:"—"},
+      {msg:"<b>Step 3 · Token travels LINE → Make.</b> Copy the Channel access token.<span class='zh'>憑證第一趟：LINE → Make。複製 Channel access token。</span>",
+       mk:"Paste the <b>Channel access token</b> into the LINE connection.<span class='zh'>把 token 貼進 Make 的 LINE 連線設定。</span>",
+       li:"LINE Developers → your channel → <b>Messaging API</b> → scroll to bottom → copy <b>Channel access token</b>.<span class='zh'>開發者後台 → Messaging API → 頁面最下方複製 token。</span>"},
+      {msg:"<b>Step 4 · URL travels Make → LINE.</b> The webhook address goes the other way.<span class='zh'>憑證第二趟：Make → LINE。換 webhook 網址過去。</span>",
+       mk:"Copy the <b>webhook URL</b> Make generated.<span class='zh'>複製 Make 產生的 webhook 連結。</span>",
+       li:"Messaging API page → <b>Webhook URL</b> → paste → enable <b>Use webhook</b> → Verify. (A Verify error here can be ignored.)<span class='zh'>貼上網址 → 開啟 Use webhook → Verify（出現 error 暫時不理會）。</span>"},
+      {msg:"<b>Step 5 · Open the reply switches.</b> LINE 回應設定。<span class='zh'>打開回應功能開關。</span>",
+       mk:"—",
+       li:"Basic settings → 回應設定 → enable <b>chat 聊天</b> and <b>Webhook</b>.<span class='zh'>回應設定中開啟聊天與 Webhook 功能。</span>"},
+      {msg:"<b>Step 6 · Test.</b> Message your LINE official account and watch the event arrive in Make. 🎉<span class='zh'>與 LINE 帳號對話，看事件流進 Make——看到畫面亮起代表串接成功。</span>",
+       mk:"Execution log shows the incoming event.<span class='zh'>執行紀錄顯示收到的事件。</span>",
+       li:"Your message appears as a Watch Events payload.<span class='zh'>你的訊息成為 Watch Events 的資料。</span>"}
+    ],
+    render(s){
+      document.getElementById("ln-msg").innerHTML = '<span>'+s.msg+'</span>';
+      document.getElementById("ln-make").innerHTML = s.mk;
+      document.getElementById("ln-line").innerHTML = s.li;
+    },
+    prev:"ln-prev", next:"ln-next", play:"ln-play", reset:"ln-reset", no:"ln-no"
+  });
+
+  initInspector("pa", "pa-note");
+  initPicker(".filebox.snd", "snd-note");
+
+  initCheckpoint("cp1", {
+    en:"Your hospital's 20-year-old lab system has no API. Which RPA property makes automation still possible?",
+    zh:"院內二十年的檢驗系統沒有 API。RPA 的哪個特性讓自動化仍然可行？",
+    opts:["Cloud-only architecture 純雲端架構",
+          "Noninvasive automation that emulates human screen actions 非侵入式、模擬人類畫面操作",
+          "It requires rewriting the legacy system 它要求改寫舊系統"],
+    ans:1,
+    exp_en:"RPA robots act like a human at the keyboard — ideal for legacy systems lacking APIs, with no code changes to the old system.",
+    exp_zh:"RPA 機器人像人一樣操作鍵盤畫面——正適合沒有 API 的舊系統，也不必動舊系統的程式。"
+  });
+  initCheckpoint("cp2", {
+    en:"Project A replies to whoever messages the bot. Why is Send a Reply Message the right module (not Push or Broadcast)?",
+    zh:"Project A 要回覆傳訊息進來的人。為什麼該用 Send a Reply Message（而非 Push 或 Broadcast）？",
+    opts:["It supports longer messages 它支援更長訊息",
+          "It pairs with Watch Events via the Reply Token and consumes NO monthly quota 它靠 Reply Token 與 Watch Events 成對，且不消耗每月訊息則數",
+          "It works without a Channel access token 它不需要 token"],
+    ans:1,
+    exp_en:"Reply uses the incoming event's Reply Token, so answering is free; Push and Broadcast both burn the monthly message quota.",
+    exp_zh:"Reply 使用該事件的 Reply Token，回覆不計費；Push 與 Broadcast 都會消耗每月則數。"
+  });
+
+  initQuiz("quiz", [
+    {
+      en:"In Make, every scenario is built from…",
+      zh:"在 Make 中，每條情境（Scenario）的基本結構是……",
+      opts:["a Trigger plus one or more Actions 一個觸發器加一至多個動作",
+            "a database and a webhook 一個資料庫加一個 webhook",
+            "exactly three modules 剛好三個模組"],
+      ans:0,
+      exp_en:"Trigger (e.g., LINE Watch Events) starts the flow; actions (OpenAI, LINE reply…) do the work.",
+      exp_zh:"觸發器（如 LINE Watch Events）啟動流程；動作模組（OpenAI、LINE 回覆……）執行工作。"
+    },
+    {
+      en:"Where do you find the Channel access token?",
+      zh:"Channel access token 在哪裡取得？",
+      opts:["Make's webhook settings Make 的 webhook 設定",
+            "LINE Developers → Messaging API page (bottom) LINE 開發者後台 → Messaging API 頁面最下方",
+            "OpenAI platform → API keys"],
+      ans:1,
+      exp_en:"Token comes from LINE Developers' Messaging API page and is pasted into Make; the webhook URL travels the opposite direction.",
+      exp_zh:"Token 從 LINE 開發者後台 Messaging API 頁複製、貼進 Make；webhook 網址則反向搬運。"
+    },
+    {
+      en:"Why should you turn off OpenAI auto recharge for this course?",
+      zh:"為什麼本課程建議關閉 OpenAI 自動儲值？",
+      opts:["It slows down the API 它會拖慢 API",
+            "A runaway automation loop should stop when credit runs out, not keep charging your card 失控的自動化迴圈應在額度用盡時停止，而不是持續刷卡",
+            "Auto recharge disables GPT-4o 自動儲值會停用 GPT-4o"],
+      ans:1,
+      exp_en:"Automations can loop unexpectedly. A hard credit ceiling is your safety net.",
+      exp_zh:"自動化可能意外循環。固定的額度上限就是你的安全網。"
+    },
+    {
+      en:"The summary bot must answer in Traditional Chinese. Where does that instruction belong?",
+      zh:"摘要機器人必須用繁體中文回覆。這個指令該放哪裡？",
+      opts:["In the system/developer message 系統（developer）訊息",
+            "In each user's message 每位使用者的訊息裡",
+            "In the webhook name webhook 名稱裡"],
+      ans:0,
+      exp_en:"Job-description constraints live in the system role — users never see it and can't easily override it.",
+      exp_zh:"職務性的限制放在系統角色——使用者看不到、也難以覆蓋。"
+    },
+    {
+      en:"A clinic wants to notify one specific patient proactively (no incoming message first). Which module and what extra datum are needed?",
+      zh:"診所想「主動」通知某位病人（對方沒先傳訊息）。該用哪個模組、還需要什麼資料？",
+      opts:["Reply Message + Reply Token",
+            "Push Message + that user's User ID (Basic settings) Push 模組＋該使用者的 User ID",
+            "Broadcast + webhook URL"],
+      ans:1,
+      exp_en:"No incoming event means no Reply Token — proactive messages need Push (with the User ID from Basic settings) and will consume quota.",
+      exp_zh:"沒有進來的事件就沒有 Reply Token——主動訊息要用 Push（搭配 Basic settings 的 User ID），且會消耗則數。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

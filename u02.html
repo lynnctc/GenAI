@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U2 · AI Agents &amp; Text Representation｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Agents</a>
+      <a href="#s2">2 vs Traditional</a>
+      <a href="#s3">3 Components</a>
+      <a href="#s4">4 Numbers</a>
+      <a href="#s5">5 Improve LLM</a>
+      <a href="#s6">6 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 2 · Week 2 (3/2)</div>
+    <h1>AI Agents &amp; Text Representation</h1>
+    <p class="h1-zh">AI 代理與文字數值化</p>
+    <div class="bi">
+      <p class="en lead">A plain LLM answers and stops. An <b>agent</b> keeps going: it plans, uses tools, remembers, observes the result, and tries again until the goal is met. This unit builds that mental model — and then digs one level deeper to ask how language becomes numbers at all: tokens, encodings, and the embeddings that give models a sense of meaning.</p>
+      <p class="zh">單純的 LLM 回答完就停了。<b>代理（Agent）</b>會繼續前進：規劃、用工具、記憶、觀察結果、再試一次，直到達成目標。本單元先建立這個心智模型——再往下挖一層：語言究竟怎麼變成數字？Token、編碼，以及讓模型「有語感」的嵌入向量。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Agent = LLM + planning + tools + memory</span>
+      <span class="chip">Goal-driven loop 目標導向迴圈</span>
+      <span class="chip">Encoding vs Embedding 編碼與嵌入</span>
+      <span class="chip">PE / RAG / Fine-tuning 三條改善路</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | Sets up 佈局: <b>U5–U7 RPA automation 自動化三部曲</b></p>
+  </section>
+
+  <!-- ============ 1 What is an agent ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>What Is an Agent?</h2><p class="h2-zh">什麼是代理？</p></div></div>
+    <div class="bi">
+      <p class="en">An agent is an <b>LLM-powered system designed to take actions and solve complex tasks autonomously</b>. Unlike a plain LLM that generates text and stops, an agent is equipped with three extra capabilities: <b>planning &amp; reflection</b> (analyze a problem, break it into steps, adjust based on new information), <b>tool access</b> (databases, APIs, software), and <b>memory</b> (store and retrieve information across steps).</p>
+      <p class="zh">代理是<b>以 LLM 為核心、能自主採取行動並解決複雜任務的系統</b>。與生成文字後就停止的單純 LLM 不同，代理多了三種能力：<b>規劃與反思</b>（分析問題、拆解步驟、依新資訊調整）、<b>工具存取</b>（資料庫、API、軟體），以及<b>記憶</b>（跨步驟儲存與取用資訊）。</p>
+    </div>
+    <h3>Five key characteristics <span class="zh">五大特性</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Autonomy 自主</h4><ul><li>Operates without human intervention, steering by objectives.<span class="zh">無需人為介入，依目標自主控制行動。</span></li></ul></div>
+      <div class="card"><h4>Perception 感知</h4><ul><li>Senses the environment via data sources: APIs, images, text.<span class="zh">透過 API、影像、文字等資料來源感知環境。</span></li></ul></div>
+      <div class="card"><h4>Decision-making 決策</h4><ul><li>Reasons toward specific goals.<span class="zh">用推理與演算法朝特定目標做決策。</span></li></ul></div>
+      <div class="card"><h4>Learning 學習</h4><ul><li>Improves over time with machine-learning techniques.<span class="zh">結合機器學習技術隨時間進步。</span></li></ul></div>
+      <div class="card"><h4>Interaction 互動</h4><ul><li>Works with humans, other agents, and systems.<span class="zh">與人類、其他代理及系統協作。</span></li></ul></div>
+    </div>
+    <div class="bi">
+      <p class="en"><b>Why build with agents?</b> LLMs excel at narrow tasks (translate this, draft that email) but fall short on broad tasks needing multiple steps, planning, and information beyond their knowledge — researching competitors, planning events, running customer support. Agents bridge that gap. Common use cases: recommendation systems, customer support, research (legal / finance / health), e-commerce, booking, reporting, financial analysis.</p>
+      <p class="zh"><b>為什麼要用代理？</b>LLM 擅長窄任務（翻譯、擬信），但需要多步驟、規劃、以及知識庫以外資訊的寬任務就力有未逮——研究競爭者、規劃活動、客戶支援。代理補上這個缺口。常見應用：推薦系統、客服、研究（法律／財務／健康）、電商、訂位、報告生成、財務分析。</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 Traditional AI vs agent ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Traditional AI vs. AI Agent</h2><p class="h2-zh">傳統 AI 與 AI 代理</p></div></div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Aspect 面向</th><th>Traditional AI 傳統 AI</th><th>AI Agent 代理</th></tr></thead>
+        <tbody>
+          <tr><td><b>Operation 運作模式</b></td><td>Instruction-driven: one command, one action, then stop. 指令導向：一個口令一個動作，做完即停。</td><td>Goal-driven: given a high-level goal, plans steps and iterates. 目標導向：只給最終目標，自主規劃步驟並循環迭代。</td></tr>
+          <tr><td><b>Interaction 互動流程</b></td><td>Single turn: input → output. 單次互動：輸入直接產出。</td><td>Loop: Observation → Action → Environment change, until the goal is met. 循環：觀察 → 行動 → 環境改變，直到達標。</td></tr>
+          <tr><td><b>Scope 通用性</b></td><td>Specialized — AlphaGo only plays Go; new task = retrain. 專用——AlphaGo 只會下棋，換任務要重訓。</td><td>General-purpose — an LLM core handles diverse tasks without retraining. 通用——LLM 核心可處理各種任務，無需重訓。</td></tr>
+          <tr><td><b>Feedback 反饋機制</b></td><td>Numerical reward (+1 win / −1 loss), hard to design. 數值獎勵（贏 +1 輸 −1），設計困難。</td><td>Textual feedback — reads error logs and rich messages directly. 語言反饋——直接讀懂錯誤訊息等文字資訊來修正行為。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🔁 The agent loop — booking a follow-up clinic slot 代理迴圈：掛一個回診號</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="ag-prev">← Prev</button>
+          <span class="stepno" id="ag-no"></span>
+          <button class="btn primary" id="ag-next">Next →</button>
+          <button class="btn" id="ag-play">▶ Auto-play</button>
+          <button class="btn" id="ag-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="ag-msg"></div>
+      <div class="sim-grid">
+        <div>
+          <p class="panel-label">Loop state 迴圈狀態</p>
+          <div class="pdv-strip" id="ag-state"></div>
+        </div>
+        <div>
+          <p class="panel-label">Agent's inner monologue 代理內心話</p>
+          <div class="inspect-note" id="ag-panel" style="min-height:140px"></div>
+        </div>
+      </div>
+    </div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 3 Components ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>The Three Pillars: Planning, Tools, Memory</h2><p class="h2-zh">三大支柱：規劃、工具、記憶</p></div></div>
+    <div class="bi">
+      <p class="en">The synergy between planning, tool utilization, and memory forms the foundation of effective agents. Each pillar has limitations today, but the three will likely remain fundamental to agent architecture.</p>
+      <p class="zh">規劃、工具運用與記憶三者的協同，構成有效代理的地基。每個支柱今天都有侷限，但這三根柱子大概率會一直是代理架構的根本。</p>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pillar 1</span> Planning — the brain 規劃：代理的大腦</button>
+      <div class="acc-b">
+        <ul class="bl">
+          <li>Task decomposition through chain-of-thought reasoning. <span class="zh">用思維鏈推理拆解任務（第 4 單元學過的 CoT 在這裡上工）。</span></li>
+          <li>Self-reflection on past actions and information. <span class="zh">對過去行動與資訊自我反思。</span></li>
+          <li>Adaptive learning and critical analysis of progress. <span class="zh">適應性學習、批判性檢視當前進度。</span></li>
+          <li>Without robust planning, complex automation fails — which defeats the agent's purpose. <span class="zh">規劃不牢，複雜自動化就會失敗——代理也失去存在意義。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pillar 2</span> Tool utilization — the hands 工具運用：代理的手</button>
+      <div class="acc-b">
+        <ul class="bl">
+          <li>Code interpreters and execution environments. <span class="zh">程式碼直譯器與執行環境。</span></li>
+          <li>Web search and scraping utilities. <span class="zh">網頁搜尋與擷取。</span></li>
+          <li>Mathematical calculators, image generation systems. <span class="zh">計算機、圖像生成系統。</span></li>
+          <li>Knowing <em>when and which</em> tool to use matters as much as having them. <span class="zh">「何時用哪個工具」與「有工具」同等重要。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">Pillar 3</span> Memory — the notebook 記憶：代理的筆記本</button>
+      <div class="acc-b">
+        <ul class="bl">
+          <li><b>Short-term (working) memory</b>: a buffer for immediate context; enables in-context learning; maintains continuity during a task. <span class="zh"><b>短期（工作）記憶</b>：即時上下文的緩衝區，支撐上下文內學習與任務連續性。</span></li>
+          <li><b>Long-term memory</b>: implemented with external vector stores for fast retrieval of history; valuable across tasks. <span class="zh"><b>長期記憶</b>：以外部向量資料庫實作，快速檢索歷史資訊，跨任務累積。</span></li>
+          <li>Vector stores work because of <em>embeddings</em> — the second half of this unit. <span class="zh">向量資料庫之所以可行，靠的正是「嵌入向量」——本單元下半場的主角。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 Words to numbers ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>From Words to Numbers: Tokens, Encoding, Embedding</h2><p class="h2-zh">文字數值化：Token、編碼、嵌入</p></div></div>
+    <div class="bi">
+      <p class="en">Models compute with numbers, not words. The pipeline: text is split into <b>tokens</b> (the smallest units — sometimes words, sometimes sub-words or roots), tokens get <b>IDs</b>, and IDs become <b>vectors</b>. How those vectors are built — sparse encodings or dense embeddings — determines whether the model can "feel" that <em>king</em> and <em>monarch</em> are related.</p>
+      <p class="zh">模型算的是數字，不是文字。流程是：文本切成 <b>token</b>（最小分割單位——有時是單字、有時是字根字首）、token 對應 <b>ID</b>、ID 再變成<b>向量</b>。向量怎麼造——稀疏編碼還是稠密嵌入——決定了模型能不能「感覺到」king 與 monarch 是親戚。</p>
+    </div>
+    <div class="callout"><span class="mark">Name clash<br>撞名警告</span><span>
+      In crypto news, an "AI token" is a <em>cryptocurrency</em> funding AI projects. In NLP — and in this course — a token is <b>the smallest unit of split text</b>. Same word, unrelated concepts.
+      <span class="zh">幣圈新聞裡的「AI token」是資助 AI 專案的<em>加密貨幣</em>；在 NLP 與本課程中，token 是<b>文本被分割的最小單位</b>。同一個詞，兩個不相干的概念。</span>
+    </span></div>
+
+    <h3>Three classic encodings <span class="zh">三種經典編碼</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>One-Hot 獨熱編碼</h4>
+        <ul>
+          <li>N categories → N binary columns; exactly one "1" per row.<span class="zh">N 個類別 → N 個 0/1 欄位，每列恰有一個 1。</span></li>
+          <li>Great for nominal data; neural-net friendly.<span class="zh">適合無序類別，對神經網路友善。</span></li>
+          <li>Drawback: dimensionality explodes — the curse of dimensionality.<span class="zh">缺點：維度爆炸——維度詛咒。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Ordinal 順序編碼</h4>
+        <ul>
+          <li>Each category gets an integer: Small=0, Medium=1, Large=2.<span class="zh">每類別一個整數：小 0、中 1、大 2。</span></li>
+          <li>Right when order is real (satisfaction levels).<span class="zh">類別真有順序時（滿意度）就對了。</span></li>
+          <li>Drawback: fake order misleads — Blue=2 is not "greater than" Red=0.<span class="zh">缺點：假順序會誤導——藍=2 並不「大於」紅=0。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Binary 二進位編碼</h4>
+        <ul>
+          <li>Ordinal first, then binary digits as columns: A=01, B=10, C=11.<span class="zh">先給序號再轉二進位欄位：A=01、B=10、C=11。</span></li>
+          <li>Middle ground — fewer columns than one-hot for many categories.<span class="zh">折衷方案——類別多時比獨熱省欄位。</span></li>
+          <li>Drawback: columns are unintuitive; order may be lost.<span class="zh">缺點：欄位難直觀解讀，順序資訊可能流失。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Embedding — vectors with meaning <span class="zh">嵌入：有語意的向量</span></h3>
+    <div class="bi">
+      <p class="en">An <b>embedding</b> converts categories (words, items, users) into <b>dense vectors of continuous numbers</b> whose <em>spatial distances mirror semantic similarity</em>. Three properties: dense representation (memory-efficient, information-rich), semantic meaning (synonyms end up close), and dimensionality reduction (a 10,000-word vocabulary can live in a 300-dimensional space). Famous pre-trained families: <b>Word2Vec</b> (Google), <b>GloVe</b> (Stanford), <b>FastText</b> (Facebook — sub-word n-grams handle rare and unseen words).</p>
+      <p class="zh"><b>嵌入</b>把類別（字詞、商品、使用者）轉成<b>稠密的連續數值向量</b>，且<em>向量間的距離對應語意相似度</em>。三大特性：稠密表示（省記憶體、資訊量大）、語意意義（同義詞在空間中相鄰）、降維（一萬字的詞彙表可以住進 300 維空間）。知名預訓練家族：<b>Word2Vec</b>（Google）、<b>GloVe</b>（Stanford）、<b>FastText</b>（Facebook——子詞 n-gram 讓罕見字與新字也有好向量）。</p>
+    </div>
+
+    <div class="widget">
+      <div class="sim-title" style="margin-bottom:8px">📐 Cosine similarity lab — do these words feel related? 餘弦相似度實驗室</div>
+      <div class="widget-row">
+        <label>Word A 詞 A</label>
+        <select id="cs-a"></select>
+        <label>Word B 詞 B</label>
+        <select id="cs-b"></select>
+        <button class="btn primary" id="cs-go">Compute 計算</button>
+      </div>
+      <div class="result-strip" id="cs-out"></div>
+      <p class="note">Toy 4-dimensional vectors for teaching (hand-crafted, not real Word2Vec) — real embeddings behave the same way in 300+ dimensions. 教學用的 4 維玩具向量（手工設計，非真實 Word2Vec）——真實嵌入在 300+ 維的行為相同。</p>
+    </div>
+
+    <h3>Encoding vs embedding at a glance <span class="zh">編碼與嵌入對照</span></h3>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th></th><th>Encoding 編碼</th><th>Embedding 嵌入</th></tr></thead>
+        <tbody>
+          <tr><td><b>Applications 應用</b></td><td>Compression (JPEG, MP3), character sets (ASCII, UTF-8), serialization (JSON, XML)</td><td>NLP (Word2Vec, GloVe), recommender systems, deep-learning entity vectors</td></tr>
+          <tr><td><b>Reversibility 可逆性</b></td><td>Often reversible (ASCII decodes back) — lossy compression is not 常可逆（有損壓縮除外）</td><td>Typically NOT reversible — no direct way back from vector to word 通常不可逆</td></tr>
+          <tr><td><b>Dimensionality 維度</b></td><td>Not necessarily changed 不一定改變</td><td>Usually reduced — 10,000 words → 300 dims 通常降維</td></tr>
+          <tr><td><b>Semantics 語意</b></td><td>None — "Red" and "Crimson" are unrelated columns 無——紅與緋紅是兩個無關欄位</td><td>Captured — similar meanings sit close together 有——語意相近者相鄰</td></tr>
+          <tr><td><b>Cost 成本</b></td><td>Cheap to compute 計算便宜</td><td>Costlier to learn and use; harder to interpret 學習與使用較貴、較難解釋</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bi">
+      <p class="en"><b>Which to use?</b> Small dataset, few categories → one-hot is fine. Large dataset, many categories, or any language task → embeddings win. NLP, recommendation, and image tasks all lean on embeddings today.</p>
+      <p class="zh"><b>怎麼選？</b>資料小、類別少 → 獨熱編碼就好。資料大、類別多、或任何語言任務 → 嵌入勝出。今日的 NLP、推薦系統、影像任務都倚賴嵌入。</p>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 5 Improve your LLM ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Three Ways to Improve Your LLM</h2><p class="h2-zh">改善 LLM 的三條路</p></div></div>
+    <div class="bi">
+      <p class="en">When the base model isn't good enough for your task, you have three escalating options. Click each to see when it's the right call — this decision returns in every later unit.</p>
+      <p class="zh">當基礎模型不夠好，你有三條由淺入深的路。點擊看各自適用時機——這個決策會在之後每個單元反覆出現。</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+      <button class="filebox imp" data-note="<b>Prompt Engineering 提示工程 — change what you ASK 改變你問的方式</b><br>Zero cost, instant iteration. Right when the model knows enough but answers poorly. Covered in Units 3–4.<span class='zh'>零成本、即時迭代。模型其實會、但答不好時的首選。第 3–4 單元。</span>"><span class="fb-code">Level 1</span><span class="fb-name">Prompt Engineering</span><span class="fb-en">ask better 問得更好</span></button>
+      <button class="filebox imp" data-note="<b>RAG 檢索增強生成 — change what it READS 改變它讀的資料</b><br>Retrieve your documents into the prompt at question time. Right for private, fresh, or citable knowledge. Embeddings power the retrieval. NotebookLM (U9) is RAG productized.<span class='zh'>問答當下把你的文件檢索進提示。適合私有、新鮮、需引用的知識。檢索靠的就是嵌入向量。U9 的 NotebookLM 就是產品化的 RAG。</span>"><span class="fb-code">Level 2</span><span class="fb-name">RAG</span><span class="fb-en">ground it 給它資料</span></button>
+      <button class="filebox imp" data-note="<b>Fine-tuning (PEFT) 微調 — change what it IS 改變它本身</b><br>Retrain (often parameter-efficiently, e.g. LoRA) on domain data so knowledge and style live in the weights. Highest cost, deepest change. Units 10–11.<span class='zh'>用領域資料再訓練（常用參數高效方法如 LoRA），讓知識與風格長進權重。成本最高、改變最深。第 10–11 單元。</span>"><span class="fb-code">Level 3</span><span class="fb-name">Fine-tuning (PEFT)</span><span class="fb-en">reshape it 重塑它</span></button>
+    </div>
+    <div class="filedetail" id="imp-note"><b>Click a level.</b> 點擊三條路，看何時該走哪一條。</div>
+
+    <h3>Today's model zoo <span class="zh">模型動物園</span></h3>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Type</th><th>What it is 是什麼</th></tr></thead>
+        <tbody>
+          <tr><td><b>GPT</b></td><td>The generalist — strong at language, reasoning, generation 通才：語言、推理、生成都強</td></tr>
+          <tr><td><b>MoE</b></td><td>Mixture of Experts — routes tasks to specialized sub-models for efficiency at scale 專家混合：把任務分派給子模型，大規模下更有效率</td></tr>
+          <tr><td><b>VLM</b></td><td>Vision-Language Model — understands images, diagrams, screenshots + text 視覺語言模型：看得懂圖、圖表、截圖與文字</td></tr>
+          <tr><td><b>LRM</b></td><td>Large Reasoning Model — multi-step reasoning, planning, decisions 大型推理模型：多步推理、規劃、決策</td></tr>
+          <tr><td><b>SLM</b></td><td>Small Language Model — light, fast, cheap; edge or private deployments 小型語言模型：輕快省，適合邊緣或私有部署</td></tr>
+          <tr><td><b>LAM</b></td><td>Large Action Model — acts via tools, APIs, environments 大型行動模型：透過工具與 API 實際行動</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout good"><span class="mark">Next stop<br>下一站</span><span>
+      Agents + tools + automation platforms = <b>RPA</b> (Robotic Process Automation) — the "enterprise brain" idea. Units 5–7 build real ones with Make × LINE × OpenAI.
+      <span class="zh">代理＋工具＋自動化平台＝<b>RPA</b>（機器人流程自動化）——「企業大腦」的想像。第 5–7 單元就用 Make × LINE × OpenAI 實際打造。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 6 Quiz ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u01.html"><span class="dir">← Previous · Unit 1</span>Introduction to Generative AI 生成式 AI 導論</a>
+    <a href="u03.html"><span class="dir">Next · Unit 3 →</span>Prompt Engineering I: Fundamentals 提示工程（一）：基礎</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- agent loop stepper ---- */
+  (function(){
+    const CELLS = ["Goal 目標","Observe 觀察","Plan 規劃","Act 行動","Feedback 反饋"];
+    const stateBox = document.getElementById("ag-state");
+    stateBox.innerHTML = CELLS.map((c,i)=>'<div class="pdv-cell" id="agc'+i+'" style="min-width:96px"><span class="nm">'+c+'</span><span class="val" id="agv'+i+'"></span></div>').join("");
+    makeStepper({
+      steps:[
+        {hi:0, vals:["📋","","","",""], msg:"<b>Goal given.</b> “Book me a follow-up appointment with Dr. Chen next week.” That's all the human says.<span class='zh'>人類只說一句：「幫我掛陳醫師下週的回診。」</span>",
+         panel:"A traditional system would need the exact date, clinic ID and time slot spelled out. I only got a goal — planning is on me.<span class='zh'>傳統系統需要人類給齊日期、診間、時段。我只拿到目標——規劃是我的事。</span>"},
+        {hi:1, vals:["📋","🗓️","","",""], msg:"<b>Observe.</b> Read the calendar API and the clinic's booking API.<span class='zh'>觀察：讀行事曆 API 與醫院掛號 API。</span>",
+         panel:"Patient is free Tue &amp; Thu afternoons. Dr. Chen's clinic runs Tue morning / Thu afternoon. Overlap: Thursday afternoon.<span class='zh'>病人週二四下午有空；陳醫師門診是週二上午／週四下午。交集：週四下午。</span>"},
+        {hi:2, vals:["📋","🗓️","🧠","",""], msg:"<b>Plan.</b> Decompose: check Thu slots → book earliest → add calendar event → notify patient.<span class='zh'>規劃拆解：查週四時段 → 掛最早的號 → 寫進行事曆 → 通知病人。</span>",
+         panel:"Chain-of-thought planning (Unit 4) applied to actions instead of arithmetic.<span class='zh'>這就是把思維鏈（第 4 單元）用在「行動」而非算術上。</span>"},
+        {hi:3, vals:["📋","🗓️","🧠","📞",""], msg:"<b>Act.</b> Call the booking API for Thursday 14:00.<span class='zh'>行動：呼叫掛號 API，訂週四 14:00。</span>",
+         panel:"Tool access in action — the agent executes, not just suggests.<span class='zh'>工具存取上場——代理是「執行」，不只是「建議」。</span>"},
+        {hi:4, vals:["📋","🗓️","🧠","📞","⚠️"], msg:"<b>Feedback — textual!</b> API returns: “Slot full. Next available: 15:30.”<span class='zh'>反饋（文字的！）：API 回覆「時段額滿，最近可掛 15:30」。</span>",
+         panel:"No numerical reward needed — the agent reads the error message itself and understands what to fix. This is the textual-feedback advantage from the table above.<span class='zh'>不需要數值獎勵——代理直接讀懂錯誤訊息並知道怎麼修正。這就是上表的「語言反饋」優勢。</span>"},
+        {hi:3, vals:["📋","🗓️","🧠","🔁",""], msg:"<b>Loop: act again.</b> Re-plan trivially, book 15:30 — success. Add to calendar, message the patient.<span class='zh'>迴圈再行動：改訂 15:30——成功。寫入行事曆、通知病人。</span>",
+         panel:"Observation → Action → Environment change, looped until the goal is met. One goal in, a finished task out.<span class='zh'>觀察 → 行動 → 環境改變，循環直到達標。輸入一個目標，輸出一件完成的事。</span>"},
+        {hi:0, vals:["✅","🗓️","🧠","📞","👍"], msg:"<b>Goal met.</b> Short-term memory held the loop together; long-term memory could remember the patient prefers afternoons.<span class='zh'>目標達成。短期記憶撐起整個迴圈；長期記憶則可記住病人偏好下午。</span>",
+         panel:"Planning + tools + memory — all three pillars appeared in one small booking task.<span class='zh'>規劃＋工具＋記憶——三大支柱在一個小小的掛號任務裡全數登場。</span>"}
+      ],
+      render(s){
+        document.getElementById("ag-msg").innerHTML = '<span>'+s.msg+'</span>';
+        document.getElementById("ag-panel").innerHTML = s.panel;
+        s.vals.forEach((v,i)=>{
+          document.getElementById("agv"+i).textContent = v;
+          document.getElementById("agc"+i).classList.toggle("hi", i===s.hi);
+        });
+      },
+      prev:"ag-prev", next:"ag-next", play:"ag-play", reset:"ag-reset", no:"ag-no"
+    });
+  })();
+
+  /* ---- cosine similarity lab ---- */
+  (function(){
+    const W = {
+      "king 國王":[0.9,0.8,0.1,0.2],
+      "monarch 君主":[0.85,0.75,0.15,0.25],
+      "nurse 護理師":[0.2,0.3,0.9,0.7],
+      "doctor 醫師":[0.3,0.35,0.85,0.75],
+      "apple 蘋果":[0.1,0.05,0.1,0.9]
+    };
+    const names = Object.keys(W);
+    const selA = document.getElementById("cs-a"), selB = document.getElementById("cs-b");
+    names.forEach(n=>{ selA.add(new Option(n,n)); selB.add(new Option(n,n)); });
+    selB.selectedIndex = 1;
+    document.getElementById("cs-go").addEventListener("click", ()=>{
+      const a = W[selA.value], b = W[selB.value];
+      let dot=0, na=0, nb=0;
+      for(let i=0;i<a.length;i++){ dot+=a[i]*b[i]; na+=a[i]*a[i]; nb+=b[i]*b[i]; }
+      const cos = dot / (Math.sqrt(na)*Math.sqrt(nb));
+      const verdict = cos > 0.95 ? "nearly synonyms 幾乎同義" : cos > 0.8 ? "clearly related 明顯相關" : cos > 0.5 ? "loosely related 弱相關" : "unrelated 不相關";
+      document.getElementById("cs-out").innerHTML =
+        '<div class="result-cell"><span class="rc-l">vector A</span><span class="rc-v">['+a.join(", ")+']</span></div>'
+        + '<div class="result-cell"><span class="rc-l">vector B</span><span class="rc-v">['+b.join(", ")+']</span></div>'
+        + '<div class="result-cell"><span class="rc-l">cosine similarity</span><span class="rc-v">'+cos.toFixed(3)+'</span></div>'
+        + '<div class="result-cell"><span class="rc-l">verdict 判讀</span><span class="rc-v">'+verdict+'</span></div>';
+    });
+  })();
+
+  /* ---- pickers ---- */
+  initPicker(".filebox.imp", "imp-note");
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"A hospital deploys a system: type the exact report ID, get that report summarized, done. Is this an agent?",
+    zh:"醫院部署了一個系統：輸入報告編號，它摘要那份報告，結束。這是代理嗎？",
+    opts:["Yes — it uses an LLM 是——它用了 LLM",
+          "No — it is instruction-driven, single-turn, with no loop or planning 不是——指令導向、單次互動，沒有迴圈與規劃",
+          "Yes — summarization is complex 是——摘要很複雜"],
+    ans:1,
+    exp_en:"Using an LLM doesn't make a system an agent. One command → one action → stop is the traditional pattern; agents take a goal and loop autonomously.",
+    exp_zh:"用了 LLM 不等於是代理。「一個口令一個動作然後停止」是傳統模式；代理拿到目標後自主循環。"
+  });
+  initCheckpoint("cp2", {
+    en:"Your model treats『高血壓』and『hypertension』as totally unrelated. Which representation upgrade fixes this?",
+    zh:"你的模型把「高血壓」和「hypertension」當成毫無關係的兩個東西。升級哪種表示法能解決？",
+    opts:["Wider one-hot vectors 更寬的獨熱向量",
+          "Embeddings — semantically similar terms end up close in vector space 嵌入向量——語意相近的詞在空間中彼此靠近",
+          "Ordinal encoding 順序編碼"],
+    ans:1,
+    exp_en:"One-hot columns are orthogonal by construction — no notion of similarity. Embeddings place related terms near each other, across languages too.",
+    exp_zh:"獨熱欄位天生互相垂直，沒有相似度概念。嵌入讓相關詞彼此靠近，跨語言也行。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"Which trio of capabilities distinguishes an agent from a plain LLM?",
+      zh:"哪三種能力把代理與單純的 LLM 區分開來？",
+      opts:["Planning &amp; reflection, tool access, memory 規劃反思、工具存取、記憶",
+            "Bigger vocabulary, faster GPU, more layers 更大詞彙、更快 GPU、更多層",
+            "Vision, speech, translation 視覺、語音、翻譯"],
+      ans:0,
+      exp_en:"The three pillars. A plain LLM generates text; an agent plans, acts through tools, and remembers across steps.",
+      exp_zh:"三大支柱。單純 LLM 只生成文字；代理會規劃、透過工具行動、跨步驟記憶。"
+    },
+    {
+      en:"AlphaGo needs retraining to do anything but Go; an LLM-based agent handles new tasks without retraining. This contrast is about…",
+      zh:"AlphaGo 換任務要重訓，LLM 代理不用。這個對比說的是……",
+      opts:["feedback mechanisms 反饋機制","specialized vs. general-purpose 專用 vs 通用","memory size 記憶容量"],
+      ans:1,
+      exp_en:"Traditional AI is task-specialized with a limited action space; the LLM core gives agents near-infinite output possibilities across tasks.",
+      exp_zh:"傳統 AI 針對特定任務、動作空間有限；LLM 核心讓代理跨任務擁有近乎無限的輸出可能。"
+    },
+    {
+      en:"An agent's long-term memory is typically implemented with…",
+      zh:"代理的長期記憶通常用什麼實作？",
+      opts:["a bigger context window 更大的上下文視窗","external vector stores 外部向量資料庫","printed logs 印出的紀錄檔"],
+      ans:1,
+      exp_en:"Short-term memory is the working context; long-term memory lives in external vector stores for fast retrieval — powered by embeddings.",
+      exp_zh:"短期記憶是工作上下文；長期記憶存在外部向量資料庫、可快速檢索——背後就是嵌入向量。"
+    },
+    {
+      en:"A column “Size: Small / Medium / Large” is best encoded with…",
+      zh:"「尺寸：小／中／大」欄位最適合的編碼是……",
+      opts:["one-hot encoding 獨熱編碼","ordinal encoding — the order is real 順序編碼——順序是真實的","binary encoding 二進位編碼"],
+      ans:1,
+      exp_en:"Small &lt; Medium &lt; Large is a genuine order, exactly what ordinal encoding preserves. One-hot would discard it.",
+      exp_zh:"小＜中＜大是真實順序，正是順序編碼保留的資訊。獨熱編碼反而會丟掉它。"
+    },
+    {
+      en:"Why can't you generally recover the original word from its embedding vector?",
+      zh:"為什麼通常無法從嵌入向量還原出原本的字？",
+      opts:["Embeddings are typically not reversible 嵌入通常不可逆",
+            "Vectors are encrypted 向量有加密",
+            "You can — just round the numbers 可以，四捨五入即可"],
+      ans:0,
+      exp_en:"Unlike ASCII-style encodings, embeddings are lossy many-to-fewer-dimensions mappings — reversibility is not part of the design.",
+      exp_zh:"不像 ASCII 這類可解碼的編碼，嵌入是往低維度的有損映射——可逆性本來就不在設計目標裡。"
+    },
+    {
+      en:"Your chatbot must cite the hospital's own, frequently-updated SOPs. The most fitting improvement path is…",
+      zh:"你的聊天機器人必須引用院內、且經常更新的 SOP。最合適的改善路徑是……",
+      opts:["fine-tuning every week 每週微調一次",
+            "RAG — retrieve current SOP passages at question time RAG——問答當下檢索最新 SOP 段落",
+            "raising max length 調大輸出長度"],
+      ans:1,
+      exp_en:"Fresh + private + citable = RAG's home turf. Fine-tuning bakes in knowledge that goes stale; prompt engineering alone can't add unseen documents.",
+      exp_zh:"新鮮＋私有＋要引用＝RAG 的主場。微調會把知識固化到過期；純提示工程給不了它沒看過的文件。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

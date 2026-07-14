@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U6 · RPA II: Image &amp; Vision Automation｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Text-to-Image</a>
+      <a href="#s2">2 Project B</a>
+      <a href="#s3">3 Project C</a>
+      <a href="#s4">4 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 6 · Week 6 (3/30)</div>
+    <h1>RPA II: Image &amp; Vision Automation</h1>
+    <p class="h1-zh">流程自動化（二）：圖像與視覺</p>
+    <div class="bi">
+      <p class="en lead">Last week your robot learned to read and write. This week it learns to <b>see and draw</b>. First the craft of text-to-image prompting (the "spells"), then two full pipelines: Project B pushes a daily weather illustration to LINE via DALL·E, and Project C reads health-report images with GPT-4V and sends caring reminders.</p>
+      <p class="zh">上週機器人學會讀與寫，本週它學會<b>看與畫</b>。先練文生圖提示詞（俗稱「咒語」）的功夫，再完成兩條完整管線：專案 B 用 DALL·E 每天把天氣插圖推播到 LINE；專案 C 用 GPT-4V 讀健檢報告圖片、送出貼心叮嚀。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Text-to-Image tools 文生圖工具地圖</span>
+      <span class="chip">Prompt "spells" 咒語設計</span>
+      <span class="chip">Project B: DALL·E weather push 天氣推播</span>
+      <span class="chip">Project C: GPT-4V OCR 報告辨識</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | Builds on 基礎: <b><a href="u05.html">U5 Make × LINE wiring 串接</a></b></p>
+  </section>
+
+  <!-- ============ 1 Text-to-image ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Text-to-Image: Learning the Spells</h2><p class="h2-zh">文生圖：學會下咒語</p></div></div>
+    <div class="bi">
+      <p class="en">Text-to-image models generate high-quality pictures from natural-language descriptions — which is why "prompt spells" (咒語) became a craft of its own. Common tools: <b>DALL·E</b>, <b>Midjourney</b>, <b>Stable Diffusion</b>, <b>Adobe Firefly</b>, <b>Leonardo AI</b>, <b>Deep Dream Generator</b>, <b>Fotor</b>, <b>MyEdit</b>. Microsoft <b>Copilot</b> bundles several: Bing search + ChatGPT dialogue + DALL·E 3 (Image Creator) + Suno music — a free playground for this unit.</p>
+      <p class="zh">文生圖模型根據自然語言描述生成高品質圖像——「咒語」因此成為一門手藝。常見工具：<b>DALL·E</b>、<b>Midjourney</b>、<b>Stable Diffusion</b>、<b>Adobe Firefly</b>、<b>Leonardo AI</b>、<b>Deep Dream Generator</b>、<b>Fotor</b>、<b>MyEdit</b>。微軟 <b>Copilot</b> 打包了好幾樣：Bing 搜尋＋ChatGPT 對話＋DALL·E 3（Image Creator）＋Suno 音樂——本單元的免費練功場。</p>
+    </div>
+
+    <div class="widget">
+      <div class="sim-title" style="margin-bottom:8px">🪄 Spell builder — compose an image prompt 咒語產生器</div>
+      <div class="widget-row"><label style="min-width:130px">Subject 主體</label><select id="sp-subj">
+        <option>a golden retriever wearing a raincoat 穿雨衣的黃金獵犬</option>
+        <option>a friendly nurse robot 親切的護理機器人</option>
+        <option>a cozy hospital lobby 溫馨的醫院大廳</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:130px">Action &amp; scene 動作場景</label><select id="sp-act">
+        <option>splashing through puddles on a rainy street 在雨天街道踩水花</option>
+        <option>handing an umbrella to a child 遞雨傘給小朋友</option>
+        <option>watching the storm through a big window 隔著大窗看暴雨</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:130px">Style 風格</label><select id="sp-style">
+        <option>watercolor illustration 水彩插畫</option>
+        <option>3D cartoon render 3D 卡通渲染</option>
+        <option>studio-ghibli-inspired animation style 吉卜力風動畫</option>
+        <option>flat vector infographic style 扁平向量資訊圖風</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:130px">Light &amp; mood 光線氛圍</label><select id="sp-mood">
+        <option>soft morning light, cheerful mood 柔和晨光、愉快氛圍</option>
+        <option>dramatic storm clouds, moody lighting 戲劇性烏雲、陰鬱光線</option>
+        <option>warm golden-hour glow 溫暖的黃金時刻光</option>
+      </select></div>
+      <pre class="code" id="sp-out" style="white-space:pre-wrap"></pre>
+      <p class="note">Paste the assembled spell into Copilot / DALL·E and iterate — specific subjects, styles and lighting beat vague adjectives. 把組好的咒語貼進 Copilot／DALL·E 反覆調整——具體的主體、風格與光線，勝過模糊的形容詞。</p>
+    </div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 2 Project B ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Project B: Animal Weather Push (LINE + ChatGPT + DALL·E)</h2><p class="h2-zh">專案 B：趣味動物天氣推播</p></div></div>
+    <div class="bi">
+      <p class="en">Every morning, subscribers get a cute animal illustration <em>drawn for today's weather</em>, plus a one-line caption. Five modules chained — notice how it is literally <b>prompt chaining (Unit 4) drawn as boxes</b>: each module's output feeds the next module's prompt.</p>
+      <p class="zh">每天早上，訂閱者收到一張<em>依今日天氣繪製</em>的可愛動物插圖與一句說明。五個模組串成一線——注意它根本就是<b>把第四單元的提示鏈畫成積木</b>：每個模組的輸出餵給下一個模組的提示。</p>
+    </div>
+
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🐾 Project B pipeline 管線步進器</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="pb-prev">← Prev</button>
+          <span class="stepno" id="pb-no"></span>
+          <button class="btn primary" id="pb-next">Next →</button>
+          <button class="btn" id="pb-play">▶ Auto-play</button>
+          <button class="btn" id="pb-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="pb-msg"></div>
+      <div class="pdv-strip" id="pb-flow" style="margin-bottom:12px"></div>
+      <pre class="code" id="pb-code" style="white-space:pre-wrap;min-height:110px"></pre>
+    </div>
+    <div class="callout"><span class="mark">Label your data<br>標明資料</span><span>
+      When passing weather data to ChatGPT, <b>mark the content explicitly</b> (將內容明確標示) — e.g. wrap it as “Weather data: …”. Unlabeled numbers invite misreading, the same separator discipline as Unit 3's ### rule.
+      <span class="zh">把氣象資料傳給 ChatGPT 時要<b>明確標示內容</b>——例如包成「氣象資料：…」。沒標籤的數字容易被誤讀，跟第三單元的 ### 分隔符紀律是同一件事。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 3 Project C ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Project C: Health-Report Reminder (Dropbox + GPT-4V + LINE)</h2><p class="h2-zh">專案 C：健檢圖片報告叮嚀推播</p></div></div>
+    <div class="bi">
+      <p class="en">Drop a health-report <em>image</em> into a Dropbox folder; the robot reads it with GPT-4V (vision OCR), extracts the findings, and pushes a caring reminder to LINE. Setup: a Dropbox account with <b>three folders</b> — <code class="inline">Image File</code> (example images), <code class="inline">text</code> (example .txt files), <code class="inline">generate</code> (empty; receives generated voice files in Unit 7).</p>
+      <p class="zh">把健檢報告的<em>圖片</em>丟進 Dropbox 資料夾，機器人用 GPT-4V（視覺 OCR）讀取、抽出重點，推播貼心叮嚀到 LINE。前置：Dropbox 帳號建<b>三個資料夾</b>——<code class="inline">Image File</code>（放範例圖片）、<code class="inline">text</code>（放範例 txt）、<code class="inline">generate</code>（空的，第七單元存放生成的語音檔）。</p>
+    </div>
+    <div class="flow">
+      <button class="flow-node pc" data-note="<b>Dropbox — Watch Files 監看資料夾</b><br>The trigger: fires whenever a new file lands in the Image File folder.<span class='zh'>觸發器：Image File 資料夾一有新檔就啟動。</span>"><b>1 · Dropbox: Watch Files</b><span class="zh">監看資料夾，放入想解析的圖片</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pc" data-note="<b>Dropbox — Download a File 下載檔案</b><br>Retrieves the actual image bytes so the next module can see them.<span class='zh'>把圖片內容真正下載下來，下一個模組才「看得到」。</span>"><b>2 · Dropbox: Download a File</b><span class="zh">下載檔案內容</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pc" data-note="<b>OpenAI — Analyze Images (GPT-4V) 影像分析</b><br>Vision OCR: reads the report image, extracts values and findings, and drafts the reminder text.<span class='zh'>視覺 OCR：讀報告圖片、抽出數值與發現、擬出叮嚀文字。</span>"><b>3 · OpenAI: Analyze Images (vision)</b><span class="zh">GPT-4V 做 OCR 與解讀</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pc" data-note="<b>LINE — Send a Push / Broadcast Message 推播</b><br>Proactive message → needs the User ID (Basic settings) and consumes monthly quota — the trade-off from Unit 5.<span class='zh'>主動訊息 → 需要 User ID（Basic settings）且消耗每月則數——第五單元講過的取捨。</span>"><b>4 · LINE: Send Push / Broadcast</b><span class="zh">推播叮嚀給使用者</span></button>
+    </div>
+    <div class="filedetail" id="pc-note" style="margin-top:12px"><b>Click each module.</b> 點擊每個模組看它的職責。</div>
+    <div class="callout good"><span class="mark">Combine B &amp; C<br>合體技</span><span>
+      The course deck ends by <b>combining Projects B and C</b> into one scenario — vision reading plus image generation plus push, all in a single flow. Once modules are Lego bricks, recombining them is the whole game.
+      <span class="zh">講義最後把<b>專案 B 與 C 合併</b>成一條情境——視覺辨識＋圖片生成＋推播一氣呵成。當模組變成樂高積木，重組就是全部的玩法。</span>
+    </span></div>
+    <div class="callout"><span class="mark">⚠️ Privacy<br>隱私紅線</span><span>
+      Class exercises use <b>sample images only — never real patient reports</b>. Uploading real health data to third-party clouds (Dropbox, OpenAI) without consent violates privacy law — Unit 12 shows the real-world cases.
+      <span class="zh">課堂練習<b>一律使用範例圖片，絕不用真實病人報告</b>。未經同意把真實健康資料上傳第三方雲端（Dropbox、OpenAI）違反個資法——第 12 單元有真實案例。</span>
+    </span></div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 4 Quiz ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u05.html"><span class="dir">← Previous · Unit 5</span>RPA I: Automation &amp; Chatbot 流程自動化（一）</a>
+    <a href="u07.html"><span class="dir">Next · Unit 7 →</span>RPA III: Speech &amp; Data 流程自動化（三）：語音與資料</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- spell builder ---- */
+  (function(){
+    const ids = ["sp-subj","sp-act","sp-style","sp-mood"];
+    const out = document.getElementById("sp-out");
+    function strip(s){ return s.replace(/[一-鿿，、（）「」…]+/g,"").replace(/\s+/g," ").trim(); }
+    function build(){
+      const parts = ids.map(id => strip(document.getElementById(id).value));
+      out.textContent = parts[0] + " " + parts[1] + ", " + parts[2] + ", " + parts[3] + ", high detail";
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener("change", build));
+    build();
+  })();
+
+  /* ---- Project B pipeline stepper ---- */
+  (function(){
+    const NODES = ["Weather API 氣象","ChatGPT 整理","ChatGPT 一句話","DALL·E 繪圖","LINE 推播"];
+    const flow = document.getElementById("pb-flow");
+    flow.innerHTML = NODES.map((n,i)=>'<div class="pdv-cell" id="pbc'+i+'" style="min-width:110px"><span class="nm">'+n+'</span></div>').join("");
+    makeStepper({
+      steps:[
+        {hi:0, msg:"<b>1 · Fetch the weather.</b> Connect the weather service and pull today's forecast data.<span class='zh'>連結氣象服務，抓今天的預報資料。</span>",
+         code:"{ \"city\": \"Chiayi\", \"condition\": \"heavy rain\",\n  \"temp\": \"18°C\", \"pop\": \"90%\" }"},
+        {hi:1, msg:"<b>2 · Interpret with ChatGPT.</b> Pass the extracted weather data — content clearly labeled — for interpretation.<span class='zh'>把擷取的氣象資料（明確標示）傳給 ChatGPT 解讀。</span>",
+         code:"Weather data: heavy rain, 18°C, 90% chance of rain.\nSummarize today's weather advice for commuters in one\nfriendly sentence (zh-tw)."},
+        {hi:2, msg:"<b>3 · Compress to one drawable line.</b> Turn the advice into a single sentence ready for illustration.<span class='zh'>把內容轉成「一句可以拿去畫圖的話」。</span>",
+         code:"→ \"A chilly rainy day — bring a big umbrella and\n   watch out for puddles!\""},
+        {hi:3, msg:"<b>4 · Draw with DALL·E.</b> The auto-generated sentence becomes the image prompt — your §1 spell skills, executed by a robot.<span class='zh'>自動產出的句子成為繪圖提示——§1 的咒語功夫，由機器人代打。</span>",
+         code:"Prompt to DALL·E:\n\"a golden retriever in a yellow raincoat splashing\nthrough puddles, heavy rain, watercolor illustration,\ncheerful mood\"  + one-line caption text"},
+        {hi:4, msg:"<b>5 · Push to LINE.</b> Image + caption sent to subscribers. Automation complete — it runs every morning without you.<span class='zh'>圖片＋說明推播給訂閱者。自動化完成——每天早上自己跑，不用你動手。</span>",
+         code:"LINE Send a Push Message:\n  image: {{DALL·E output URL}}\n  text:  今天嘉義有大雨（18°C），出門記得帶傘！🐕☔"}
+      ],
+      render(s){
+        document.getElementById("pb-msg").innerHTML = '<span>'+s.msg+'</span>';
+        document.getElementById("pb-code").textContent = s.code;
+        NODES.forEach((_,i)=>document.getElementById("pbc"+i).classList.toggle("hi", i===s.hi));
+      },
+      prev:"pb-prev", next:"pb-next", play:"pb-play", reset:"pb-reset", no:"pb-no"
+    });
+  })();
+
+  /* ---- Project C picker ---- */
+  initPicker(".flow-node.pc", "pc-note");
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"Which prompt will most reliably produce the image you actually want?",
+    zh:"哪個提示最能穩定生出你要的圖？",
+    opts:["“a nice dog picture” 「一張好看的狗圖」",
+          "“a golden retriever in a yellow raincoat, watercolor illustration, soft morning light” 「穿黃雨衣的黃金獵犬，水彩插畫，柔和晨光」",
+          "“IMPORTANT: make it beautiful!!!” 「重要：一定要漂亮！！！」"],
+    ans:1,
+    exp_en:"Subject + style + lighting — concrete nouns and named styles steer diffusion models; vague adjectives and emphasis marks do not.",
+    exp_zh:"主體＋風格＋光線——具體名詞與明確風格才能駕馭生圖模型；模糊形容詞與驚嘆號沒有用。"
+  });
+  initCheckpoint("cp2", {
+    en:"Project C uses GPT-4V instead of the plain GPT-4o text model. Why?",
+    zh:"專案 C 用 GPT-4V 而不是純文字的 GPT-4o，為什麼？",
+    opts:["GPT-4V is cheaper GPT-4V 比較便宜",
+          "The input is an IMAGE — a vision model must read (OCR) it first 輸入是「圖片」——需要視覺模型先讀出內容",
+          "GPT-4o cannot write Chinese GPT-4o 不會中文"],
+    ans:1,
+    exp_en:"Health reports arrive as images here; Analyze Images (vision) performs the OCR + understanding that a text-only model cannot.",
+    exp_zh:"這裡的健檢報告是圖片；Analyze Images（視覺）負責純文字模型做不到的 OCR 與理解。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"Project B chains: weather API → ChatGPT interpret → one-line sentence → DALL·E → LINE. This design is an application of…",
+      zh:"專案 B 的串鏈：氣象 → ChatGPT 解讀 → 一句話 → DALL·E → LINE。這個設計是哪個技巧的應用？",
+      opts:["prompt chaining — each output feeds the next prompt 提示鏈——每段輸出餵給下一段提示",
+            "self-consistency 自我一致性",
+            "fine-tuning 微調"],
+      ans:0,
+      exp_en:"Exactly Unit 4's prompt chaining, drawn as no-code modules: transform stage by stage toward the final state.",
+      exp_zh:"正是第四單元的提示鏈，用無程式碼模組畫出來：一段一段轉換直到最終狀態。"
+    },
+    {
+      en:"Why compress the weather advice into ONE sentence before DALL·E?",
+      zh:"為什麼進 DALL·E 前要先把內容壓成「一句話」？",
+      opts:["DALL·E charges per word DALL·E 按字數收費",
+            "Image models want one focused scene description, not a paragraph of data 生圖模型要的是一個聚焦的場景描述，不是一段資料",
+            "LINE cannot send long texts LINE 不能傳長文"],
+      ans:1,
+      exp_en:"A single vivid sentence is a drawable prompt; raw forecast numbers are not. The chain includes a dedicated compression step for exactly this reason.",
+      exp_zh:"一句生動的話才是能拿去畫的咒語；原始預報數字不是。這條鏈特地安排壓縮步驟正是為此。"
+    },
+    {
+      en:"In Project C, which module is the trigger?",
+      zh:"專案 C 裡，哪個模組是觸發器？",
+      opts:["OpenAI Analyze Images","Dropbox Watch Files — a new file starts the flow Dropbox Watch Files——新檔案落地即啟動","LINE Send Push"],
+      ans:1,
+      exp_en:"Watch Files fires on new files in the folder; Download, Analyze, and Push are the actions that follow.",
+      exp_zh:"Watch Files 監看資料夾的新檔案；Download、Analyze、Push 是後續的動作模組。"
+    },
+    {
+      en:"Why must class exercises use sample images rather than real patient reports?",
+      zh:"為什麼課堂練習必須用範例圖片、不能用真實病人報告？",
+      opts:["Real reports are too large 真實報告檔案太大",
+            "Uploading real health data to third-party clouds without consent violates privacy law 未經同意上傳真實健康資料到第三方雲端違反個資法",
+            "GPT-4V refuses medical images GPT-4V 拒讀醫療影像"],
+      ans:1,
+      exp_en:"Health data is specially protected personal data. Dropbox and OpenAI are external clouds — Unit 12 covers the legal framework and real leak cases.",
+      exp_zh:"健康資料屬特種個資。Dropbox 與 OpenAI 都是外部雲端——第 12 單元會講法規框架與真實外洩案例。"
+    },
+    {
+      en:"Copilot bundles Bing + ChatGPT + DALL·E 3 + Suno. Which pairing is correct?",
+      zh:"Copilot 打包了 Bing＋ChatGPT＋DALL·E 3＋Suno。哪個配對正確？",
+      opts:["DALL·E 3 → music generation 音樂生成",
+            "Suno → ~1-minute songs; DALL·E 3 → Image Creator Suno 生成約 1 分鐘歌曲；DALL·E 3 是 Image Creator",
+            "Bing → image generation 圖片生成"],
+      ans:1,
+      exp_en:"Bing searches, ChatGPT converses, DALL·E 3 draws (Image Creator), Suno composes ~1-minute songs — Unit 7 uses Suno for music.",
+      exp_zh:"Bing 搜尋、ChatGPT 對話、DALL·E 3 畫圖（Image Creator）、Suno 作約一分鐘的歌——第七單元就用 Suno 玩音樂。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

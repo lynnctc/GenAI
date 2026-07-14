@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U7 · RPA III: Speech &amp; Data Automation｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Speech D/E</a>
+      <a href="#s2">2 Sheets F</a>
+      <a href="#s3">3 Music &amp; MV</a>
+      <a href="#s4">4 Model map</a>
+      <a href="#s5">5 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 7 · Week 8 (4/13) · HW2 released 作業二釋出</div>
+    <h1>RPA III: Speech &amp; Data Automation</h1>
+    <p class="h1-zh">流程自動化（三）：語音與資料</p>
+    <div class="bi">
+      <p class="en lead">The final RPA session completes your robot's senses: Project D gives it a <b>voice</b> (OpenAI TTS), Project E gives it <b>ears</b> (Whisper turns videos into transcripts), and Project F teaches it <b>bookkeeping</b> (GPT consolidates Google Sheets, with the Router splitting flows). For fun and for your creative portfolio: text-to-music with Suno and music-to-video with Noisee AI.</p>
+      <p class="zh">RPA 最終回補齊機器人的感官：專案 D 給它<b>聲音</b>（OpenAI TTS）、專案 E 給它<b>耳朵</b>（Whisper 把影音變逐字稿）、專案 F 教它<b>記帳</b>（GPT 整理 Google Sheet，Router 分流）。加碼創作：Suno 文生音樂、Noisee AI 音樂生影片。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Project D: TTS 文字轉語音</span>
+      <span class="chip">Project E: Whisper 逐字稿</span>
+      <span class="chip">Project F: Sheets + Router 資料路由</span>
+      <span class="chip">Suno &amp; Noisee 音樂與 MV</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | <a href="hw.html#hw2">HW2: build your own Make flow, due 5/4 with in-class sharing 自建流程，5/4 截止並課堂分享</a></p>
+  </section>
+
+  <!-- ============ 1 Projects D & E ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Projects D &amp; E: a Voice and Ears</h2><p class="h2-zh">專案 D／E：聲音與耳朵</p></div></div>
+    <div class="cards2">
+      <div class="card"><h4>Project D · Text-to-Speech 文字轉語音</h4>
+        <ol>
+          <li>Trigger: a text file lands in Dropbox's <code class="inline">text</code> folder.<span class="zh">觸發：文字檔進入 Dropbox 的 text 資料夾。</span></li>
+          <li>OpenAI <b>TTS</b> module converts the text to a natural voice audio file.<span class="zh">OpenAI TTS 模組把文字轉成自然語音檔。</span></li>
+          <li>Save the audio into the <code class="inline">generate</code> folder (created in U6) / push via LINE.<span class="zh">語音檔存入 U6 建立的 generate 資料夾，或經 LINE 推播。</span></li>
+        </ol>
+      </div>
+      <div class="card"><h4>Project E · Video to transcript 影音轉逐字稿</h4>
+        <ol>
+          <li>Input: an audio or video file (lecture, meeting, health-education clip).<span class="zh">輸入：影音檔（課程、會議、衛教影片）。</span></li>
+          <li>OpenAI <b>Whisper</b> transcribes speech to text.<span class="zh">OpenAI Whisper 把語音轉成文字。</span></li>
+          <li>Chain onward: summarize with GPT-4o, then push or file the result.<span class="zh">繼續串鏈：交給 GPT-4o 摘要，再推播或歸檔。</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout info"><span class="mark">Mirror pair<br>鏡像雙生</span><span>
+      TTS and Whisper are mirror images: <b>TTS = text → speech</b>, <b>Whisper = speech → text</b>. Chain E → A → D and you get: video → transcript → summary → spoken summary. Healthcare use: turn discharge instructions into audio for patients with low literacy.
+      <span class="zh">TTS 與 Whisper 互為鏡像：<b>TTS＝文字→語音</b>、<b>Whisper＝語音→文字</b>。把 E → A → D 串起來：影片→逐字稿→摘要→語音摘要。醫療應用：把出院指導轉成語音，照顧識字不便的病人。</span>
+    </span></div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 2 Project F ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Project F: Google Sheets + the Router</h2><p class="h2-zh">專案 F：Google Sheet 彙整與 Router 分流</p></div></div>
+    <div class="bi">
+      <p class="en">Project F reads rows from a Google Sheet, has GPT consolidate and clean the data, and writes results back — simple read/write plus one new power tool: the <b>Router</b>. A Router splits one flow into multiple branches, each with its own filter condition, so one trigger can drive several different actions.</p>
+      <p class="zh">專案 F 從 Google Sheet 讀資料列、讓 GPT 彙整清理、再寫回試算表——簡易讀寫之外多了一件新武器：<b>Router</b>。Router 把一條流程分岔成多條支線，各自帶篩選條件，讓一個觸發器驅動多種不同動作。</p>
+    </div>
+    <div class="flow">
+      <button class="flow-node pf" data-note="<b>Google Sheets — Watch/Search Rows 讀取資料列</b><br>The trigger pulls new or matching rows from the sheet.<span class='zh'>觸發器抓取新的或符合條件的資料列。</span>"><b>1 · Sheets: read rows</b><span class="zh">讀取資料列</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pf" data-note="<b>OpenAI — consolidate 彙整</b><br>GPT cleans, categorizes, or summarizes the rows (e.g., unify inconsistent department names).<span class='zh'>GPT 清理、分類或摘要資料（例如統一寫法不一的科別名稱）。</span>"><b>2 · GPT: clean &amp; consolidate</b><span class="zh">清理、分類、彙整</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pf" data-note="<b>Router 路由器</b><br>Splits the flow: each branch has a filter (e.g., 'urgent' vs 'routine') and its own downstream actions — update the sheet, or also alert via LINE.<span class='zh'>分岔點：每條支線設篩選（如「急件」vs「例行」），各自接不同動作——更新試算表，或再加 LINE 警示。</span>"><b>3 · Router</b><span class="zh">依條件分流</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node pf" data-note="<b>Branches 支線</b><br>Branch 1: Update a Row (write back). Branch 2: LINE push for rows needing attention. One trigger, many outcomes.<span class='zh'>支線一：Update a Row 寫回。支線二：需要注意的列用 LINE 推播。一個觸發，多種結果。</span>"><b>4 · Update Row ／ LINE alert</b><span class="zh">寫回試算表／推播警示</span></button>
+    </div>
+    <div class="filedetail" id="pf-note" style="margin-top:12px"><b>Click each stage.</b> 點擊每個階段看說明。</div>
+  </section>
+
+  <!-- ============ 3 Music & MV ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Creative Corner: Text-to-Music &amp; Music-to-Video</h2><p class="h2-zh">創作角落：文生音樂與音樂生影片</p></div></div>
+    <div class="bi">
+      <p class="en">Type a prompt into <b>Suno</b> (also inside Copilot) and it generates artwork, lyrics, and a ~1-minute song. Good lyrics follow song structure — assemble one below. Then feed the Suno song link into <b>Noisee AI</b> (via Discord) to generate a music video. These tools power <a href="hw.html#hw3">HW3, your multimodal creation</a>.</p>
+      <p class="zh">在 <b>Suno</b>（Copilot 內也有）輸入提示，它會生成封面、歌詞與約一分鐘的歌。好歌詞要懂歌曲結構——用下方組裝器拼一首。再把 Suno 歌曲連結餵給 <b>Noisee AI</b>（透過 Discord）生成 MV。這些工具就是 <a href="hw.html#hw3">作業三「多模態創作」</a>的武器。</p>
+    </div>
+
+    <div class="widget">
+      <div class="sim-title" style="margin-bottom:8px">🎼 Song structure builder 歌曲結構組裝器</div>
+      <div class="widget-row">
+        <button class="btn sb" data-p="A">+ Verse 主歌 (A)</button>
+        <button class="btn sb" data-p="B">+ Chorus 副歌 (B)</button>
+        <button class="btn sb" data-p="C">+ Transition 過渡句 (C)</button>
+        <button class="btn sb" data-p="D">+ Hook 流行句 (D)</button>
+        <button class="btn sb" data-p="E">+ Bridge 橋段 (E)</button>
+        <button class="btn" id="sb-clear">✕ Clear 清空</button>
+      </div>
+      <div class="pdv-strip" id="sb-out" style="min-height:44px;margin-top:10px"></div>
+      <p class="note" id="sb-note">Start simple: an A + B structure is enough for your first song. 初學先寫簡單的：A＋B 兩段就夠了。</p>
+    </div>
+
+    <h3>Noisee AI: from song to MV <span class="zh">Noisee AI：從歌到 MV</span></h3>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">4 steps</span> Music-video generation steps 音樂生影片四步驟</button>
+      <div class="acc-b">
+        <ol class="bl">
+          <li><b>Setup</b>: register and log in on Discord. <span class="zh">前置：在 Discord 註冊登入。</span></li>
+          <li><b>Server</b>: create a private server for privacy, then use Noisee AI inside it. <span class="zh">建立專屬 Server 保護隱私，在其中使用 Noisee AI。</span></li>
+          <li><b>Generate</b>: choose “generate mv”, paste the Suno song link, set the MV length (default 15 seconds). <span class="zh">選 generate mv、貼上 SUNO 歌曲連結、指定長度（預設 15 秒）。</span></li>
+          <li><b>Customize &amp; submit</b>: use “edit” to regenerate scenes you dislike, then submit — generation time depends on system load. <span class="zh">不滿意的畫面用 edit 重生，提交後等待生成——時間視系統負載而定。</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 Model map ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Six Projects, Five Models — the Capability Map</h2><p class="h2-zh">六專案五模型：能力對照</p></div></div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Model 模型</th><th>Modality 模態</th><th>Used in 專案</th><th>Healthcare example 醫療例子</th></tr></thead>
+        <tbody>
+          <tr><td><b>GPT-4o</b></td><td>text → text 文字進文字出</td><td>A, B, F</td><td>Summarize referral letters 轉診單摘要</td></tr>
+          <tr><td><b>DALL·E</b></td><td>text → image 文字進圖像出</td><td>B</td><td>Patient-education illustrations 衛教插圖</td></tr>
+          <tr><td><b>GPT-4V</b></td><td>image → text 圖像進文字出</td><td>C</td><td>Read report images (OCR) 讀報告圖片</td></tr>
+          <tr><td><b>TTS</b></td><td>text → speech 文字進語音出</td><td>D</td><td>Spoken discharge instructions 出院指導語音</td></tr>
+          <tr><td><b>Whisper</b></td><td>speech → text 語音進文字出</td><td>E</td><td>Transcribe teaching videos 教學影片逐字稿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout good"><span class="mark">HW 2<br>作業二</span><span>
+      Self-learn one simple Make RPA flow online, split it into steps as a PPT for classmates, and provide the example page link plus the <b>Blueprint JSON</b> file. Due <b>5/4</b>, with in-class sharing that week. See <a href="hw.html#hw2">assignment page</a>.
+      <span class="zh">上網自學一個簡單的 MAKE RPA 流程，依步驟切割做成 PPT 供同學參考，並提供範例網頁連結與 <b>Blueprint JSON</b> 檔。<b>5/4</b> 截止，當週課堂分享。詳見作業頁。</span>
+    </span></div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 5 Quiz ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u06.html"><span class="dir">← Previous · Unit 6</span>RPA II: Image &amp; Vision 流程自動化（二）</a>
+    <a href="u08.html"><span class="dir">Next · Unit 8 →</span>AI-Assisted Research &amp; Writing AI 輔助研究與寫作</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  initPicker(".flow-node.pf", "pf-note");
+
+  /* ---- song structure builder ---- */
+  (function(){
+    const NAMES = {A:"Verse 主歌", B:"Chorus 副歌", C:"Transition 過渡", D:"Hook 流行句", E:"Bridge 橋段"};
+    const seq = [];
+    const out = document.getElementById("sb-out"), note = document.getElementById("sb-note");
+    function render(){
+      out.innerHTML = seq.length
+        ? seq.map(p=>'<div class="pdv-cell" style="min-width:88px"><span class="nm">'+p+'</span><span class="ty">'+NAMES[p]+'</span></div>').join("")
+        : '<span class="note">Click the buttons above to build your song. 點上方按鈕組裝歌曲結構。</span>';
+      const s = seq.join("");
+      if(!seq.length){ note.textContent = "Start simple: an A + B structure is enough for your first song. 初學先寫簡單的：A＋B 兩段就夠了。"; }
+      else if(/^A+B+$/.test(s)){ note.textContent = "✅ Classic beginner structure (A+B) — exactly what the course recommends to start. 經典入門結構（A＋B）——正是課程建議的起手式。"; }
+      else if(s.includes("A") && s.includes("B") && s.includes("E")){ note.textContent = "🎶 Full pop structure with a bridge — verse, chorus, and a turn before the finale. 含橋段的完整流行結構——主歌、副歌，再來個轉折收尾。"; }
+      else if(!s.includes("B")){ note.textContent = "🤔 No chorus yet — the chorus (B) is the emotional peak listeners remember. 還沒有副歌——副歌（B）是聽眾記住的高潮。"; }
+      else { note.textContent = "Keep experimenting — Suno takes structure tags like [Verse] [Chorus] [Bridge] in the lyrics. 繼續實驗——Suno 歌詞支援 [主歌][副歌][橋段] 這類結構標籤。"; }
+    }
+    document.querySelectorAll(".btn.sb").forEach(b=>b.addEventListener("click", ()=>{ if(seq.length<8) seq.push(b.dataset.p); render(); }));
+    document.getElementById("sb-clear").addEventListener("click", ()=>{ seq.length=0; render(); });
+    render();
+  })();
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"A ward wants weekly teaching videos turned into searchable text notes. Which model starts that pipeline?",
+    zh:"病房想把每週教學影片變成可搜尋的文字筆記。管線的第一棒是哪個模型？",
+    opts:["TTS","Whisper — speech to text 語音轉文字","DALL·E"],
+    ans:1,
+    exp_en:"Whisper transcribes the video's audio into text; GPT-4o can then summarize, and the notes become searchable.",
+    exp_zh:"Whisper 先把影片語音轉成文字，GPT-4o 再摘要，筆記就能被搜尋。"
+  });
+  initCheckpoint("cp2", {
+    en:"One Google Sheet trigger should update normal rows but ALSO send a LINE alert for rows marked 'urgent'. Which Make feature enables this?",
+    zh:"同一個 Google Sheet 觸發器要更新一般資料列，但標「急件」的列還要多發 LINE 警示。靠 Make 的哪個功能？",
+    opts:["A second webhook 第二個 webhook",
+          "The Router — branches with filter conditions Router——帶篩選條件的分流支線",
+          "Auto recharge 自動儲值"],
+    ans:1,
+    exp_en:"The Router splits one flow into filtered branches: 'routine' → Update Row; 'urgent' → Update Row + LINE push.",
+    exp_zh:"Router 把單一流程分成帶篩選的支線：「例行」→ 寫回；「急件」→ 寫回＋LINE 推播。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"TTS and Whisper are described as a mirror pair because…",
+      zh:"TTS 與 Whisper 被稱為鏡像雙生，因為……",
+      opts:["both generate images 都能生圖",
+            "TTS turns text into speech; Whisper turns speech into text TTS 文字變語音；Whisper 語音變文字",
+            "both require Discord 都需要 Discord"],
+      ans:1,
+      exp_en:"Opposite directions of the same modality bridge — chain them with GPT in between for video → spoken summary.",
+      exp_zh:"同一座模態橋的相反方向——中間夾個 GPT 串起來，就能影片進、語音摘要出。"
+    },
+    {
+      en:"Where do Project D's generated voice files go, per the Dropbox setup from Unit 6?",
+      zh:"依第六單元的 Dropbox 設定，專案 D 生成的語音檔存到哪個資料夾？",
+      opts:["Image File","text","generate — the empty folder created for generated audio 專放生成語音的 generate 資料夾"],
+      ans:2,
+      exp_en:"The three-folder setup: Image File (example images), text (example texts), generate (empty — receives generated voice files).",
+      exp_zh:"三資料夾設定：Image File 放範例圖、text 放範例文字、generate 留空——接收生成的語音檔。"
+    },
+    {
+      en:"In Suno lyrics, the Chorus (B section) is…",
+      zh:"在 Suno 歌詞中，副歌（B 段）是……",
+      opts:["the spoken intro 口白開場",
+            "the emotional peak — the part listeners remember 情緒高潮——聽眾記住的部分",
+            "the instrument solo 樂器獨奏"],
+      ans:1,
+      exp_en:"Verse (A) tells the story; Chorus (B) is the memorable peak; C is a transition, D the hook, E the bridge/outro. Beginners: A+B is enough.",
+      exp_zh:"主歌（A）敘事、副歌（B）是記憶點高潮；C 過渡、D 流行句、E 橋段收尾。初學 A＋B 就夠。"
+    },
+    {
+      en:"Noisee AI generates an MV from…",
+      zh:"Noisee AI 生成 MV 的輸入是……",
+      opts:["a text script 一段文字腳本",
+            "a Suno song link (via Discord), default 15-second output 一條 Suno 歌曲連結（經 Discord），預設 15 秒",
+            "a Google Sheet"],
+      ans:1,
+      exp_en:"Paste the Suno link into 'generate mv' inside your Discord server; specify length or accept the 15-second default; 'edit' regenerates scenes.",
+      exp_zh:"在 Discord 伺服器中選 generate mv 貼上 Suno 連結；可指定長度，預設 15 秒；edit 可重生成畫面。"
+    },
+    {
+      en:"HW2 asks for a Blueprint JSON along with your PPT. What is the Blueprint?",
+      zh:"作業二除了 PPT 還要交 Blueprint JSON。Blueprint 是什麼？",
+      opts:["Make's exportable definition of your entire scenario — classmates can import and run it Make 匯出的完整情境定義——同學可匯入直接重現",
+            "a screenshot of the flow 流程截圖",
+            "OpenAI's billing record OpenAI 帳單"],
+      ans:0,
+      exp_en:"A Make scenario exports as Blueprint JSON — the reproducible artifact that lets others import your automation, which is why HW2 requires it.",
+      exp_zh:"Make 情境可匯出成 Blueprint JSON——讓他人匯入即重現的可攜檔案，作業二因此要求附上。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U1 · Introduction to Generative AI｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 AI vs HI</a>
+      <a href="#s2">2 AI → GenAI</a>
+      <a href="#s3">3 LLM</a>
+      <a href="#s4">4 Hallucination</a>
+      <a href="#s5">5 Roadmap</a>
+      <a href="#s6">6 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 1 · Week 1 (2/23)</div>
+    <h1>Introduction to Generative AI</h1>
+    <p class="h1-zh">生成式人工智慧導論</p>
+    <div class="bi">
+      <p class="en lead">In 2017 a single paper — <em>Attention Is All You Need</em> — quietly rewired artificial intelligence. Seven years later, models built on that idea write discharge summaries, draw illustrations, and compose music. This unit maps the territory: what AI is, how generative AI differs, what a large language model can and cannot do, and why it sometimes lies with a straight face.</p>
+      <p class="zh">2017 年，一篇論文《Attention Is All You Need》悄悄改寫了人工智慧。七年後，建立在這個想法上的模型能寫出院摘要、畫插圖、作曲。本單元先畫好地圖：AI 是什麼、生成式 AI 有何不同、大型語言模型能做什麼與不能做什麼，以及它為什麼有時會一本正經地胡說八道。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">AI vs Human Intelligence 人工 vs 人類智慧</span>
+      <span class="chip">Transformer &amp; Attention 注意力機制</span>
+      <span class="chip">LLM landscape 模型地圖</span>
+      <span class="chip">Hallucination 幻覺與知識斷點</span>
+    </div>
+    <p class="meta">Time: <b>3 hours</b> | Course assessment 評分: <b>Participation 14% · Homework 36% · Project 50%</b></p>
+  </section>
+
+  <!-- ============ 1 AI vs HI ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Artificial vs. Human Intelligence</h2><p class="h2-zh">人工智慧與人類智慧</p></div></div>
+    <div class="bi">
+      <p class="en"><b>Human intelligence</b> is the ability to perceive and analyze information, to learn and accumulate knowledge, and to make decisions based on that knowledge. <b>Artificial intelligence</b> is the attempt to make man-made machines behave as if they had those abilities — perception, learning, reasoning, understanding, association, creativity, problem-solving.</p>
+      <p class="zh"><b>人類智慧</b>是感知與分析資訊、學習與累積知識、依據知識做出決策的能力。<b>人工智慧</b>則是讓人造機器表現得像擁有這些能力——感知、學習、推理、理解、聯想、創造、解決問題。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>AlphaGo — why it won 世紀對決</h4>
+        <ul><li>Search + self-play learning beat human intuition at Go — the moment "AI vs HI" became front-page news.<span class="zh">搜尋＋自我對弈學習擊敗了人類棋感——「AI 對決人類」登上頭條的時刻。</span></li></ul>
+      </div>
+      <div class="card"><h4>Morgan — cognitive trailer 認知電影預告</h4>
+        <ul><li>IBM Research × 20th Century Fox: Watson picked the scenes for the first AI-made movie trailer.<span class="zh">IBM 與福斯合作：Watson 挑選鏡頭，做出第一支 AI 電影預告片。</span></li></ul>
+      </div>
+      <div class="card"><h4>AI &amp; HI — collaboration 協作</h4>
+        <ul><li>"Not Easy" (Alex Da Kid × Watson), Coca-Cola's AI-assisted ads: the winning pattern is working <em>together</em>, each covering the other's blind spots.<span class="zh">〈Not Easy〉、可口可樂 AI 協作廣告：致勝模式是「一起工作、互補缺點」。</span></li></ul>
+      </div>
+    </div>
+    <div class="callout info"><span class="mark">Course stance<br>本課立場</span><span>
+      This course is not "AI vs you". It is a semester of practicing <b>AI &amp; you</b> — delegating well, verifying always, and keeping the human in the loop (a phrase that returns with force in Unit 12).
+      <span class="zh">這門課不是「AI 對決你」，而是一整學期練習「AI 與你」——好好交辦、永遠查核，讓人留在迴圈中（這句話會在第 12 單元強勢回歸）。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 2 AI → GenAI ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>From AI to Generative AI: One Paper Changed Everything</h2><p class="h2-zh">從 AI 到生成式 AI：一篇論文改變一切</p></div></div>
+    <div class="bi">
+      <p class="en">Traditional AI mostly <em>recognizes and predicts</em>: is this X-ray abnormal? Will this patient readmit? <b>Generative AI creates new content</b> — text, images, music, code. The turning point was the 2017 Transformer architecture and its <b>attention mechanism</b>: instead of reading a sentence word-by-word, the model weighs which parts of the input matter most for each output — and it can do this <em>in parallel</em>, which made huge-scale training practical.</p>
+      <p class="zh">傳統 AI 主要在<em>辨識與預測</em>：這張 X 光有沒有異常？這位病人會不會再住院？<b>生成式 AI 則創造新內容</b>——文字、圖像、音樂、程式碼。轉捩點是 2017 年的 Transformer 架構與<b>注意力機制</b>：模型不再逐字讀句子，而是為每個輸出計算輸入中哪些部分最重要——而且能<em>平行計算</em>，讓超大規模訓練變得可行。</p>
+    </div>
+    <div class="bi">
+      <p class="en">Click each milestone to expand it:</p>
+      <p class="zh">點擊每個里程碑展開說明：</p>
+    </div>
+    <div class="timeline" id="tl">
+      <div class="tl-item"><span class="tl-year">2017</span> <span class="tl-t">Attention Is All You Need — the Transformer</span>
+        <div class="tl-d">Attention weighs the important parts of the input and enables parallel computation — the foundation of every model in this course. 注意力機制放大輸入中重要部分的權重、弱化其他部分，並讓平行計算成為可能——本課程所有模型的地基。</div></div>
+      <div class="tl-item"><span class="tl-year">2018–19</span> <span class="tl-t">Pre-training era: BERT &amp; GPT 預訓練時代</span>
+        <div class="tl-d">Models pre-trained on massive text then adapted to tasks. Encoder-style BERT excels at understanding; decoder-style GPT at generating. 先用大量文本預訓練、再適配任務。編碼器型 BERT 擅長理解，解碼器型 GPT 擅長生成。</div></div>
+      <div class="tl-item"><span class="tl-year">2020</span> <span class="tl-t">GPT-3: scale unlocks few-shot 規模解鎖少樣本</span>
+        <div class="tl-d">At 175B parameters, showing a few examples in the prompt is enough — no retraining. 1,750 億參數後，提示裡給幾個範例就能學會任務，不必重新訓練。</div></div>
+      <div class="tl-item"><span class="tl-year">2022</span> <span class="tl-t">ChatGPT &amp; diffusion models 生成式 AI 元年</span>
+        <div class="tl-d">RLHF turned GPT into a conversational assistant; Stable Diffusion / DALL·E / Midjourney made text-to-image mainstream. RLHF 讓 GPT 變成對話助理；擴散模型讓文生圖走入主流。</div></div>
+      <div class="tl-item"><span class="tl-year">2023–24</span> <span class="tl-t">Multimodal &amp; open models 多模態與開源模型</span>
+        <div class="tl-d">GPT-4, Gemini, Claude see images; LLaMA sparks the open-source wave; models enter clinics, classrooms, offices. GPT-4、Gemini、Claude 能看圖；LLaMA 掀起開源浪潮；模型走進診間、教室與辦公室。</div></div>
+      <div class="tl-item"><span class="tl-year">2025→</span> <span class="tl-t">Agents &amp; reasoning 代理與推理</span>
+        <div class="tl-d">Models that plan, call tools, and act across steps — the subject of Unit 2 and the RPA units. 會規劃、呼叫工具、跨步驟行動的模型——第 2 單元與 RPA 三部曲的主角。</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 3 LLM ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Large Language Models: the Family Tree</h2><p class="h2-zh">大型語言模型：演化樹</p></div></div>
+    <div class="bi">
+      <p class="en">An LLM is a very large deep-learning model <b>pre-trained on massive data</b> that lets computers understand and use human language. Applications range from customer service and smart search to writing assistance, education, data analysis, medical support, and translation. Strengths: understands and generates natural language, handles many NLP tasks, produces creative content. Weaknesses: costly to train and run, can generate toxic content, and its output is hard to fully control.</p>
+      <p class="zh">LLM 是<b>用大量資料預訓練</b>的超大型深度學習模型，讓電腦能理解、使用人類語言。應用涵蓋客服助手、智慧搜尋、寫作助手、學習教育、數據分析、醫療輔助、機器翻譯。優點：能理解與產生人類語言、勝任多種 NLP 任務、能生成創意內容；缺點：訓練與推理都需大量運算資源、可能生成有害內容、生成結果難以完全控制。</p>
+    </div>
+    <div class="bi">
+      <p class="en">The LLM evolution tree groups models into three architectural branches. Click each branch:</p>
+      <p class="zh">LLM 演化樹把模型分成三個架構分支。點擊各分支：</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <button class="filebox tree" data-note="<b>Encoder-only 純編碼器（粉紅分支）</b> — e.g. BERT. Reads the whole sentence at once; best at <em>understanding</em>: classification, entity extraction, search relevance. Not designed to generate long text.<span class='zh'>如 BERT。一次讀整句，擅長「理解」：分類、實體抽取、搜尋相關性。不是為生成長文而生。</span>"><span class="fb-code">Encoder-only</span><span class="fb-name">理解型 · BERT 家族</span><span class="fb-en">classification &amp; search</span></button>
+      <button class="filebox tree" data-note="<b>Encoder-Decoder 編碼-解碼器（綠色分支）</b> — e.g. T5, BART. Encode the input, decode a new sequence: translation, summarization, question answering.<span class='zh'>如 T5、BART。先編碼輸入、再解碼出新序列：翻譯、摘要、問答。</span>"><span class="fb-code">Encoder-Decoder</span><span class="fb-name">轉換型 · T5 家族</span><span class="fb-en">translate &amp; summarize</span></button>
+      <button class="filebox tree" data-note="<b>Decoder-only 純解碼器（藍色分支）</b> — GPT, LLaMA, Claude, Gemini. Predict the next token, again and again. This branch won the generative era: nearly every chatbot you use lives here.<span class='zh'>GPT、LLaMA、Claude、Gemini。一次次預測下一個 token。這個分支贏得了生成時代：你用的聊天模型幾乎都在這裡。</span>"><span class="fb-code">Decoder-only</span><span class="fb-name">生成型 · GPT 家族</span><span class="fb-en">the chatbot branch</span></button>
+    </div>
+    <div class="filedetail" id="tree-note"><b>Click a branch.</b> 點擊分支看它的專長與代表模型。</div>
+    <div class="callout"><span class="mark">Open vs closed<br>開源 vs 閉源</span><span>
+      On the evolution tree, <b>solid nodes are open-source</b> (e.g. LLaMA — famously "open by force" after a leak) and <b>hollow nodes are closed-source</b> (e.g. ChatGPT). Open models can be self-hosted — an option hospitals care about when data cannot leave the premises (Unit 12).
+      <span class="zh">演化樹上<b>實心＝開源</b>（如 LLaMA——因外流而「被迫開源」的著名故事）、<b>空心＝閉源</b>（如 ChatGPT）。開源模型可自行架設——當資料不能離開院區時，這是醫院在意的選項（見第 12 單元）。</span>
+    </span></div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 4 Hallucination ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Hallucination: Confidently Wrong</h2><p class="h2-zh">AI 幻覺：一本正經地胡說八道</p></div></div>
+    <div class="bi">
+      <p class="en">A <b>hallucination</b> is output that sounds plausible but is factually wrong, irrelevant, or fabricated — including invented citations and links to pages that don't exist. Causes include insufficient or biased training data and the model's lack of grounding in real-world facts. To reason about when hallucination strikes, map a question against the model's <b>knowledge sources</b>:</p>
+      <p class="zh"><b>幻覺</b>是聽起來合理、實際上錯誤／無關／捏造的輸出——包括發明不存在的文獻與連結。成因包括訓練資料不足或有偏誤，以及模型缺乏對真實世界事實的錨定。想判斷幻覺何時發生，把問題對照模型的<b>知識來源</b>：</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <button class="filebox ks" data-note="<b>① Model knows it, world agrees 模型會、事實對</b> — normal Q&amp;A works like a traditional knowledge bot. Ask ChatGPT what a Transformer is: safe zone.<span class='zh'>正常問答，像傳統知識查詢機器人。問 Transformer 是什麼：安全區。</span>"><span class="fb-code">①</span><span class="fb-name">傳統知識查詢</span><span class="fb-en">model knowledge ∩ facts</span></button>
+      <button class="filebox ks" data-note="<b>② Model doesn't know, but answers anyway = HALLUCINATION 模型不會卻硬答＝幻覺</b> — knowledge gaps + fluent confidence. Ask about events after the cutoff date, or a rare drug interaction: danger zone.<span class='zh'>知識缺口＋流暢的自信。問知識斷點之後的事件、罕見交互作用：危險區。</span>"><span class="fb-code">②</span><span class="fb-name">幻覺 Hallucination</span><span class="fb-en">gap + confidence</span></button>
+      <button class="filebox ks" data-note="<b>③ Teach the model new knowledge = FINE-TUNE 教模型新知識＝微調</b> — retrain on your domain data so the knowledge lives inside the weights. Units 10–11.<span class='zh'>用領域資料再訓練，讓知識長進權重裡。第 10–11 單元。</span>"><span class="fb-code">③</span><span class="fb-name">微調 Fine-tune</span><span class="fb-en">bake knowledge in</span></button>
+      <button class="filebox ks" data-note="<b>④ Hand the model reference text at question time = RAG 問答當下遞參考資料＝檢索增強生成</b> — retrieve relevant documents, put them in the prompt, answer grounded in them. NotebookLM (Unit 9) is built on this idea.<span class='zh'>檢索相關文件放進提示，讓回答有依據。第 9 單元的 NotebookLM 就是這個原理。</span>"><span class="fb-code">④</span><span class="fb-name">RAG 檢索增強生成</span><span class="fb-en">ground with documents</span></button>
+    </div>
+    <div class="filedetail" id="ks-note"><b>Click a scenario.</b> 點擊四種情境，看幻覺從哪裡來、怎麼避開。</div>
+
+    <h3>Knowledge cutoff — the model stopped reading <span class="zh">知識斷點：模型的閱讀停在某一天</span></h3>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>LLM</th><th>Knowledge cutoff 知識斷點</th><th>Provider 供應商</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-4o</td><td>2023.10</td><td>OpenAI</td></tr>
+          <tr><td>GPT-4</td><td>2023.12</td><td>OpenAI</td></tr>
+          <tr><td>GPT-3.5</td><td>2021.09</td><td>OpenAI</td></tr>
+          <tr><td>Gemini 1.5 Pro</td><td>2024.05</td><td>Google</td></tr>
+          <tr><td>Llama3-70B</td><td>2023.12</td><td>Meta</td></tr>
+          <tr><td>Claude 3</td><td>2023.08</td><td>Anthropic</td></tr>
+          <tr><td>Mistral-7B</td><td>2023.08</td><td>Mistral</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Snapshot from the course slides (source: github.com/HaoooWang/llm-knowledge-cutoff-dates) — check current model cards for today's values. 本表為講義快照，實際使用時請查各模型最新資訊。</p>
+
+    <h3>Four ways to reduce hallucination <span class="zh">避免幻覺的四個方法</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Constrain outcomes 限制可能結果</h4>
+        <ul><li>Regularization penalizes extreme predictions and over-fitting.<span class="zh">正則化技術懲罰過於極端的預測、防止過度配適。</span></li></ul>
+      </div>
+      <div class="card"><h4>Relevant training data 相關明確的資料</h4>
+        <ul><li>Train a cancer-recognition model on medical images, not on everything.<span class="zh">要訓練辨識癌症的模型，就用醫療影像資料集，別用無關資料。</span></li></ul>
+      </div>
+      <div class="card"><h4>Give a template 建立範本</h4>
+        <ul><li>A structure to follow (title, intro, body, conclusion) guides prediction.<span class="zh">給模型遵循的結構（標題、簡介、內文、結論）能引導預測。</span></li></ul>
+      </div>
+      <div class="card"><h4>Say what you want 說清楚要什麼</h4>
+        <ul><li>Tell the model what you want and don't want; give feedback.<span class="zh">告訴模型你要與不要的內容，並持續給回饋。</span></li></ul>
+      </div>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 5 Roadmap ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Where This Course Goes</h2><p class="h2-zh">這門課的路線圖</p></div></div>
+    <div class="bi">
+      <p class="en">Everything in this unit becomes hands-on within weeks. The arc: learn to <b>talk</b> to models (Units 3–4), make them <b>act</b> (Units 2, 5–7), put them to <b>work</b> on knowledge (Units 8–9), understand how they are <b>built and tuned</b> (Units 10–11), and deploy them <b>responsibly in healthcare</b> (Unit 12).</p>
+      <p class="zh">本單元的每個概念幾週內都會變成實作。課程弧線：學會跟模型<b>說話</b>（3–4）、讓它<b>動起來</b>（2、5–7）、讓它為知識工作<b>效力</b>（8–9）、理解它如何<b>被打造與微調</b>（10–11），最後<b>在醫療場域負責任地部署</b>（12）。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>Speak 會用 · U3–U4</h4><ul><li>Prompt engineering: fundamentals → CoT, chaining, ToT.<span class="zh">提示工程：基礎 → 思維鏈、提示鏈、思維樹。</span></li></ul></div>
+      <div class="card"><h4>Act 能動 · U2, U5–U7</h4><ul><li>Agents, then Make × LINE × OpenAI automation projects.<span class="zh">代理概念，接著 Make × LINE × OpenAI 自動化專案。</span></li></ul></div>
+      <div class="card"><h4>Work 效力 · U8–U9</h4><ul><li>AI-assisted research; NotebookLM, Gemini, Claude platforms.<span class="zh">AI 輔助研究；NotebookLM、Gemini、Claude 平台。</span></li></ul></div>
+      <div class="card"><h4>Understand &amp; deploy 懂而後用 · U10–U12</h4><ul><li>LLM foundations, fine-tuning for healthcare, evaluation, ethics &amp; law.<span class="zh">LLM 原理、醫療微調、評估、倫理與法律。</span></li></ul></div>
+    </div>
+    <div class="callout good"><span class="mark">Project<br>期末專題</span><span>
+      Groups of 1–3 apply any GenAI tool from this course. Deliverables due 5/25; presentations 6/1 &amp; 6/8 (30–40 min per group, each member ≥10 min, ≥5 min in English). Start thinking about a healthcare pain point <em>now</em>.
+      <span class="zh">1–3 人一組，應用課程中任一 GenAI 工具。成果 5/25 繳交；6/1、6/8 發表（每組 30–40 分鐘，每人至少 10 分鐘、含 5 分鐘英文）。從<em>現在</em>開始想一個醫療場域的痛點。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 6 Quiz ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="index.html"><span class="dir">← Course home</span>Course map 課程地圖</a>
+    <a href="u02.html"><span class="dir">Next · Unit 2 →</span>AI Agents &amp; Text Representation AI 代理與文字數值化</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  initTimeline("tl");
+  initPicker(".filebox.tree", "tree-note");
+  initPicker(".filebox.ks", "ks-note");
+
+  initCheckpoint("cp1", {
+    en:"ChatGPT, Claude, Gemini and LLaMA all belong to which branch of the LLM evolution tree?",
+    zh:"ChatGPT、Claude、Gemini、LLaMA 都屬於演化樹的哪個分支？",
+    opts:["Encoder-only 純編碼器","Encoder-Decoder 編碼-解碼器","Decoder-only 純解碼器"],
+    ans:2,
+    exp_en:"All mainstream chat models are decoder-only: they generate by predicting the next token repeatedly.",
+    exp_zh:"主流聊天模型都是純解碼器：靠一次次預測下一個 token 來生成。"
+  });
+  initCheckpoint("cp2", {
+    en:"A student asks GPT-3.5 (cutoff 2021.09) to summarize a guideline published in 2024. The answer sounds fluent and detailed. What is happening?",
+    zh:"學生請 GPT-3.5（斷點 2021.09）摘要一份 2024 年發布的指引，回答流暢又詳細。發生了什麼事？",
+    opts:["The model secretly browsed the web 模型偷偷上網了",
+          "Likely hallucination — the guideline is after the knowledge cutoff 很可能是幻覺——指引在知識斷點之後",
+          "Nothing wrong; fluency implies accuracy 沒問題，流暢代表正確"],
+    ans:1,
+    exp_en:"The model cannot know post-cutoff content; fluent confidence over a knowledge gap is the classic hallucination setup. Ground it with RAG or provide the document.",
+    exp_zh:"斷點之後的內容模型不可能知道；知識缺口＋流暢自信正是幻覺的經典場景。用 RAG 或直接提供文件來錨定。"
+  });
+
+  initQuiz("quiz", [
+    {
+      en:"What did the attention mechanism (2017) fundamentally change?",
+      zh:"注意力機制（2017）從根本上改變了什麼？",
+      opts:["It let models weigh the most relevant parts of the input and compute in parallel 讓模型加權輸入中最相關的部分並平行計算",
+            "It gave models emotions 賦予模型情感",
+            "It eliminated the need for training data 不再需要訓練資料"],
+      ans:0,
+      exp_en:"Attention focuses the network on the most important parts of the data and enables parallelism — the efficiency jump that made LLM-scale training possible.",
+      exp_zh:"注意力把網路的關注點聚焦在最重要的資料上並支援平行運算——正是這個效率躍升讓 LLM 級訓練成為可能。"
+    },
+    {
+      en:"Which is a documented weakness of LLMs (from this unit)?",
+      zh:"下列何者是本單元提到的 LLM 缺點？",
+      opts:["They cannot produce creative content 無法生成創意內容",
+            "They need massive compute and their output is hard to fully control 需要大量運算資源且生成結果難以完全控制",
+            "They only work in English 只支援英文"],
+      ans:1,
+      exp_en:"Strengths: language understanding/generation, many NLP tasks, creative content. Weaknesses: compute cost, toxic-content risk, hard-to-control output.",
+      exp_zh:"優點：理解與生成語言、多任務、創意內容；缺點：運算成本、有害內容風險、結果難控。"
+    },
+    {
+      en:"On the LLM evolution tree, a solid node means…",
+      zh:"LLM 演化樹上的實心節點代表……",
+      opts:["an open-source model 開源模型","a multimodal model 多模態模型","a deprecated model 已淘汰模型"],
+      ans:0,
+      exp_en:"Solid = open source (e.g. LLaMA); hollow = closed source (e.g. ChatGPT).",
+      exp_zh:"實心＝開源（如 LLaMA）；空心＝閉源（如 ChatGPT）。"
+    },
+    {
+      en:"An AI confidently cites a journal article that does not exist. This is best described as…",
+      zh:"AI 自信地引用了一篇不存在的期刊文章，這最適合稱為……",
+      opts:["a knowledge cutoff 知識斷點","a hallucination 幻覺","an attention failure 注意力失效"],
+      ans:1,
+      exp_en:"Fabricated-but-plausible output — including invented citations and dead links — is the definition of hallucination.",
+      exp_zh:"看似合理實則捏造的輸出——包括發明文獻與失效連結——正是幻覺的定義。"
+    },
+    {
+      en:"You want a chatbot to answer questions strictly from your hospital's own SOP documents. Which approach fits best?",
+      zh:"你要聊天機器人「只」根據院內 SOP 文件回答，哪個做法最合適？",
+      opts:["Raise the temperature 調高溫度",
+            "RAG — retrieve the relevant SOP passages into the prompt RAG——把相關 SOP 段落檢索進提示",
+            "Wait for the next model release 等下一版模型"],
+      ans:1,
+      exp_en:"Retrieval-augmented generation grounds answers in provided documents — scenario ④ of the knowledge-source map.",
+      exp_zh:"檢索增強生成讓回答錨定在提供的文件上——知識來源圖的第④種情境。"
+    },
+    {
+      en:"“盡信 AI，不如無 AI” is this unit's closing motto. Its practical meaning is…",
+      zh:"「盡信 AI，不如無 AI」是本單元的結語，它的實務意義是……",
+      opts:["never use AI 永遠不要用 AI",
+            "always verify AI output instead of accepting it blindly 永遠查核 AI 輸出，而非照單全收",
+            "AI is always wrong AI 總是錯的"],
+      ans:1,
+      exp_en:"Echoing “盡信書不如無書”: use the tool, keep your judgment. Verification habits are built throughout this course.",
+      exp_zh:"呼應「盡信書不如無書」：用工具，但保留判斷。查核的習慣會貫穿整門課。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

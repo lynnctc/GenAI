@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U4 · Prompt Engineering II: Advanced Reasoning｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 CoT</a>
+      <a href="#s2">2 Self-consistency</a>
+      <a href="#s3">3 Knowledge</a>
+      <a href="#s4">4 Chaining</a>
+      <a href="#s5">5 Meta &amp; ToT</a>
+      <a href="#s6">6 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 4 · Week 4 (3/16)</div>
+    <h1>Prompt Engineering II: Advanced Reasoning</h1>
+    <p class="h1-zh">提示工程（二）：進階推理</p>
+    <div class="bi">
+      <p class="en lead">Unit 3 ended with a failure: no matter how many examples we gave, the model couldn't check whether odd numbers sum to an even number. This unit is the toolbox that fixes it — make the model <em>show its work</em> (Chain-of-Thought), vote across multiple reasoning paths (Self-consistency), recall facts before answering (Generated Knowledge), split tasks into stages (Prompt Chaining), and explore alternatives like a panel of experts (Tree of Thoughts).</p>
+      <p class="zh">第三單元的結尾是一個失敗案例：不管給多少範例，模型都算不對「奇數加總是否為偶數」。本單元就是修好它的工具箱——讓模型<em>把過程寫出來</em>（思維鏈）、對多條推理路徑投票（自我一致性）、先回想知識再作答（生成知識提示）、把任務拆成階段（提示鏈）、像專家小組一樣探索多種可能（思維樹）。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Chain-of-Thought 思維鏈</span>
+      <span class="chip">Self-consistency 自我一致性</span>
+      <span class="chip">Generated Knowledge 生成知識</span>
+      <span class="chip">Prompt Chaining 提示鏈</span>
+      <span class="chip">Tree of Thoughts 思維樹</span>
+    </div>
+    <p class="meta">Reference 參考: <b><a href="https://www.promptingguide.ai/techniques" target="_blank" rel="noopener">promptingguide.ai/techniques</a></b> | Time: <b>3 hours</b> | <a href="hw.html#hw1">HW1 due next Monday 作業一下週一（3/23）截止</a></p>
+  </section>
+
+  <!-- ============ 1 CoT ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Chain-of-Thought: Make the Model Show Its Work</h2><p class="h2-zh">思維鏈：讓模型把過程寫出來</p></div></div>
+    <div class="bi">
+      <p class="en">In few-shot CoT, each demonstration includes the <b>reasoning steps</b>, not just the answer. The model imitates the reasoning, and suddenly arithmetic works. Step through the apple problem below — first without CoT, then with the magic sentence.</p>
+      <p class="zh">少樣本思維鏈的每個示範都附上<b>推理步驟</b>，而不是只有答案。模型模仿的是推理過程，算術突然就對了。用下面的蘋果題逐步體會——先看沒有 CoT 的版本，再加上那句魔法咒語。</p>
+    </div>
+
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🍎 Direct answer vs. Chain-of-Thought 直答 vs 思維鏈</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="cot-prev">← Prev</button>
+          <span class="stepno" id="cot-no"></span>
+          <button class="btn primary" id="cot-next">Next →</button>
+          <button class="btn" id="cot-play">▶ Auto-play</button>
+          <button class="btn" id="cot-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="cot-msg"></div>
+      <div class="sim-grid">
+        <div>
+          <p class="panel-label">Prompt</p>
+          <pre class="code" id="cot-code" style="white-space:pre-wrap"></pre>
+        </div>
+        <div>
+          <p class="panel-label">Model reasoning 模型推理</p>
+          <div id="cot-panel" class="inspect-note" style="min-height:180px"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Zero-shot CoT — one sentence, no examples <span class="zh">零樣本思維鏈：一句話、零範例</span></h3>
+    <div class="bi">
+      <p class="en">Append <code class="inline">Let's think step by step.</code> to any prompt and the model generates its own reasoning chain. Cheapest technique in this unit — try it first when few examples are available.</p>
+      <p class="zh">在提示最後加上 <code class="inline">Let's think step by step.</code>，模型就會自己生成推理鏈。這是本單元最便宜的技巧——手邊沒有範例時先試它。</p>
+    </div>
+
+    <h3>Auto-CoT — automate the demonstrations <span class="zh">Auto-CoT：讓示範自動生成</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>1 · Question clustering 問題分群</h4>
+        <ul><li>Partition the task's questions into clusters of similar ones.<span class="zh">把資料集中的問題依相似度分群。</span></li></ul>
+      </div>
+      <div class="card"><h4>2 · Demonstration sampling 示範抽樣</h4>
+        <ul><li>Pick a representative question from each cluster — diversity mitigates mistakes.<span class="zh">每群挑一個代表性問題——多樣性能抵銷個別錯誤。</span></li></ul>
+      </div>
+      <div class="card"><h4>3 · Chain generation 鏈生成</h4>
+        <ul><li>Use Zero-shot CoT to generate each demonstration's reasoning chain automatically.<span class="zh">用零樣本 CoT 自動為每個示範生成推理鏈。</span></li></ul>
+      </div>
+    </div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 2 Self-consistency ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Self-Consistency: Sample Many Paths, Take the Vote</h2><p class="h2-zh">自我一致性：多抽幾條路，答案用投票</p></div></div>
+    <div class="bi">
+      <p class="en">One reasoning chain can still go wrong. <b>Self-consistency</b> (Wang et al., 2022) replaces greedy decoding with sampling <em>multiple diverse reasoning paths</em> (higher temperature), then selects the most consistent final answer. Classic trap question: “When I was 6 my sister was half my age. Now I'm 70, how old is my sister?” — a single greedy answer often says <b>35</b>.</p>
+      <p class="zh">單一條推理鏈仍可能出錯。<b>自我一致性</b>（Wang et al., 2022）不用貪婪解碼，而是（以較高溫度）抽樣<em>多條不同的推理路徑</em>，再選最一致的最終答案。經典陷阱題：「我 6 歲時妹妹是我一半年紀。現在我 70 歲，妹妹幾歲？」——單次直答常常回 <b>35</b>。</p>
+    </div>
+    <div class="widget">
+      <div class="widget-row"><button class="btn primary" id="sc-go">🎲 Sample 3 reasoning paths 抽三條推理路徑</button></div>
+      <div id="sc-paths" class="stage-stack"></div>
+      <p class="note" id="sc-note"></p>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 3 Generated knowledge ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Generated Knowledge: Recall Before You Answer</h2><p class="h2-zh">生成知識提示：先回想、再作答</p></div></div>
+    <div class="bi">
+      <p class="en">Ask “Which country is larger, Congo or South Africa?” and the model may blurt out the wrong name. <b>Generated Knowledge Prompting</b> (Liu et al., 2022) first asks the model to <em>generate relevant facts</em>, then feeds those facts back as context for the real question. Two styles: single-prompt (facts + task in one go) and dual-prompt (facts first, then the question).</p>
+      <p class="zh">直接問「剛果與南非哪個大？」模型可能脫口答錯。<b>生成知識提示</b>（Liu et al., 2022）先請模型<em>生成相關事實</em>，再把事實當作上下文回頭問真正的問題。兩種寫法：單提示法（事實＋任務一次完成）與雙提示法（先生事實、再問問題）。</p>
+    </div>
+    <div class="tabs" id="gk-tabs">
+      <button class="tab sel" data-pane="gk-wrong">✗ Direct 直接問</button>
+      <button class="tab" data-pane="gk-facts">Step 1 · Generate knowledge 生成知識</button>
+      <button class="tab" data-pane="gk-right">Step 2 · Answer with knowledge 帶著知識作答</button>
+    </div>
+    <div class="tabpanes">
+      <div class="tabpane sel" id="gk-wrong">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span> Which country is larger, Congo or South Africa?
+<span class="k">Output:</span> <span class="s">South Africa is larger than Congo.</span>  ← ❌ wrong 答錯</pre>
+      </div>
+      <div class="tabpane" id="gk-facts">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span> Generate some knowledge about the sizes of South Africa and Congo:
+<span class="k">Output:</span> <span class="s">South Africa is the 25th largest country (1,221,037 km²).
+Congo is the 11th largest country (2,344,858 km²). South Africa
+is almost half the size of Congo…</span></pre>
+      </div>
+      <div class="tabpane" id="gk-right">
+        <pre class="code" style="white-space:pre-wrap"><span class="k">Prompt:</span> [the generated facts above 上一步生成的事實]
+Which country is larger, Congo or South Africa?
+<span class="k">Output:</span> <span class="s">Congo is larger than South Africa.</span>  ← ✅ correct 答對</pre>
+      </div>
+    </div>
+    <div class="callout info"><span class="mark">Also works for writing<br>寫作也適用</span><span>
+      The Kermode-bear demo: “Generate 10 facts about the Kermode bear” → then “use the facts above to write a one-paragraph blog post”. Grounding the writing in generated facts reduces hand-waving.
+      <span class="zh">白靈熊示範：先「生成 10 個關於白靈熊的事實」→ 再「用上述事實寫一段部落格」。先落地事實再寫作，減少空泛內容。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 4 Prompt chaining ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Prompt Chaining: Split the Task, Chain the Prompts</h2><p class="h2-zh">提示鏈：拆開任務、串起提示</p></div></div>
+    <div class="bi">
+      <p class="en">Break a complex task into subtasks; each prompt's <b>output becomes the next prompt's input</b>. You gain performance <em>and</em> transparency — each stage can be inspected and debugged separately. The classic use case: answering questions about a long document.</p>
+      <p class="zh">把複雜任務拆成子任務，每個提示的<b>輸出成為下一個提示的輸入</b>。除了效果更好，還多了透明度——每一段都能單獨檢查與除錯。經典應用：長文件問答。</p>
+    </div>
+
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🔗 Document QA chain 文件問答提示鏈</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="ch-prev">← Prev</button>
+          <span class="stepno" id="ch-no"></span>
+          <button class="btn primary" id="ch-next">Next →</button>
+          <button class="btn" id="ch-play">▶ Auto-play</button>
+          <button class="btn" id="ch-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="ch-msg"></div>
+      <pre class="code" id="ch-code" style="white-space:pre-wrap;min-height:150px"></pre>
+    </div>
+    <div class="callout"><span class="mark">Template tip<br>模板技巧</span><span>
+      Use a placeholder like <code class="inline">{{document}}</code> for the long text, delimit it with <code class="inline">####</code>, and ask for structured output such as <code class="inline">&lt;quotes&gt;&lt;/quotes&gt;</code> — structure makes the chain machine-passable. Long-context models (gpt-4-1106-preview, Claude) handle the full document.
+      <span class="zh">長文本用 {{document}} 佔位符、以 #### 分隔，並要求 &lt;quotes&gt;&lt;/quotes&gt; 這類結構化輸出——有結構才能讓下一段程式化接手。長上下文模型（gpt-4-1106-preview、Claude）可吃下整份文件。</span>
+    </span></div>
+    <div id="cp3"></div>
+  </section>
+
+  <!-- ============ 5 Meta prompting & ToT ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Meta Prompting &amp; Tree of Thoughts</h2><p class="h2-zh">元提示與思維樹</p></div></div>
+
+    <h3>Meta Prompting — structure over content <span class="zh">元提示：重結構、輕內容</span></h3>
+    <div class="bi">
+      <p class="en"><b>Meta prompting</b> (Zhang et al., 2024) describes the <em>structure and syntax</em> of the task instead of stuffing the prompt with content examples. Think of giving the model a fill-in-the-blank template of how a solution should look. Compared with few-shot it is more token-efficient, fairer across models, and works zero-shot.</p>
+      <p class="zh"><b>元提示</b>（Zhang et al., 2024）描述任務的<em>結構與語法</em>，而不是塞滿內容範例——像是給模型一張「解答該長什麼樣」的填空模板。相較少樣本更省 token、跨模型比較更公平，且零樣本即可運作。</p>
+    </div>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">示範</span> Meta-prompted review loop 自動審核改進迴圈（撰寫影評） <span class="zh">六步驟</span></button>
+      <div class="acc-b">
+        <ol class="bl">
+          <li>Step 1 — Initial prompt: define the review's required structure. <span class="zh">初始提示：定義影評必備結構。</span></li>
+          <li>Step 2 — Feedback: the model critiques its own draft against the structure. <span class="zh">給予回饋：模型對照結構自評草稿。</span></li>
+          <li>Step 3 — Improved prompt. <span class="zh">改進提示。</span></li>
+          <li>Step 4 — New output. <span class="zh">新的輸出。</span></li>
+          <li>Step 5 — Final confirmation. <span class="zh">最終確認。</span></li>
+          <li>Step 6 — Final prompt adjustment. <span class="zh">最終提示調整。</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Tree of Thoughts — explore, evaluate, backtrack <span class="zh">思維樹：探索、評估、回溯</span></h3>
+    <div class="bi">
+      <p class="en">For problems needing exploration or strategic lookahead, <b>ToT</b> (Yao et al., 2023; Long, 2023) maintains a <em>tree</em> of intermediate thoughts. The model generates candidate thoughts, <em>self-evaluates</em> progress, and search algorithms (BFS/DFS) decide which branches to expand or abandon. Click the tree below.</p>
+      <p class="zh">需要探索或前瞻布局的問題，<b>思維樹</b>（Yao et al., 2023；Long, 2023）維護一棵中間思路的<em>樹</em>：模型生成候選思路、<em>自我評估</em>進展，搜尋演算法（BFS／DFS）決定哪些分支要展開、哪些放棄。點擊下方節點。</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <button class="filebox tot" data-note="<b>Root — the problem 根節點：問題</b><br>Write a modern poem / plan a schedule / solve Game-of-24. The task is decomposed into thought steps.<span class='zh'>寫一首現代詩／排程／24 點遊戲。任務被拆成一步步的思路。</span>"><span class="fb-code">ROOT</span><span class="fb-name">Problem 問題</span><span class="fb-en">decompose into thoughts</span></button>
+      <button class="filebox tot" data-note="<b>Thought A 思路 A — promising 有望</b><br>The model rates this intermediate step 'sure/likely' — search keeps expanding it.<span class='zh'>模型自評這步「可行／有望」——搜尋繼續展開。</span>"><span class="fb-code">✓ keep</span><span class="fb-name">Thought A</span><span class="fb-en">self-eval: promising</span></button>
+      <button class="filebox tot" data-note="<b>Thought B 思路 B — dead end 死路</b><br>Self-evaluation says 'impossible' — the branch is pruned and the search <em>backtracks</em>. This is what plain CoT cannot do.<span class='zh'>自評「不可能」——剪掉分支並<em>回溯</em>。這是普通 CoT 做不到的。</span>"><span class="fb-code">✗ prune</span><span class="fb-name">Thought B</span><span class="fb-en">self-eval: dead end</span></button>
+      <button class="filebox tot" data-note="<b>Expansion 展開 — A1, A2…</b><br>BFS keeps the b best states per level; DFS dives deep and backtracks on failure.<span class='zh'>BFS 每層保留 b 個最佳狀態；DFS 深入、失敗則回溯。</span>"><span class="fb-code">BFS/DFS</span><span class="fb-name">Expand A → A1, A2</span><span class="fb-en">lookahead &amp; backtrack</span></button>
+      <button class="filebox tot" data-note="<b>Answer 答案</b><br>The best complete path through the tree becomes the final response.<span class='zh'>樹中最佳的完整路徑成為最終回答。</span>"><span class="fb-code">🏁</span><span class="fb-name">Best path 最佳路徑</span><span class="fb-en">final answer</span></button>
+    </div>
+    <div class="filedetail" id="tot-note"><b>Click a node.</b> 點擊節點看每一步在做什麼。</div>
+
+    <div class="bi" style="margin-top:18px">
+      <p class="en"><b>ToT as a single prompt</b> (Hulbert, 2023) — no framework needed, just role-play the tree. The course demo used it to co-write a modern poem with three virtual experts, cross-scoring each line and discarding the lowest-voted:</p>
+      <p class="zh"><b>單一提示版思維樹</b>（Hulbert, 2023）——不需要框架，用角色扮演模擬整棵樹。課堂示範用它與三位虛擬專家合寫現代詩，每句交叉評分、淘汰低票內容：</p>
+    </div>
+    <pre class="code" style="white-space:pre-wrap">Imagine three different experts are answering this question.
+All experts will write down 1 step of their thinking, then share it
+with the group. Then all experts will go on to the next step, etc.
+If any expert realises they're wrong at any point then they leave.
+The question is... 請創作一首現代文學詩（3 位專家共同創作、相互
+評分，低票內容捨棄，最後完成一首現代詩）</pre>
+  </section>
+
+  <!-- ============ 6 Quiz ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="callout good"><span class="mark">HW 1<br>作業一</span><span>
+      Finish all prompting practices from Units 3–4 following the website examples, and upload the link to eCourse2 <b>by 3/23</b>. See <a href="hw.html#hw1">assignment page</a>.
+      <span class="zh">依網站範例完成第三、四單元所有提示工程練習，連結於 <b>3/23 前</b>上傳 eCourse2。詳見作業頁。</span>
+    </span></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u03.html"><span class="dir">← Previous · Unit 3</span>Prompt Engineering I: Fundamentals 提示工程（一）：基礎</a>
+    <a href="u05.html"><span class="dir">Next · Unit 5 →</span>RPA I: Automation &amp; Chatbot 流程自動化（一）</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- CoT stepper ---- */
+  makeStepper({
+    steps:[
+      {msg:"<b>Step 1 — direct answer.</b> Ten apples, give away 4, buy 5, eat 1. Ask directly…<span class='zh'>直接問：買 10 顆蘋果、送出 4 顆、再買 5 顆、吃 1 顆，還剩幾顆？</span>",
+       code:"I went to the market and bought 10 apples. I gave 2 apples to the\nneighbor and 2 to the repairman. I then went and bought 5 more\napples and ate 1. How many apples did I remain with?",
+       panel:"<b>Output: 11 apples</b> ❌<span class='zh'>模型直接吐出「11 顆」——答錯了。</span>"},
+      {msg:"<b>Step 2 — add the magic sentence.</b> Same prompt + “Let's think step by step.”<span class='zh'>同一題，句尾加上「Let's think step by step.」</span>",
+       code:"I went to the market and bought 10 apples. I gave 2 apples to the\nneighbor and 2 to the repairman. I then went and bought 5 more\napples and ate 1. How many apples did I remain with?\n\nLet's think step by step.",
+       panel:"<b>The model now reasons before answering…</b><span class='zh'>模型開始先推理再作答……</span>"},
+      {msg:"<b>Step 3 — the reasoning chain unrolls.</b><span class='zh'>推理鏈逐步展開。</span>",
+       code:"(same prompt 同上)",
+       panel:"1. Started with <b>10</b> apples.<br>2. Gave 2 + 2 away → <b>6</b> left.<br>3. Bought 5 more → <b>11</b>.<br>4. Ate 1 → <b>10</b> apples. ✅<span class='zh'>1. 起始 10 顆 → 2. 送出 4 顆剩 6 → 3. 再買 5 顆變 11 → 4. 吃 1 顆，剩 10 顆。</span>"},
+      {msg:"<b>Step 4 — few-shot CoT.</b> For harder tasks, write the reasoning INTO the demonstrations.<span class='zh'>更難的任務：把推理直接寫進示範裡（少樣本 CoT）。</span>",
+       code:"The odd numbers in this group add up to an even number:\n4, 8, 9, 15, 12, 2, 1.\nA: Adding all the odd numbers (9, 15, 1) gives 25.\n   The answer is False.\n\nThe odd numbers in this group add up to an even number:\n15, 32, 5, 13, 82, 7, 1.\nA:",
+       panel:"<b>Output:</b> Adding all the odd numbers (15, 5, 13, 7, 1) gives <b>41</b>. The answer is <b>False</b>. ✅ — one reasoned example was enough.<span class='zh'>「奇數加總（15,5,13,7,1）＝41，答案為 False。」——一個帶推理的示範就夠了。</span>"}
+    ],
+    render(s){
+      document.getElementById("cot-msg").innerHTML = '<span>'+s.msg+'</span>';
+      document.getElementById("cot-code").textContent = s.code;
+      document.getElementById("cot-panel").innerHTML = s.panel;
+    },
+    prev:"cot-prev", next:"cot-next", play:"cot-play", reset:"cot-reset", no:"cot-no"
+  });
+
+  /* ---- self-consistency sampler ---- */
+  (function(){
+    const PATHS = [
+      {r:"When I was 6, sister was 3 (half of 6). Age gap = 3 years, fixed. Now 70 → sister is 70 − 3 = <b>67</b>.", zh:"6 歲時妹妹 3 歲，差距固定 3 歲 → 70 − 3 ＝ 67。", ans:67},
+      {r:"Half my age now? 70 ÷ 2 = <b>35</b>.", zh:"直接把現在的年齡除以二 → 35。", ans:35},
+      {r:"Sister = me − (6 − 3) = 70 − 3 = <b>67</b>.", zh:"妹妹＝我−(6−3)＝70−3＝67。", ans:67},
+      {r:"6 − 3 = 3-year gap; 70 − 3 = <b>67</b>.", zh:"差 3 歲；70 − 3 ＝ 67。", ans:67},
+      {r:"She's half my age: 70 × 0.5 = <b>35</b>.", zh:"她是我一半年紀：70 × 0.5 ＝ 35。", ans:35}
+    ];
+    const box = document.getElementById("sc-paths"), note = document.getElementById("sc-note");
+    document.getElementById("sc-go").addEventListener("click", ()=>{
+      const picks = [];
+      const bag = [...PATHS];
+      for(let k=0;k<3;k++){ picks.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0]); }
+      box.innerHTML = picks.map((p,i)=>'<div class="inspect-note"><b>Path '+(i+1)+':</b> '+p.r+'<span class="zh">'+p.zh+'</span></div>').join("");
+      const votes = {};
+      picks.forEach(p=>votes[p.ans]=(votes[p.ans]||0)+1);
+      const best = Object.entries(votes).sort((a,b)=>b[1]-a[1])[0];
+      note.innerHTML = "Majority vote 多數決: <b>" + best[0] + "</b> (" + best[1] + "/3 paths). "
+        + (best[0]==="67" ? "The wrong 35-path gets outvoted. 錯誤的 35 被投票淘汰。"
+                          : "This sample got unlucky — sample again! More paths = more reliable. 這次抽樣運氣不佳——再抽一次！路徑越多越可靠。");
+    });
+  })();
+
+  /* ---- chaining stepper ---- */
+  makeStepper({
+    steps:[
+      {msg:"<b>Task:</b> answer a question about a long Wikipedia article.<span class='zh'>任務：針對一篇長維基文章回答問題。</span>",
+       code:"Question: What are the prompting techniques mentioned in\nthe document?\n\n#### {{document}} ####   ← a very long article 一篇很長的文章"},
+      {msg:"<b>Prompt 1 — extract quotes.</b> Subtask one: find the relevant quotes only.<span class='zh'>提示一：只負責抽出相關引文。</span>",
+       code:"You are a helpful assistant. Extract quotes relevant to the\nquestion from the document, delimited by ####. Output the list\nusing <quotes></quotes>. Respond with \"No relevant quotes found!\"\nif none were found.\n#### {{document}} ####"},
+      {msg:"<b>Output of Prompt 1</b> — structured quotes, ready to pass along.<span class='zh'>提示一的輸出：結構化引文，可直接傳給下一段。</span>",
+       code:"<quotes>\n- Chain-of-thought (CoT) prompting[27]\n- Generated knowledge prompting[37]\n- Self-consistency decoding[39]\n- Tree-of-thought prompting[43]\n- Prompt injection[65][66][67]\n…\n</quotes>"},
+      {msg:"<b>Prompt 2 — compose the answer.</b> Takes the quotes + original document as input.<span class='zh'>提示二：以引文＋原文為輸入，撰寫最終答案。</span>",
+       code:"Given a set of relevant quotes (delimited by <quotes></quotes>)\nextracted from a document and the original document (delimited\nby ####), please compose an answer to the question. Ensure the\nanswer is accurate, has a friendly tone, and sounds helpful.\n#### {{document}} ####\n<quotes> … </quotes>"},
+      {msg:"<b>Final output</b> — accurate, sourced, and each stage separately debuggable.<span class='zh'>最終輸出：準確、有依據，而且每一段都能單獨除錯。</span>",
+       code:"The prompting techniques mentioned in the document include:\n1. Chain-of-thought (CoT) prompting\n2. Generated knowledge prompting\n3. Least-to-most prompting\n4. Self-consistency decoding\n…each employs unique strategies to enhance interactions\nwith large language models."}
+    ],
+    render(s){
+      document.getElementById("ch-msg").innerHTML = '<span>'+s.msg+'</span>';
+      document.getElementById("ch-code").textContent = s.code;
+    },
+    prev:"ch-prev", next:"ch-next", play:"ch-play", reset:"ch-reset", no:"ch-no"
+  });
+
+  /* ---- generated-knowledge tabs / ToT picker ---- */
+  initTabs("gk-tabs");
+  initPicker(".filebox.tot", "tot-note");
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"You have zero labeled examples and a tricky reasoning question. The cheapest first move is…",
+    zh:"你手上沒有任何標註範例，卻有一題棘手的推理題。最便宜的第一步是……",
+    opts:["Fine-tune the model 微調模型",
+          "Append “Let's think step by step.” — zero-shot CoT 在句尾加「Let's think step by step.」",
+          "Write 20 demonstrations by hand 手寫 20 個示範"],
+    ans:1,
+    exp_en:"Zero-shot CoT costs one sentence and often unlocks the reasoning. Escalate to few-shot CoT or Auto-CoT only if it fails.",
+    exp_zh:"零樣本 CoT 只花一句話，常常就能解鎖推理。失敗了再升級成少樣本 CoT 或 Auto-CoT。"
+  });
+  initCheckpoint("cp2", {
+    en:"Self-consistency deliberately raises the sampling temperature. Why?",
+    zh:"自我一致性刻意調高取樣溫度，為什麼？",
+    opts:["To make answers longer 讓回答更長",
+          "To generate DIVERSE reasoning paths worth voting over 為了生成值得投票的「多樣」推理路徑",
+          "To save tokens 為了省 token"],
+    ans:1,
+    exp_en:"If every sample follows the same greedy path, voting is pointless. Diversity across paths is what makes the majority vote informative.",
+    exp_zh:"若每次抽樣都走同一條貪婪路徑，投票毫無意義。路徑夠多樣，多數決才有資訊量。"
+  });
+  initCheckpoint("cp3", {
+    en:"Your discharge-summary generator sometimes hallucinates medications. Which chaining design helps most?",
+    zh:"你的出院摘要生成器偶爾會幻覺出不存在的用藥。哪種提示鏈設計最有幫助？",
+    opts:["One bigger prompt with more instructions 一個塞更多指令的大提示",
+          "Prompt 1 extracts the medication list verbatim; Prompt 2 writes the summary using only that list 提示一逐字抽出用藥清單，提示二只根據該清單撰寫摘要",
+          "Raise the temperature 調高溫度"],
+    ans:1,
+    exp_en:"Chaining lets the extraction stage be verified before writing begins — exactly the transparency and controllability benefit of prompt chaining.",
+    exp_zh:"鏈式設計讓「抽取」階段可先被驗證，之後才進入寫作——這正是提示鏈的透明度與可控性優勢。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"What distinguishes few-shot CoT from ordinary few-shot prompting?",
+      zh:"少樣本 CoT 與一般少樣本提示的差別是？",
+      opts:["Demonstrations include intermediate reasoning steps 示範裡包含中間推理步驟",
+            "It uses more demonstrations 用更多示範",
+            "It requires lower temperature 需要更低溫度"],
+      ans:0,
+      exp_en:"The reasoning chain in each demonstration is the whole trick — the model imitates the process, not just the answer format.",
+      exp_zh:"示範中的推理鏈就是全部的秘訣——模型模仿的是過程，不只是答案格式。"
+    },
+    {
+      en:"Auto-CoT clusters questions before sampling demonstrations. The purpose of clustering is to…",
+      zh:"Auto-CoT 抽示範前先把問題分群，目的為何？",
+      opts:["reduce API cost 降低 API 成本",
+            "ensure demonstrations are diverse, so one bad chain doesn't dominate 確保示範多樣，單一壞鏈不會主導",
+            "sort questions by difficulty 依難度排序"],
+      ans:1,
+      exp_en:"Sampling one representative per cluster guarantees variety; diversity mitigates the impact of any single faulty auto-generated chain.",
+      exp_zh:"每群抽一個代表確保多樣性；多樣性能稀釋任何一條自動生成壞鏈的影響。"
+    },
+    {
+      en:"Self-consistency selects the final answer by…",
+      zh:"自我一致性怎麼選出最終答案？",
+      opts:["taking the longest reasoning path 選最長的推理路徑",
+            "asking the model which answer it prefers 問模型偏好哪個答案",
+            "majority vote across multiple sampled reasoning paths 對多條抽樣路徑的答案做多數決"],
+      ans:2,
+      exp_en:"Sample diverse paths via few-shot CoT, then keep the most consistent (most frequent) answer.",
+      exp_zh:"用少樣本 CoT 抽多條路徑，保留最一致（出現最多次）的答案。"
+    },
+    {
+      en:"Generated Knowledge Prompting improves answers by…",
+      zh:"生成知識提示如何提升答案品質？",
+      opts:["searching the web before answering 回答前先上網搜尋",
+            "having the model generate relevant facts first, then answer with them as context 先讓模型生成相關事實，再帶著事實作答",
+            "fine-tuning on a knowledge base 用知識庫微調"],
+      ans:1,
+      exp_en:"No external search involved — the model's own recalled knowledge, made explicit, becomes the context. (External retrieval is RAG — later units.)",
+      exp_zh:"不涉及外部搜尋——把模型自己回想的知識顯性化當上下文。（外部檢索是 RAG，後面單元會談。）"
+    },
+    {
+      en:"Which benefit is specific to prompt chaining (vs. one big prompt)?",
+      zh:"相較於一個大提示，哪個好處是提示鏈特有的？",
+      opts:["Each stage can be inspected and debugged separately 每一階段可單獨檢查除錯",
+            "It always uses fewer tokens 一定更省 token",
+            "It removes the need for output formatting 不再需要輸出格式"],
+      ans:0,
+      exp_en:"Transparency, controllability, reliability — you can locate exactly which stage failed. Token usage may actually increase.",
+      exp_zh:"透明、可控、可靠——能精準定位哪一段出錯。token 用量其實可能更多。"
+    },
+    {
+      en:"Tree of Thoughts differs from Chain-of-Thought because ToT can…",
+      zh:"思維樹與思維鏈的關鍵差異在於 ToT 能……",
+      opts:["run without a language model 不需要語言模型",
+            "self-evaluate intermediate thoughts and backtrack from dead ends 自我評估中間思路並從死路回溯",
+            "only solve math problems 只能解數學"],
+      ans:1,
+      exp_en:"CoT commits to one linear chain; ToT explores a tree with lookahead and backtracking guided by self-evaluation and BFS/DFS.",
+      exp_zh:"CoT 走一條線到底；ToT 靠自評與 BFS／DFS 在樹上前瞻、回溯地探索。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>

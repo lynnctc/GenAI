@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U10 · LLM Foundations &amp; Fine-Tuning I｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Evolution</a>
+      <a href="#s2">2 Scaling</a>
+      <a href="#s3">3 Data</a>
+      <a href="#s4">4 Attention</a>
+      <a href="#s5">5 Resources</a>
+      <a href="#s6">6 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Unit 10 · Week 12 (5/11) · Finetuning Methods for LLMs 1</div>
+    <h1>LLM Foundations &amp; Fine-Tuning I: How Models Are Made</h1>
+    <p class="h1-zh">大型語言模型原理與微調（一）：模型是怎麼煉成的</p>
+    <div class="bi">
+      <p class="en lead">You have spent nine units <em>using</em> LLMs. Before fine-tuning them for healthcare (next week), you need to know what is inside: how language modeling evolved, why scale produces sudden new abilities, what the training data pipeline looks like, and how attention actually computes. Based on the survey <em>A Survey of Large Language Models</em> (Zhao et al.) and the course-assigned <a href="https://genai-handbook.github.io/" target="_blank" rel="noopener">GenAI Handbook</a>.</p>
+      <p class="zh">前九個單元你都在<em>使用</em> LLM。在為醫療領域微調它們（下週）之前，得先知道它的內部：語言模型如何演化、為什麼「規模」會突然湧現新能力、訓練資料管線長什麼樣、注意力究竟怎麼計算。依據綜述論文《A Survey of Large Language Models》（Zhao et al.）與課綱指定的 <a href="https://genai-handbook.github.io/" target="_blank" rel="noopener">GenAI Handbook</a>。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">SLM → NLM → PLM → LLM 演化</span>
+      <span class="chip">Scaling laws &amp; emergence 規模與湧現</span>
+      <span class="chip">Data pipeline &amp; tokenization 資料管線</span>
+      <span class="chip">Attention Q·K·V 注意力計算</span>
+    </div>
+    <p class="meta">Assigned reading 指定資源: <b><a href="https://genai-handbook.github.io/" target="_blank" rel="noopener">genai-handbook.github.io</a></b> | Time: <b>3 hours</b></p>
+  </section>
+
+  <!-- ============ 1 Evolution ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Four Generations of Language Models</h2><p class="h2-zh">語言模型的四個世代</p></div></div>
+    <div class="bi">
+      <p class="en">A language model does one thing: estimate the probability of the next word. Four generations of doing it, each fixing the previous one's core weakness — click each era:</p>
+      <p class="zh">語言模型只做一件事：估計下一個字的機率。四個世代各自修正前一代的核心弱點——點擊各時代：</p>
+    </div>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+      <button class="filebox ev" data-note="<b>SLM · Statistical LM 統計語言模型</b><br>Count n-gram frequencies to predict the next word. Fatal flaw: <b>data sparsity and the curse of dimensionality</b> — most word combinations never appear in any corpus.<span class='zh'>數 n-gram 頻率預測下一個字。致命傷：<b>資料稀疏與維度詛咒</b>——多數字詞組合在語料中根本沒出現過。</span>"><span class="fb-code">1990s</span><span class="fb-name">SLM 統計</span><span class="fb-en">n-gram counting</span></button>
+      <button class="filebox ev" data-note="<b>NLM · Neural LM 神經語言模型</b><br>Neural networks introduce <b>distributed representations</b> — words become dense vectors (the embeddings of Unit 2), so similar words share statistical strength and sparsity is tamed.<span class='zh'>神經網路引入<b>分散式表示</b>——字詞變成稠密向量（第二單元的嵌入），相似字共享統計力量，馴服了稀疏問題。</span>"><span class="fb-code">2013</span><span class="fb-name">NLM 神經</span><span class="fb-en">distributed representations</span></button>
+      <button class="filebox ev" data-note="<b>PLM · Pre-trained LM 預訓練語言模型</b><br>Pre-train on massive unlabeled text, then fine-tune per task (BERT, GPT-1/2). One expensive pre-training amortized across many cheap adaptations.<span class='zh'>先在大量無標註文本上預訓練、再依任務微調（BERT、GPT-1/2）。一次昂貴的預訓練，攤提到多個便宜的下游任務。</span>"><span class="fb-code">2018</span><span class="fb-name">PLM 預訓練</span><span class="fb-en">pre-train, then fine-tune</span></button>
+      <button class="filebox ev" data-note="<b>LLM · Large LM 大型語言模型</b><br>Scale parameters and data by orders of magnitude → <b>emergent abilities</b> appear: in-context learning, instruction following, step-by-step reasoning. The era of GPT-3/4, LLaMA, Claude, Gemini.<span class='zh'>參數與資料放大幾個數量級 → <b>湧現能力</b>出現：上下文內學習、指令遵循、逐步推理。GPT-3/4、LLaMA、Claude、Gemini 的時代。</span>"><span class="fb-code">2020→</span><span class="fb-name">LLM 大型</span><span class="fb-en">scale → emergence</span></button>
+    </div>
+    <div class="filedetail" id="ev-note"><b>Click an era.</b> 點擊世代看它解決了什麼、又留下什麼。</div>
+  </section>
+
+  <!-- ============ 2 Scaling ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Scaling Laws &amp; Emergent Abilities</h2><p class="h2-zh">規模定律與湧現能力</p></div></div>
+    <div class="bi">
+      <p class="en">Model performance improves <em>predictably</em> with three quantities: model size (N), data size (D), and compute (C). Two famous formulations: the <b>KM scaling law</b> (OpenAI, 2020) and the <b>Chinchilla law</b> (DeepMind, 2022), which showed many models were under-trained — for a fixed compute budget, N and D should grow together. Yet some abilities don't improve smoothly: they <b>emerge</b> — absent in small models, suddenly present past a scale threshold.</p>
+      <p class="zh">模型表現隨三個量<em>可預測地</em>改善：模型大小（N）、資料量（D）、運算量（C）。兩個著名版本：<b>KM 規模定律</b>（OpenAI，2020）與 <b>Chinchilla 定律</b>（DeepMind，2022）——後者指出許多模型「訓練不足」：固定運算預算下，N 與 D 應同步放大。但有些能力不是平滑進步，而是<b>湧現</b>——小模型完全沒有、跨過規模門檻後突然出現。</p>
+    </div>
+
+    <div class="widget">
+      <div class="sim-title" style="margin-bottom:8px">📈 Scale the model 把模型放大看看</div>
+      <div class="widget-row">
+        <label>Model scale 模型規模</label>
+        <input type="range" id="sc-n" min="0" max="100" step="1" value="15" style="flex:1;min-width:200px">
+        <span class="stepno" id="sc-label">~100M params</span>
+      </div>
+      <div id="sc-bars" style="margin-top:10px"></div>
+      <p class="note" id="sc-note"></p>
+    </div>
+
+    <h3>The three emergent abilities <span class="zh">三大湧現能力</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>In-context learning 上下文內學習</h4>
+        <ul><li>Learn a task from examples in the prompt, no weight updates — the reason few-shot prompting (U3) works at all.<span class="zh">從提示中的範例學會任務、不更新權重——少樣本提示（U3）能成立的原因。</span></li></ul>
+      </div>
+      <div class="card"><h4>Instruction following 指令遵循</h4>
+        <ul><li>Generalize to unseen instructions after instruction tuning — why zero-shot prompting works.<span class="zh">指令微調後能泛化到沒見過的指令——零樣本提示因此可行。</span></li></ul>
+      </div>
+      <div class="card"><h4>Step-by-step reasoning 逐步推理</h4>
+        <ul><li>Solve multi-step problems via intermediate steps — the substrate of CoT (U4).<span class="zh">靠中間步驟解多步驟問題——思維鏈（U4）的地基。</span></li></ul>
+      </div>
+    </div>
+    <div id="cp1"></div>
+  </section>
+
+  <!-- ============ 3 Data ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Pre-Training Data: the Model's Diet</h2><p class="h2-zh">預訓練資料：模型吃什麼長大</p></div></div>
+    <div class="bi">
+      <p class="en">Pre-training corpora mix web pages, books and academic text, Wikipedia, and code. Before training, raw text passes a cleaning pipeline; after cleaning, text becomes tokens. Every stage below is clickable:</p>
+      <p class="zh">預訓練語料混合網頁、書籍與學術文本、維基百科與程式碼。訓練前，原始文本要走一條清理管線；清理後，文字變成 token。以下每一站都可點擊：</p>
+    </div>
+    <div class="flow">
+      <button class="flow-node dp" data-note="<b>Quality filtering 品質過濾</b><br>Language filtering, statistical/metric filtering, keyword filtering — remove gibberish, boilerplate, toxic pages.<span class='zh'>語言過濾、統計指標過濾、關鍵字過濾——去除亂碼、樣板、有害頁面。</span>"><b>1 · Filtering 過濾</b><span class="zh">語言／指標／關鍵字過濾</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node dp" data-note="<b>De-duplication 去重</b><br>Duplicate passages make the model memorize instead of generalize — dedup at sentence, document, and dataset level.<span class='zh'>重複段落讓模型背誦而非泛化——句子、文件、資料集三個層級都要去重。</span>"><b>2 · De-duplication 去重</b><span class="zh">句／文件／資料集層級</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node dp" data-note="<b>Privacy reduction 隱私處理</b><br>Strip personally identifiable information (PII) — names, phone numbers, addresses — before the model can memorize them.<span class='zh'>移除可識別個資（姓名、電話、地址）——趕在模型把它們背起來之前。</span>"><b>3 · Privacy 隱私去識別</b><span class="zh">移除 PII</span></button>
+      <div class="flow-arrow">↓</div>
+      <button class="flow-node dp" data-note="<b>Tokenization 分詞</b><br>Split text into sub-word units. Three classic algorithms: <b>BPE</b> (byte-pair encoding — merge frequent pairs), <b>WordPiece</b> (BERT's likelihood-based variant), <b>Unigram</b> (start big, prune down). Sub-words let a finite vocabulary cover infinite words.<span class='zh'>把文字切成子詞單位。三大演算法：<b>BPE</b>（合併高頻字對）、<b>WordPiece</b>（BERT 用的似然版本）、<b>Unigram</b>（先大後刪）。子詞讓有限詞彙表涵蓋無限單字。</span>"><b>4 · Tokenization 分詞</b><span class="zh">BPE · WordPiece · Unigram</span></button>
+    </div>
+    <div class="filedetail" id="dp-note" style="margin-top:12px"><b>Click each stage.</b> 點擊每一站看細節。</div>
+    <div class="callout info"><span class="mark">Mixture &amp; curriculum<br>配方與課表</span><span>
+      <b>Data mixture</b>: the proportion of web/books/code shapes the model's character. <b>Data curriculum</b>: the <em>order</em> matters too — CodeLLaMA is LLaMA-2 continued on 500B extra code tokens: general first, specialty second. Remember this pattern; healthcare fine-tuning (U11) is the same move.
+      <span class="zh"><b>資料配方</b>：網頁／書籍／程式碼的比例塑造模型性格。<b>資料課表</b>：順序也重要——CodeLLaMA 是 LLaMA-2 再餵 5,000 億個程式碼 token 的續訓：先通才、後專科。記住這個模式；醫療微調（U11）是同一招。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 4 Attention ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Inside the Transformer: Attention, Step by Step</h2><p class="h2-zh">Transformer 內部：注意力逐步計算</p></div></div>
+    <div class="bi">
+      <p class="en">Unit 1 called attention "weighing what matters". Here is the actual computation, on a tiny example — the sentence <code class="inline">the patient has fever</code>, with the model deciding what <em>fever</em> should attend to:</p>
+      <p class="zh">第一單元說注意力是「加權重要的部分」。這裡用一個小例子看真正的計算——句子 <code class="inline">the patient has fever</code>，模型正在決定 <em>fever</em> 該注意誰：</p>
+    </div>
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🔍 Attention calculator — Q · K · V 注意力計算器</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="at-prev">← Prev</button>
+          <span class="stepno" id="at-no"></span>
+          <button class="btn primary" id="at-next">Next →</button>
+          <button class="btn" id="at-play">▶ Auto-play</button>
+          <button class="btn" id="at-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="at-msg"></div>
+      <div class="sim-grid">
+        <div>
+          <p class="panel-label">Attention weights of “fever” fever 的注意力權重</p>
+          <div id="at-bars"></div>
+        </div>
+        <div>
+          <p class="panel-label">What's happening 發生什麼事</p>
+          <div class="inspect-note" id="at-panel" style="min-height:130px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="bi">
+      <p class="en">Stack this mechanism in dozens of layers with many parallel heads, wire it decoder-only (each token attends to everything before it), and you have the architecture of GPT, LLaMA, Claude, and Gemini. Because every token's attention computes independently, the whole thing runs <b>in parallel</b> — the efficiency breakthrough of 2017.</p>
+      <p class="zh">把這個機制疊上數十層、每層多個平行的頭，接成純解碼器（每個 token 只注意它之前的內容），就是 GPT、LLaMA、Claude、Gemini 的架構。因為每個 token 的注意力可獨立計算，整體能<b>平行運算</b>——這就是 2017 年的效率突破。</p>
+    </div>
+    <div id="cp2"></div>
+  </section>
+
+  <!-- ============ 5 Resources ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>The Open Toolbox</h2><p class="h2-zh">公開資源工具箱</p></div></div>
+    <div class="cards2">
+      <div class="card"><h4>Open model checkpoints 開放模型</h4>
+        <ul>
+          <li><b>LLaMA family</b> — the open-source wave; self-hostable when data cannot leave the hospital.<span class="zh">LLaMA 家族——開源浪潮；資料不能出院區時可自行架設。</span></li>
+          <li>Public APIs for closed models (GPT, Claude, Gemini).<span class="zh">閉源模型則走公開 API。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Corpora 語料庫</h4>
+        <ul>
+          <li>Web crawls, books &amp; academic text, Wikipedia, code — plus instruction datasets (NLP tasks / daily chat / synthetic) and alignment datasets (HH-RLHF and kin).<span class="zh">網頁、書籍學術、維基、程式碼——另有指令資料集（NLP 任務／日常對話／合成）與對齊資料集（HH-RLHF 等）。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Libraries 函式庫</h4>
+        <ul>
+          <li><b>Transformers</b> (Hugging Face) for models; <b>DeepSpeed</b>, <b>Megatron-LM</b>, <b>Colossal-AI</b>, <b>JAX</b>, <b>BMTrain</b> for distributed training.<span class="zh">模型用 Transformers（Hugging Face）；分散式訓練用 DeepSpeed、Megatron-LM、Colossal-AI、JAX、BMTrain。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout good"><span class="mark">Next week<br>下週預告</span><span>
+      The model is pre-trained — but it only knows how to continue text. Next unit: <b>post-training</b> — instruction tuning, RLHF, and the parameter-efficient fine-tuning (PEFT) that lets a hospital adapt an LLM on a single GPU.
+      <span class="zh">模型預訓練完成——但它只會「接話」。下一單元：<b>後訓練</b>——指令微調、RLHF，以及讓醫院用一張 GPU 就能調整 LLM 的參數高效微調（PEFT）。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 6 Quiz ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 6</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u09.html"><span class="dir">← Previous · Unit 9</span>Knowledge Platforms 知識管理雙平台</a>
+    <a href="u11.html"><span class="dir">Next · Unit 11 →</span>Fine-Tuning II: Healthcare 微調（二）：醫療應用</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  initPicker(".filebox.ev", "ev-note");
+  initPicker(".flow-node.dp", "dp-note");
+
+  /* ---- scaling widget ---- */
+  (function(){
+    const nEl = document.getElementById("sc-n");
+    const label = document.getElementById("sc-label");
+    const bars = document.getElementById("sc-bars");
+    const note = document.getElementById("sc-note");
+    const ABIL = [
+      {name:"Fluency 語言流暢度", type:"smooth"},
+      {name:"Factual recall 事實記憶", type:"smooth2"},
+      {name:"In-context learning 上下文學習", type:"emerge", th:55},
+      {name:"Step-by-step reasoning 逐步推理", type:"emerge", th:75}
+    ];
+    function sizeLabel(x){
+      if(x<25) return "~"+Math.round(10+x*4)+"M params";
+      if(x<55) return "~"+(Math.round((x-20)/5)*0.5+0.5).toFixed(1)+"B params";
+      if(x<80) return "~"+Math.round((x-50)*2)+"B params";
+      return "~"+Math.round((x-70)*15)+"B params";
+    }
+    function render(){
+      const x = +nEl.value;
+      label.textContent = sizeLabel(x);
+      bars.innerHTML = ABIL.map(a=>{
+        let v;
+        if(a.type==="smooth") v = Math.min(98, 20 + x*0.8);
+        else if(a.type==="smooth2") v = Math.min(95, 8 + x*0.75);
+        else v = x < a.th ? Math.max(2, x*0.06) : Math.min(96, 15 + (x-a.th)*1.9);
+        const emerged = a.type.startsWith("emerge") && x >= a.th;
+        return '<div style="display:flex;align-items:center;gap:10px;margin:5px 0">'
+          + '<span style="min-width:210px;font-size:13px">'+a.name+(emerged?' <b style="color:var(--ok)">✨</b>':'')+'</span>'
+          + '<div style="flex:1;height:14px;border-radius:6px;background:var(--line);overflow:hidden">'
+          + '<div style="height:100%;width:'+v.toFixed(0)+'%;background:'+(a.type.startsWith("emerge")?'var(--read)':'var(--accent)')+';border-radius:6px;transition:width .25s"></div></div>'
+          + '<span class="stepno" style="min-width:42px">'+v.toFixed(0)+'%</span></div>';
+      }).join("");
+      note.textContent = x < 55
+        ? "Smooth abilities improve steadily, but the emergent ones (indigo) are still flat — the model 'can't reason' yet. 平滑能力穩定進步，但湧現能力（靛色）仍趴在地上——模型還「不會推理」。"
+        : x < 75
+        ? "Past the first threshold: in-context learning switched on. This is why few-shot prompting only works on large models. 跨過第一道門檻：上下文學習開機了——少樣本提示只在大模型上有效的原因。"
+        : "Both emergent abilities are on. Nothing gradual happened — they jumped. That jump is what 'emergence' means. 兩種湧現能力都亮了。過程不是漸進，而是跳躍——這個跳躍就是「湧現」的意思。";
+    }
+    nEl.addEventListener("input", render);
+    render();
+  })();
+
+  /* ---- attention stepper ---- */
+  (function(){
+    const TOKENS = ["the","patient","has","fever"];
+    const STEPS = [
+      {w:[0,0,0,0], msg:"<b>Setup.</b> Each token is already an embedding vector (Unit 2). For each token the model derives three vectors: <b>Q</b>uery, <b>K</b>ey, <b>V</b>alue.<span class='zh'>每個 token 已是嵌入向量（第二單元）。模型為每個 token 導出三個向量：Query（查詢）、Key（鍵）、Value（值）。</span>",
+       panel:"Analogy: Q = the question a word asks; K = the label a word wears; V = the content a word offers.<span class='zh'>比喻：Q＝這個字提出的問題；K＝這個字掛的標籤；V＝這個字能提供的內容。</span>"},
+      {w:[5,20,10,65], msg:"<b>Step 1 · Dot products.</b> fever's Query is compared (dot product) against every Key — raw relevance scores.<span class='zh'>fever 的 Q 與每個 K 做內積——得到原始相關性分數。</span>",
+       panel:"“fever” asks: who explains me? <b>patient</b> (who has it) scores high; <b>the</b> scores near zero.<span class='zh'>fever 在問：誰能解釋我？patient（誰發燒）分數高；the 幾乎是零。</span>"},
+      {w:[3,24,8,65], msg:"<b>Step 2 · Softmax.</b> Scores are scaled and squashed into weights that sum to 1.<span class='zh'>分數經縮放後用 softmax 壓成總和為 1 的權重。</span>",
+       panel:"Softmax exaggerates differences: strong scores become dominant weights, weak ones fade — the 'focus' in attention.<span class='zh'>softmax 放大差距：強者變主導、弱者淡出——這就是注意力的「聚焦」。</span>"},
+      {w:[3,24,8,65], msg:"<b>Step 3 · Weighted sum.</b> The weights blend all Value vectors into fever's new representation.<span class='zh'>用權重把所有 V 向量加權平均，成為 fever 的新表示。</span>",
+       panel:"fever's vector now carries patient-context — the model 'knows' whose fever. Repeat per token, per head, per layer, all in parallel.<span class='zh'>fever 的向量現在帶著病人脈絡——模型「知道」是誰的發燒。每個 token、每個頭、每一層都重複這個計算，且全部平行。</span>"}
+    ];
+    const bars = document.getElementById("at-bars");
+    makeStepper({
+      steps: STEPS,
+      render(s){
+        document.getElementById("at-msg").innerHTML = '<span>'+s.msg+'</span>';
+        document.getElementById("at-panel").innerHTML = s.panel;
+        bars.innerHTML = TOKENS.map((t,i)=>'<div style="display:flex;align-items:center;gap:10px;margin:5px 0">'
+          + '<span style="min-width:70px;font-family:var(--font-mono);font-size:13px">'+t+'</span>'
+          + '<div style="flex:1;height:14px;border-radius:6px;background:var(--line);overflow:hidden">'
+          + '<div style="height:100%;width:'+s.w[i]+'%;background:var(--accent);border-radius:6px;transition:width .3s"></div></div>'
+          + '<span class="stepno" style="min-width:42px">'+(s.w[i]?(s.w[i]+"%"):"—")+'</span></div>').join("");
+      },
+      prev:"at-prev", next:"at-next", play:"at-play", reset:"at-reset", no:"at-no"
+    });
+  })();
+
+  /* ---- checkpoints ---- */
+  initCheckpoint("cp1", {
+    en:"Few-shot prompting fails miserably on a 100M-parameter model but works on a 100B one. The concept explaining this is…",
+    zh:"少樣本提示在一億參數的模型上慘敗，在千億參數模型上卻有效。解釋這件事的概念是……",
+    opts:["data sparsity 資料稀疏","emergent abilities — in-context learning appears only past a scale threshold 湧現能力——上下文學習只在跨過規模門檻後出現","tokenization 分詞"],
+    ans:1,
+    exp_en:"In-context learning is emergent: absent below the threshold, suddenly present above it — not a smooth improvement.",
+    exp_zh:"上下文學習是湧現能力：門檻以下不存在、以上突然出現——不是平滑進步。"
+  });
+  initCheckpoint("cp2", {
+    en:"In attention, which vector plays the role of “the question this word is asking”?",
+    zh:"注意力機制中，哪個向量扮演「這個字提出的問題」？",
+    opts:["Key (K)","Query (Q)","Value (V)"],
+    ans:1,
+    exp_en:"Q asks, K labels, V delivers content; Q·K similarity decides how much of each V flows into the new representation.",
+    exp_zh:"Q 提問、K 掛標籤、V 提供內容；Q·K 的相似度決定每個 V 流入新表示的比例。"
+  });
+
+  /* ---- quiz ---- */
+  initQuiz("quiz", [
+    {
+      en:"The core weakness of statistical (n-gram) language models was…",
+      zh:"統計（n-gram）語言模型的核心弱點是……",
+      opts:["they were too slow 太慢",
+            "data sparsity — most word combinations never occur in the corpus 資料稀疏——多數字詞組合語料中沒出現過",
+            "they required GPUs 需要 GPU"],
+      ans:1,
+      exp_en:"Counting fails when the combination was never seen (curse of dimensionality); neural LMs fixed this with distributed representations.",
+      exp_zh:"沒見過的組合就數不到（維度詛咒）；神經語言模型以分散式表示解決了它。"
+    },
+    {
+      en:"Chinchilla's key message for a fixed compute budget is…",
+      zh:"Chinchilla 定律對「固定運算預算」的關鍵訊息是……",
+      opts:["always maximize model size 盡量放大模型",
+            "scale model size AND training data together 模型大小與資料量要一起放大",
+            "data quality doesn't matter 資料品質不重要"],
+      ans:1,
+      exp_en:"Many earlier models were under-trained: too many parameters, too little data. Balanced N and D wins at equal compute.",
+      exp_zh:"許多早期模型「訓練不足」：參數太多、資料太少。同樣算力下，N 與 D 均衡者勝。"
+    },
+    {
+      en:"Why is de-duplication a critical cleaning step?",
+      zh:"為什麼去重是關鍵的清理步驟？",
+      opts:["Duplicates waste disk space 重複浪費硬碟",
+            "Repeated passages push the model toward memorizing instead of generalizing 重複段落使模型傾向背誦而非泛化",
+            "Tokenizers cannot process duplicates 分詞器無法處理重複"],
+      ans:1,
+      exp_en:"Memorized passages also raise privacy risk — the model can regurgitate them verbatim.",
+      exp_zh:"被背起來的段落還會提高隱私風險——模型可能逐字吐回。"
+    },
+    {
+      en:"BPE, WordPiece, and Unigram are all algorithms for…",
+      zh:"BPE、WordPiece、Unigram 都是什麼演算法？",
+      opts:["sub-word tokenization 子詞分詞","model compression 模型壓縮","reinforcement learning 強化學習"],
+      ans:0,
+      exp_en:"They build sub-word vocabularies so a finite token set covers unlimited words — including tomorrow's new drug names.",
+      exp_zh:"它們建立子詞詞彙表，讓有限的 token 集涵蓋無限單字——包括明天才出現的新藥名。"
+    },
+    {
+      en:"CodeLLaMA was built by continuing LLaMA-2's training on 500B code tokens. This illustrates…",
+      zh:"CodeLLaMA 是拿 LLaMA-2 再餵 5,000 億程式碼 token 續訓而成。這示範了……",
+      opts:["data curriculum — general first, specialty second 資料課表——先通才、後專科",
+            "prompt chaining 提示鏈",
+            "model pruning 模型剪枝"],
+      ans:0,
+      exp_en:"Order matters. The same pattern gives medical LLMs: continue a general model on domain text — next unit's subject.",
+      exp_zh:"順序有意義。醫療 LLM 用同一招：拿通用模型在領域文本上續訓——正是下一單元的主題。"
+    },
+    {
+      en:"Attention lets Transformers train efficiently at scale because…",
+      zh:"注意力讓 Transformer 能高效大規模訓練，因為……",
+      opts:["it reads tokens one by one 它逐字閱讀",
+            "each token's attention can be computed in parallel 每個 token 的注意力可平行計算",
+            "it skips unimportant sentences 它跳過不重要的句子"],
+      ans:1,
+      exp_en:"Unlike recurrent models that process sequentially, attention over all positions computes simultaneously — the 2017 parallelism breakthrough.",
+      exp_zh:"不像循環模型必須逐步處理，注意力對所有位置同時計算——2017 年的平行化突破。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>
