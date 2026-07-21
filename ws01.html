@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop · Gemini × NotebookLM for Medical Research｜生成式AI暨醫療產業應用</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+<style>
+/* workshop-specific: hands-on lab component */
+.lab{background:var(--surface);border:1.5px solid var(--accent-line);border-radius:14px;box-shadow:var(--shadow);margin:20px 0;overflow:hidden}
+.lab-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--accent-soft);border-bottom:1px solid var(--accent-line)}
+.lab-h .lab-no{font-family:var(--font-mono);font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--accent);color:var(--accent-contrast);border-radius:6px;padding:2px 10px;white-space:nowrap}
+.lab-h .lab-t{font-weight:800;font-size:15.5px}
+.lab-h .lab-time{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.lab-h .lab-done{display:none;font-size:12.5px;font-weight:800;color:var(--ok);white-space:nowrap}
+.lab.done .lab-done{display:inline}
+.lab.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.lab-b{padding:14px 18px 18px}
+.lab-step{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;background:var(--bg)}
+.lab-step:hover{border-color:var(--accent)}
+.lab-step input{margin-top:4px;accent-color:var(--accent)}
+.lab-step.ck{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.lab-step.ck .ls-t{text-decoration:line-through;opacity:.75}
+.lab-step .ls-t{font-size:14.5px;font-weight:600}
+.lab-step .ls-zh{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.lab-prompt{position:relative;margin-top:12px}
+.lab-prompt pre{margin:0;white-space:pre-wrap}
+.copybtn{position:absolute;top:8px;right:8px;font-family:var(--font-body);font-size:12px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-deep);border-radius:7px;padding:3px 10px;cursor:pointer}
+.copybtn:hover{background:var(--accent);color:var(--accent-contrast)}
+.lab-goal{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.tracker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.trk{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:13px}
+.trk .tk-i{font-size:18px}
+.trk.on{border-color:var(--ok);background:var(--ok-soft)}
+.trk .tk-t{font-weight:700;display:block}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">GenAI × Healthcare · 生成式AI</a>
+    <nav>
+      <a href="index.html">Home 首頁</a>
+      <a href="#s1">1 Tools</a>
+      <a href="#s2">2 Gemini</a>
+      <a href="#s3">3 Advanced</a>
+      <a href="#s4">4 NotebookLM</a>
+      <a href="#s5">5 Workflow</a>
+      <a href="#s6">6 Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Workshop · 3-hour hands-on 三小時實作工作坊 · Companion to Units 8–9 搭配第 8–9 單元</div>
+    <h1>Gemini × NotebookLM for Medical Research</h1>
+    <p class="h1-zh">Gemini × NotebookLM 於醫療研究的應用</p>
+    <div class="bi">
+      <p class="en lead">Your AI research assistant, from the first prompt to a complete research workflow: literature review, data analysis, research documents, and patient education. This page turns the workshop into <b>seven step-by-step hands-on labs</b> — tick each step as you go, copy the prompt templates with one click, and leave with a working research pipeline.</p>
+      <p class="zh">你的 AI 研究助手——從第一個提示詞到完整研究工作流：文獻回顧、數據分析、研究文件、病人衛教。本頁把工作坊化為<b>七個可逐步勾選的動手做實作</b>：做一步勾一步、提示詞模板一鍵複製，離開時你會帶走一條可用的研究管線。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">PARTS 提示詞框架</span>
+      <span class="chip">Deep Research · Canvas · Gems</span>
+      <span class="chip">NotebookLM 第二大腦</span>
+      <span class="chip">7 hands-on labs 七個實作</span>
+    </div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Segment 段落</th><th>Content 內容</th><th>Labs 實作</th></tr></thead>
+        <tbody>
+          <tr><td>Intro 導入</td><td>AI redefines the research workflow AI 重新定義研究工作流程</td><td>—</td></tr>
+          <tr><td>Session 1</td><td>Gemini basics: prompts × PARTS × research cases 提示詞與研究案例</td><td>1–2</td></tr>
+          <tr><td>Session 2</td><td>Gemini advanced: Deep Research / Canvas / Gems 進階功能</td><td>3–4</td></tr>
+          <tr><td>Session 3</td><td>NotebookLM: your research second brain 研究第二大腦</td><td>5–6</td></tr>
+          <tr><td>Session 4</td><td>Research workflow × ethics &amp; safety × QA 工作流與研究倫理</td><td>7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Format 形式: hands-on first, slides as cues 以實務操作為主、簡報為提示 | Bring 請準備: <b>Google account, 2–3 papers (PDF) 兩三篇論文 PDF</b></p>
+    <div class="callout good"><span class="mark">Materials<br>工作坊教材</span><span>
+      📽️ <a href="ws01/slides.html" target="_blank" rel="noopener"><b>Workshop slides 工作坊簡報（51 頁投影片版，開新分頁）</b></a> ·
+      📘 <a href="ws01/manual.html" target="_blank" rel="noopener"><b>Student manual 學員操作手冊（可列印網頁版）</b></a><br>
+      Follow this page's seven labs during the workshop; the slides carry the full visuals and the manual is your take-home step-by-step reference.
+      <span class="zh">工作坊進行時跟著本頁七個實作走；簡報有完整視覺內容，手冊則是可帶走的逐步操作參考。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 1 Why + two tools ============ -->
+  <section class="unit" id="s1">
+    <div class="sec-label"><span class="sec-num">§1</span><div><h2>Two Tools, One Glance</h2><p class="h2-zh">兩大工具，一次看懂</p></div></div>
+    <div class="bi">
+      <p class="en">Why bring AI into medical research? Four returns: <b>time saved</b> on literature, analysis and paperwork; materials <b>tailored to the audience</b> (health literacy, language); <b>research inspiration</b> (hypotheses, methods, confounders); and <b>tighter evidence</b> (rapid synthesis aligned to PRISMA/CONSORT). One boundary before we start: these tools assist research, literature and documents — they never replace clinical judgment, and identifiable patient data must never be uploaded.</p>
+      <p class="zh">為什麼把 AI 帶進醫療研究？四個回報：<b>省時間</b>（文獻、分析、文書）；材料<b>更貼近受眾</b>（健康識能、語言）；<b>激發研究靈感</b>（假設、方法、干擾因子）；<b>更嚴謹的實證</b>（快速綜整並對齊 PRISMA／CONSORT）。開始前先劃一條界線：工具輔助研究、文獻與文書——不取代臨床判斷，且切勿上傳未去識別化的病人資料。</p>
+    </div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th></th><th>Gemini App</th><th>NotebookLM</th></tr></thead>
+        <tbody>
+          <tr><td><b>Positioning 定位</b></td><td>General AI assistant 通用型 AI 助手</td><td>Source-grounded research assistant 以「你的來源」為本的研究助理</td></tr>
+          <tr><td><b>Knowledge 資料來源</b></td><td>Global knowledge + your files 全球知識＋你上傳的檔案</td><td>ONLY your sources 只用你提供的文獻／來源</td></tr>
+          <tr><td><b>Strength 最大優勢</b></td><td>Creation, reasoning, statistics, visuals 創作、推理、統計、視覺化</td><td>Grounded, inline citations, fewer hallucinations 有憑有據、內嵌引用、少幻覺</td></tr>
+          <tr><td><b>Best for 適合</b></td><td>Protocols, coding analyses, submissions, patient education 草擬方案、寫程式分析、投稿、衛教</td><td>Literature Q&amp;A, synthesis, audio overviews 文獻庫問答、綜整、語音摘要</td></tr>
+          <tr><td><b>URL 網址</b></td><td>gemini.google.com</td><td>notebooklm.google.com</td></tr>
+          <tr><td><b>Data protection 資料保護</b></td><td colspan="2">Enterprise-grade: not used to train models 企業級：不用於訓練模型</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info"><span class="mark">One sentence<br>一句話</span><span>
+      Gemini helps you <b>create and analyze</b>; NotebookLM helps you <b>read literature and research</b>. The finale of this workshop (Lab 7) chains them into one super-workflow.
+      <span class="zh">Gemini 幫你「創造與分析」，NotebookLM 幫你「讀文獻與做研究」。工作坊的壓軸（實作七）就是把兩者串成一條超級工作流。</span>
+    </span></div>
+  </section>
+
+  <!-- ============ 2 Session 1: Gemini basics ============ -->
+  <section class="unit" id="s2">
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Session 1 — Gemini Basics: the PARTS Framework</h2><p class="h2-zh">Session 1｜Gemini 基礎：PARTS 提示詞框架</p></div></div>
+
+    <h3>Three levels of a prompt <span class="zh">提示詞的三個層次</span></h3>
+    <div class="tabs" id="lvl-tabs">
+      <button class="tab sel" data-pane="lvl-1">✗ Weak 效果較差</button>
+      <button class="tab" data-pane="lvl-2">△ Better 更好</button>
+      <button class="tab" data-pane="lvl-3">★ Best 最棒</button>
+    </div>
+    <div class="tabpanes">
+      <div class="tabpane sel" id="lvl-1">
+        <pre class="code" style="white-space:pre-wrap">「幫我整理高血壓的研究。」</pre>
+        <div class="bi"><p class="en">Too vague — scope, study type, and output format are all undefined.</p><p class="zh">太籠統：範圍、研究類型、產出格式都不明確。</p></div>
+      </div>
+      <div class="tabpane" id="lvl-2">
+        <pre class="code" style="white-space:pre-wrap">「整理近 5 年關於 SGLT2 抑制劑用於心衰竭的隨機對照試驗。」</pre>
+        <div class="bi"><p class="en">Narrowed to drug and disease — but still missing method and format.</p><p class="zh">縮小到藥物與疾病，但缺方法準則與格式。</p></div>
+      </div>
+      <div class="tabpane" id="lvl-3">
+        <pre class="code" style="white-space:pre-wrap">「扮演臨床研究方法學家，總結近 5 年 SGLT2 抑制劑用於 HFrEF 的
+RCT，比較主要終點與異質性，並以 PRISMA 風格列出納入研究與
+Vancouver 引用。」</pre>
+        <div class="bi"><p class="en">Role, scope, methodological guideline, and exact output format — all defined. The more specific and structured, the closer the output is to your research need.</p><p class="zh">定義角色、範圍、方法準則與確切輸出格式。越具體、越有結構，輸出就越貼近你的研究需求。</p></div>
+      </div>
+    </div>
+
+    <h3>PARTS — dissect a real research prompt <span class="zh">PARTS 實戰拆解：點擊各段</span></h3>
+    <div class="bi">
+      <p class="en">When you need Gemini to produce a protocol, statistical plan, or cover letter <em>from scratch</em>, guide it with PARTS. Click each highlighted segment of this real IRB-bound prompt:</p>
+      <p class="zh">要 Gemini「從頭產出」研究方案、統計計畫、投稿信時，用 PARTS 一步步引導。點擊這段送 IRB 初審提示詞的各個標記片段：</p>
+    </div>
+    <div class="inspector">
+      <pre class="code" id="parts" style="white-space:pre-wrap">「<span class="tok" data-note="<b>P · Persona 角色</b> — set who Gemini is: a clinical research methodologist / biostatistics consultant. The role determines vocabulary, rigor, and what it double-checks.<span class='zh'>設定 Gemini 的角色：臨床研究方法學家／生物統計顧問。角色決定用語、嚴謹度與它會主動檢查什麼。</span>">你是臨床研究方法學家</span>，<span class="tok" data-note="<b>A · Act 行動</b> — the task verb: design / synthesize / analyze / rewrite. One clear action per prompt.<span class='zh'>行動動詞：設計／綜整／分析／改寫。一個提示一個明確動作。</span>">設計一份研究方案摘要</span>，<span class="tok" data-note="<b>R · Recipient 對象</b> — who reads it: IRB reviewers / co-investigators / patients. The recipient sets tone and depth.<span class='zh'>給誰看：IRB 審查委員／共同研究者／病人。對象決定語氣與深度。</span>">供 IRB 初審</span>，主題為 <span class="tok" data-note="<b>T · Theme 主題</b> — the topic concept: population, intervention, outcome. Here: GLP-1 receptor agonists and cardiovascular outcomes in type-2 diabetes.<span class='zh'>主題概念：族群、介入、結果。這裡是 GLP-1 促效劑對第二型糖尿病患者的心血管結果。</span>">GLP-1 受體促效劑對第二型糖尿病患者心血管結果</span>。<span class="tok" data-note="<b>S · Structure 結構</b> — the exact format: PICO + SPIRIT, with design, inclusion/exclusion, endpoints, and sample-size considerations. Naming a reporting guideline is the single highest-leverage move for research prompts.<span class='zh'>確切格式：PICO＋SPIRIT，含研究設計、納入排除、主要／次要終點與樣本數估算考量。指名報告準則是研究提示詞裡最划算的一招。</span>">請依 PICO 與 SPIRIT 架構，含研究設計、納入排除、主要／次要終點與樣本數估算的考量</span>。」</pre>
+      <div class="inspect-note" id="parts-note"><b>Click a highlighted segment.</b> 點擊標記片段，看 P·A·R·T·S 各自的作用。</div>
+    </div>
+
+    <h3>PARTS prompt builder <span class="zh">PARTS 提示詞組裝器</span></h3>
+    <div class="widget" id="pb">
+      <div class="widget-row"><label style="min-width:150px">P · Persona 角色</label><select id="pb-p">
+        <option>你是一位臨床研究方法學家</option>
+        <option>你是一位生物統計顧問</option>
+        <option>你是一位衛教材料設計師</option>
+        <option>你是一位期刊投稿編輯</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:150px">A · Act 行動</label><select id="pb-a">
+        <option>請設計一份研究方案摘要</option>
+        <option>請綜整近 5 年的相關文獻</option>
+        <option>請建議合適的統計分析方法並產生 R 程式</option>
+        <option>請改寫成低健康識能可讀的版本</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:150px">R · Recipient 對象</label><select id="pb-r">
+        <option>供 IRB 初審委員審閱</option>
+        <option>給共同研究者討論</option>
+        <option>給剛確診的病人與家屬</option>
+        <option>給目標期刊的審稿人</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:150px">T · Theme 主題</label><select id="pb-t">
+        <option>主題為 GLP-1 促效劑對第二型糖尿病患者的心血管結果</option>
+        <option>主題為降壓藥對老年患者的療效與安全性</option>
+        <option>主題為遠距醫療對慢性病管理的成效</option>
+        <option>主題為術後譫妄的非藥物介入</option>
+      </select></div>
+      <div class="widget-row"><label style="min-width:150px">S · Structure 結構</label><select id="pb-s">
+        <option>格式依 PICO 與 SPIRIT，含納入排除與終點</option>
+        <option>格式依 PRISMA，附 Vancouver 引用</option>
+        <option>格式依 CONSORT，含樣本數估算考量</option>
+        <option>以表格輸出，含重點、常見問答與就醫警訊</option>
+      </select></div>
+      <div class="lab-prompt">
+        <pre class="code" id="pb-out"></pre>
+        <button class="copybtn" data-copy="pb-out">📋 Copy 複製</button>
+      </div>
+    </div>
+    <div class="callout"><span class="mark">vs CRISPE<br>異同</span><span>
+      PARTS is CRISPE's research-flavoured cousin (Unit 3): both set a role and structure; PARTS adds the explicit <b>Recipient</b> — because in research, writing for an IRB and writing for a patient are different universes.
+      <span class="zh">PARTS 是 CRISPE（第三單元）的研究版表親：都定角色與格式；PARTS 多了明確的「對象（R）」——因為在研究裡，寫給 IRB 和寫給病人是兩個宇宙。</span>
+    </span></div>
+
+    <!-- Lab 1 -->
+    <div id="lab1"></div>
+
+    <h3>Gemini use cases by research scenario <span class="zh">依研究情境分類的使用案例</span></h3>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <button class="filebox uc" data-note="<b>01 研究設計 Research design</b><br>PICO framing, protocol skeletons, sample-size reasoning.<span class='zh'>PICO、方案架構、樣本數思路。</span>"><span class="fb-code">01</span><span class="fb-name">研究設計</span><span class="fb-en">PICO · protocol</span></button>
+      <button class="filebox uc" data-note="<b>02 數據分析 Data analysis</b><br>Statistical method advice, R/Python code, figures. Example: an RCT with repeated blood-pressure measures → ask for the model AND its assumptions, then R code explained block by block. Always have a statistician review.<span class='zh'>統計方法建議、R/Python 程式、圖表。例：重複測量血壓的 RCT → 請它給模型「並說明假設」，再產生逐段解釋的 R 程式。務必由統計背景者覆核。</span>"><span class="fb-code">02</span><span class="fb-name">數據分析</span><span class="fb-en">stats · R/Python</span></button>
+      <button class="filebox uc" data-note="<b>03 研究文件 Research documents</b><br>Protocols, informed consent, SOPs, patient education drafts — all requiring clinical &amp; IRB review before use.<span class='zh'>方案、知情同意、SOP、衛教初稿——正式使用前須經臨床與 IRB 覆核。</span>"><span class="fb-code">03</span><span class="fb-name">研究文件</span><span class="fb-en">consent · SOP</span></button>
+      <button class="filebox uc" data-note="<b>04 受眾調適 Audience adaptation</b><br>Health-literacy tiers (basic/mid/advanced), multilingual patient materials, patient vs professional versions, icons and reminders.<span class='zh'>健康識能分級（初／中／高）、多語言病人材料、病人版 vs 專業版、圖示與重點提醒。</span>"><span class="fb-code">04</span><span class="fb-name">受眾調適</span><span class="fb-en">literacy · language</span></button>
+      <button class="filebox uc" data-note="<b>05 行政作業 Administration</b><br>IRB submissions, grant proposals, meeting agendas, summarizing long documents.<span class='zh'>IRB 送審、經費提案、會議議程、摘要長文件。</span>"><span class="fb-code">05</span><span class="fb-name">行政作業</span><span class="fb-en">IRB · grants</span></button>
+      <button class="filebox uc" data-note="<b>06 文獻回顧 Literature review</b><br>Systematic-review scaffolding, study comparison, citations. Example: “summarize 3–5 findings on non-pharmacological interventions for postoperative delirium in the last 5 years, with Vancouver citations, grouped into themes.”<span class='zh'>系統性回顧架構、文獻比較、引用。例：「總結近 5 年術後譫妄非藥物介入的 3–5 項發現，附 Vancouver 引用並歸納主題。」</span>"><span class="fb-code">06</span><span class="fb-name">文獻回顧</span><span class="fb-en">review · citations</span></button>
+      <button class="filebox uc" data-note="<b>07 研究者使用 For researchers</b><br>Concept clarification, manuscript polishing, submission preparation.<span class='zh'>概念釐清、手稿潤飾、投稿準備。</span>"><span class="fb-code">07</span><span class="fb-name">研究者使用</span><span class="fb-en">polish · submit</span></button>
+    </div>
+    <div class="filedetail" id="uc-note"><b>Click a scenario.</b> 點擊七種研究情境，看提示詞重點與注意事項。</div>
+
+    <!-- Lab 2 -->
+    <div id="lab2"></div>
+  </section>
+
+  <!-- ============ 3 Session 2: Advanced ============ -->
+  <section class="unit" id="s3">
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Session 2 — Advanced: Deep Research · Canvas · Gems</h2><p class="h2-zh">Session 2｜進階三件套</p></div></div>
+
+    <h3>① Deep Research — a literature review in minutes <span class="zh">幾分鐘生成文獻回顧</span></h3>
+    <div class="sim">
+      <div class="sim-head">
+        <span class="sim-title">🔬 Agentic research, four steps 代理式研究四步驟</span>
+        <div class="sim-ctrl">
+          <button class="btn" id="dr-prev">← Prev</button>
+          <span class="stepno" id="dr-no"></span>
+          <button class="btn primary" id="dr-next">Next →</button>
+          <button class="btn" id="dr-play">▶ Auto-play</button>
+          <button class="btn" id="dr-reset">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-msg" id="dr-msg"></div>
+      <div class="inspect-note" id="dr-panel" style="min-height:110px"></div>
+    </div>
+
+    <!-- Lab 3 -->
+    <div id="lab3"></div>
+
+    <h3>② Canvas &amp; ③ Gems <span class="zh">互動畫布與自訂研究專家</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Canvas — analyze &amp; code 分析與寫程式</h4>
+        <ul>
+          <li>An interactive workspace: edit only what needs improving, not re-prompt everything.<span class="zh">互動式工作空間：只修需要改善之處，不必整段重問。</span></li>
+          <li>Write &amp; test R/Python statistical code (exportable to Colab); polish protocols, cover letters, figure legends; one-click export to Google Docs.<span class="zh">撰寫測試 R／Python 統計程式（可匯出 Colab）；打磨方案、投稿信、圖表說明；一鍵匯出 Google 文件。</span></li>
+          <li>⚠ Verify generated code yourself: data handling, model assumptions, outputs.<span class="zh">⚠ 程式與結果須自行驗證：資料處理、模型假設、統計輸出。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Gems — your research experts 研究 Gem</h4>
+        <ul>
+          <li>A Gem = instructions written once (a detailed PARTS), reused forever — the mechanics were covered in <a href="u09.html">Unit 9</a>.<span class="zh">Gem＝把詳細的 PARTS 寫一次、終身重用——建立方法見第九單元。</span></li>
+          <li>Research Gem ideas: systematic-review screener (PICO), biostatistics advisor, patient-education translator, journal-submission editor.<span class="zh">研究 Gem 範例：系統性回顧篩選助手（PICO）、生物統計顧問、衛教翻譯機、期刊投稿編輯。</span></li>
+          <li>Upload reference files (PICO, inclusion/exclusion criteria, journal guides) for tighter answers.<span class="zh">上傳參考檔案（PICO、納入排除、期刊指南），回應更貼合。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Lab 4 -->
+    <div id="lab4"></div>
+
+    <h3>Verification &amp; research integrity <span class="zh">查證與研究誠信</span></h3>
+    <div class="bi">
+      <p class="en">After generating, run Gemini's <b>fact-check / source comparison</b>: ✔ matched = consistent with credible sources (still confirm citation accuracy); ✖ discrepancy = possibly wrong or <em>fabricated</em> — verify item by item. The most common AI error in research is invented references: every citation, number, and dose goes back to the original literature.</p>
+      <p class="zh">生成後用 Gemini 的<b>查證／來源比對</b>：✔ 相符＝與可信來源高度一致（仍須確認引用正確性）；✖ 有出入＝可能是錯誤或<em>捏造</em>的引用——逐一核實。AI 在研究裡最常見的錯誤就是捏造參考文獻：所有引用、數據、劑量都要回到原始文獻。</p>
+    </div>
+    <div class="cards2">
+      <div class="card"><h4>模擬審稿人 Simulated reviewer</h4>
+        <ul><li>“扮演嚴謹的同儕審稿人，針對我這份摘要，提出 5 個最可能被質疑的方法學問題。” — self-review before submission.<span class="zh">投稿前的自我檢視。</span></li></ul>
+      </div>
+      <div class="card"><h4>期刊討論會 Journal club</h4>
+        <ul><li>“根據這篇 RCT，產生 5 個批判性討論問題，涵蓋設計、偏誤、外推性與臨床意義。”<span class="zh">讀書會的思辨題產生器。</span></li></ul>
+      </div>
+      <div class="card"><h4>思辨陪練 Sparring partner</h4>
+        <ul><li>Hypotheses &amp; mechanisms, confounders &amp; bias sources, sensitivity-analysis directions, limitations drafts — final judgment stays with the team.<span class="zh">發想假設機轉、列干擾因子與偏誤、建議敏感度分析、草擬限制段落——最終判斷仍在研究團隊。</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 Session 3: NotebookLM ============ -->
+  <section class="unit" id="s4">
+    <div class="sec-label"><span class="sec-num">§4</span><div><h2>Session 3 — NotebookLM: Your Research Second Brain</h2><p class="h2-zh">Session 3｜NotebookLM：研究第二大腦</p></div></div>
+    <div class="bi">
+      <p class="en">Load your papers, guidelines, protocols, and interview transcripts, and NotebookLM becomes a private, professional, traceable knowledge base: it answers <b>only from your sources</b>, every statement carries an inline citation you can hover to trace, and it supports sources in 50+ languages. Five-step flow: create a notebook → upload sources → ask questions → generate in Studio → share with your team. (Tip: set 設定 → 輸出語言 to your first language.)</p>
+      <p class="zh">把論文、臨床指引、研究方案、訪談逐字稿丟進去，NotebookLM 就成為專屬、專業、可回溯的知識庫：<b>只用你上傳的來源</b>回答、每句附可滑過回溯的內嵌引用、支援 50+ 種語言的來源。五步驟流程：建立筆記本 → 上傳來源 → 提問 → Studio 生成 → 分享團隊。（小撇步：先到「設定 → 輸出語言」調成你的第一語言。）</p>
+    </div>
+    <div class="ctable-wrap">
+      <table class="ctable">
+        <thead><tr><th>Supported sources 支援格式</th><th>Limits 容量上限</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>PDF (papers/guidelines), Google Docs/Slides, TXT, MP3 (interview transcripts), images, public websites, YouTube (with subtitles), pasted text<br>論文指引 PDF、Google 文件／簡報、TXT、MP3 訪談、圖檔、公開網站、有字幕的 YouTube、直接貼文字</td>
+            <td>Per source 每來源: ≤500k words / 200MB<br>Per notebook 每筆記本: ≤50 sources 個來源<br>PDF: ≤100MB / 200k words 字</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="mark">Before upload<br>上傳前</span><span>
+      Scanned image-PDFs and muffled recordings parse poorly; and confirm every file is <b>de-identified</b> and license-compliant.
+      <span class="zh">圖像式（掃描）PDF 與模糊錄音辨識不佳；上傳前確認資料<b>已去識別化</b>且符合授權。</span>
+    </span></div>
+
+    <!-- Lab 5 -->
+    <div id="lab5"></div>
+
+    <h3>Studio: six one-click artifacts <span class="zh">Studio 面板：一鍵生成六大內容</span></h3>
+    <div class="filemap" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <button class="filebox st" data-note="<b>語音摘要 Audio Overview</b> — two AI hosts discuss your papers as a podcast; customize tone/audience/focus; interactive mode (Beta) lets you ask questions while listening. Turn commute time into literature time.<span class='zh'>兩位 AI 主持人把論文變 Podcast 對談；可自訂語氣／聽眾／重點；互動模式（Beta）邊聽邊提問。通勤時間變文獻時間。</span>"><span class="fb-code">🎧</span><span class="fb-name">語音摘要</span><span class="fb-en">podcast</span></button>
+      <button class="filebox st" data-note="<b>研讀指南 Study Guide</b> — quiz questions with answers, essay prompts, glossary — for journal clubs and board-exam prep.<span class='zh'>測驗題＋答案、申論題、詞彙表——讀書會與考照複習用。</span>"><span class="fb-code">📚</span><span class="fb-name">研讀指南</span><span class="fb-en">quiz · glossary</span></button>
+      <button class="filebox st" data-note="<b>心智圖 Mind Map</b> — visualizes concepts across ALL sources, clickable to explore — ideal for synthesis and spotting research gaps.<span class='zh'>跨所有來源的概念視覺化、可點擊探索——綜整與找研究缺口的利器。</span>"><span class="fb-code">🧠</span><span class="fb-name">心智圖</span><span class="fb-en">cross-source</span></button>
+      <button class="filebox st" data-note="<b>簡介文件 Briefing Doc</b> — summary, themes, viewpoints, conclusions — a literature quick-scan.<span class='zh'>摘要、主題、觀點、結論——文獻速覽。</span>"><span class="fb-code">📄</span><span class="fb-name">簡介文件</span><span class="fb-en">briefing</span></button>
+      <button class="filebox st" data-note="<b>常見問題 FAQ</b> — a question list from your sources — handy when designing interviews or questionnaires.<span class='zh'>從來源生成可提問清單——設計訪談／問卷時好用。</span>"><span class="fb-code">❓</span><span class="fb-name">常見問題</span><span class="fb-en">FAQ</span></button>
+      <button class="filebox st" data-note="<b>時間軸 Timeline</b> — events ordered by year — disease histories, trial chronologies.<span class='zh'>依年份排列——疾病史、試驗時序。</span>"><span class="fb-code">🕐</span><span class="fb-name">時間軸</span><span class="fb-en">chronology</span></button>
+    </div>
+    <div class="filedetail" id="st-note"><b>Click an artifact.</b> 點擊六種產出，看研究上怎麼用。生成後點「儲存至記事」方便重用或匯出協作。</div>
+
+    <div class="cards2">
+      <div class="card"><h4>探索來源 Discover sources</h4>
+        <ul><li>No papers yet? Type your research question and NotebookLM finds candidate web sources — you decide what to import.<span class="zh">還沒收集文獻？輸入研究問題，它從網路找相關資源羅列，由你判斷是否匯入。</span></li></ul>
+      </div>
+      <div class="card"><h4>引用回溯 Citation trace</h4>
+        <ul><li>Every passage is numbered; hover to see the cited original text — synthesis and verification in one motion.<span class="zh">每段都有數字編號，滑過即顯示引用原文——綜整與查核一次完成。</span></li></ul>
+      </div>
+      <div class="card"><h4>分享 Sharing</h4>
+        <ul><li>Viewer/editor permissions; personal Gmail up to 50 collaborators (same domain for institutional accounts).<span class="zh">檢視者／編輯者權限；個人 Gmail 最多 50 人共用，機構帳號限同機構。</span></li></ul>
+      </div>
+    </div>
+
+    <div class="callout good"><span class="mark">2026 升級<br>Big update</span><span>
+      The 2026/06 overhaul turns NotebookLM from "AI note tool" into an <b>agentic research assistant</b>: a Gemini 3.5 core with agent tooling, a sandboxed cloud computer per notebook that writes and runs its own analysis code (100+ built-in skills), agentic literature search from one sentence, and direct export to PDF/Word/Excel/PPT/CSV. New features start Web-only on higher tiers — the core features used in today's labs remain free.
+      <span class="zh">2026/06 官方改版把 NotebookLM 從「AI 筆記工具」升級為<b>代理式研究助理</b>：底層 Gemini 3.5＋代理工具、每個筆記本配可自行寫程式跑分析的安全雲端電腦（內建 100+ 技能）、丟一句話就自動找文獻，並可直接匯出 PDF／Word／Excel／PPT／CSV。新功能初期僅 Web 版與較高方案——今天實作用到的核心功能免費版持續可用。</span>
+    </span></div>
+
+    <!-- Lab 6 -->
+    <div id="lab6"></div>
+  </section>
+
+  <!-- ============ 5 Session 4: Workflow & ethics ============ -->
+  <section class="unit" id="s5">
+    <div class="sec-label"><span class="sec-num">§5</span><div><h2>Session 4 — the Super-Workflow &amp; Research Ethics</h2><p class="h2-zh">Session 4｜超級工作流與研究倫理</p></div></div>
+    <div class="bi">
+      <p class="en">The combo logic: <b>NotebookLM</b> imports and synthesizes your literature into a knowledge base → <b>Gemini</b> analyzes and creates (statistics, figures, protocols, submissions) → <b>Workspace</b> lands everything as documents, sheets, and slides. Lab 7 walks the full pipeline on a topic of your choice.</p>
+      <p class="zh">組合技的邏輯：<b>NotebookLM</b> 匯入文獻、綜整成知識庫 → <b>Gemini</b> 分析與創造（統計、圖表、方案、投稿）→ <b>Workspace</b> 一鍵落地成文件、表格、簡報。實作七就是把這條管線完整走一遍。</p>
+    </div>
+
+    <!-- Lab 7 -->
+    <div id="lab7"></div>
+
+    <h3>Three user profiles <span class="zh">三大實用情境</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>🔬 Researchers 研究者</h4><ul><li>Literature → analysis → manuscript, end to end: NotebookLM synthesizes, Gemini runs stats and drafts protocols/submissions.<span class="zh">文獻→分析→手稿一條龍：NotebookLM 綜整，Gemini 跑統計、寫方案與投稿。</span></li></ul></div>
+      <div class="card"><h4>🏥 Clinical educators 臨床教育者</h4><ul><li>Build guideline/teaching libraries; generate patient education, teaching materials, journal-club questions, audio overviews.<span class="zh">指引教材建庫，產出衛教、教材、讀書會問題與語音摘要。</span></li></ul></div>
+      <div class="card"><h4>📋 Research admin 研究行政</h4><ul><li>IRB submissions, grant proposals, progress reports, data organization — templates and knowledge bases in one place.<span class="zh">IRB 送審、經費提案、進度報告、數據整理——範本與知識庫一站完成。</span></li></ul></div>
+    </div>
+
+    <h3>Research ethics &amp; safety <span class="zh">AI 素養與研究倫理</span></h3>
+    <div class="cards2">
+      <div class="card"><h4>Must-keep principles 必守原則</h4>
+        <ul>
+          <li>Patient privacy: never upload identifiable PHI — de-identify first.<span class="zh">病人隱私：切勿上傳可識別 PHI，先去識別化。</span></li>
+          <li>Research integrity: verify citations, numbers, doses in the original literature.<span class="zh">研究誠信：引用、數據、劑量回原文核實。</span></li>
+          <li>Disclosure: follow journal/institution rules; AI is never an author.<span class="zh">揭露使用：依期刊／機構規範揭露；AI 不列作者。</span></li>
+          <li>Judgment: clinical decisions stay with professionals.<span class="zh">不取代判斷：臨床決策由專業負責。</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4>Key issues 關鍵議題</h4>
+        <ul>
+          <li>Data security per institution, IRB, and law.<span class="zh">資料安全：遵循機構、IRB 與法規。</span></li>
+          <li>Hallucination: AI fabricates citations and numbers.<span class="zh">幻覺風險：AI 會捏造引用與數據。</span></li>
+          <li>Bias &amp; fairness in training data.<span class="zh">偏誤與公平：留意訓練資料偏誤。</span></li>
+          <li>Human–AI collaboration: AI assists, the researcher owns the result.<span class="zh">人機協作：AI 是助手，研究者負全責。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><span class="mark">連回 U12<br>Full circle</span><span>
+      These are Unit 12's six risks wearing a lab coat: the five questions and the traffic light apply to research exactly as they do to the ward.
+      <span class="zh">這正是第十二單元六大風險的研究版：「用 AI 前五問」與紅黃綠燈，在研究場域一樣適用。</span>
+    </span></div>
+
+    <h3>Troubleshooting FAQ <span class="zh">疑難排解</span></h3>
+    <div class="acc">
+      <button class="acc-h"><span class="acc-step">FAQ</span> Six common questions 六個常見問題 <span class="zh">點開</span></button>
+      <div class="acc-b">
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th>Question 問題</th><th>Advice 建議</th></tr></thead>
+            <tbody>
+              <tr><td>可以上傳病歷／病人資料嗎？</td><td>不可上傳可識別 PHI；務必先去識別化並符合機構規範</td></tr>
+              <tr><td>回答不夠好？</td><td>用 PARTS 重寫、把問題具體化、貼上方法準則、重新敘述</td></tr>
+              <tr><td>怕 AI 捏造引用？</td><td>Gemini 用查證、NotebookLM 用引用回溯；所有引用回原文核實</td></tr>
+              <tr><td>統計方法可信嗎？</td><td>當討論起點，最終方法與程式由生物統計師覆核</td></tr>
+              <tr><td>PDF 匯入沒反應？</td><td>避免掃描的圖像式 PDF；確認在字數／容量上限內</td></tr>
+              <tr><td>投稿能用 AI 嗎？</td><td>多數期刊允許但須揭露；AI 不得列為作者，內容自負</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>Your workshop scorecard <span class="zh">今日成果追蹤（實作勾完自動點亮）</span></h3>
+    <div class="tracker" id="trk"></div>
+    <div class="callout good"><span class="mark">Six habits<br>六個好習慣</span><span>
+      1 upload quality sources 上傳優質可信來源 · 2 ask specifically (with guidelines) 提問具體含方法準則 · 3 use the generate buttons 善用生成鈕 · 4 verify citations in originals 檢查引用回原文 · 5 save to notes to build the base 儲存至記事累積知識庫 · 6 rephrase when stuck 沒得到答案就重新敘述.
+    </span></div>
+  </section>
+
+  <!-- ============ 6 Quiz ============ -->
+  <section class="unit" id="s6">
+    <div class="sec-label"><span class="sec-num">§6</span><div><h2>Self-Check</h2><p class="h2-zh">自我檢測</p></div></div>
+    <div class="quiz-list" id="quiz"></div>
+    <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
+  </section>
+
+  <nav class="weeknav">
+    <a href="u09.html"><span class="dir">← Previous · Unit 9</span>Knowledge Platforms 知識管理雙平台</a>
+    <a href="u10.html"><span class="dir">Next · Unit 10 →</span>LLM Foundations &amp; Fine-Tuning I 大型語言模型原理（一）</a>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">Generative AI &amp; Application in Healthcare 生成式人工智慧暨醫療產業的應用 · National Chung Cheng University · Quizzes are ungraded self-practice 測驗為不計分自主練習</div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ============ lab component ============ */
+  const LAB_STATE = {};
+  const TRACKER = [
+    {id:"lab1", t:"PARTS 提示詞", i:"✍️"},
+    {id:"lab2", t:"分級衛教單", i:"🩺"},
+    {id:"lab3", t:"Deep Research", i:"🔬"},
+    {id:"lab4", t:"研究 Gem", i:"💎"},
+    {id:"lab5", t:"文獻筆記本", i:"📓"},
+    {id:"lab6", t:"指南＋語音摘要", i:"🎧"},
+    {id:"lab7", t:"完整工作流", i:"🔗"}
+  ];
+  function renderTracker(){
+    const box = document.getElementById("trk");
+    box.innerHTML = TRACKER.map(x =>
+      '<div class="trk'+(LAB_STATE[x.id]?' on':'')+'"><span class="tk-i">'+(LAB_STATE[x.id]?'✅':x.i)+'</span><span class="tk-t">'+x.t+'</span>'
+      + (LAB_STATE[x.id] ? 'done 完成' : 'pending 未完成') + '</div>'
+    ).join("");
+  }
+  function makeLab(id, cfg){
+    const root = document.getElementById(id);
+    root.className = "lab";
+    let h = '<div class="lab-h"><span class="lab-no">LAB '+cfg.no+'</span><span class="lab-t">'+cfg.title+'</span>'
+          + '<span class="lab-done">✅ Completed 完成！</span><span class="lab-time">⏱ '+cfg.time+'</span></div>'
+          + '<div class="lab-b">'
+          + '<p class="lab-goal">🎯 '+cfg.goal+'</p>'
+          + cfg.steps.map((s,i)=>'<label class="lab-step"><input type="checkbox" data-i="'+i+'"><span><span class="ls-t">'+(i+1)+' · '+s.t+'</span><span class="ls-zh">'+s.zh+'</span></span></label>').join("");
+    if(cfg.prompt){
+      h += '<div class="lab-prompt"><pre class="code" id="'+id+'-pr">'+cfg.prompt+'</pre>'
+         + '<button class="copybtn" data-copy="'+id+'-pr">📋 Copy 複製</button></div>';
+    }
+    if(cfg.note) h += '<p class="note" style="margin-top:10px">'+cfg.note+'</p>';
+    h += '</div>';
+    root.innerHTML = h;
+    const boxes = root.querySelectorAll("input[type=checkbox]");
+    boxes.forEach(b => b.addEventListener("change", ()=>{
+      b.closest(".lab-step").classList.toggle("ck", b.checked);
+      const all = [...boxes].every(x=>x.checked);
+      root.classList.toggle("done", all);
+      LAB_STATE[id] = all;
+      renderTracker();
+    }));
+  }
+
+  /* ============ the seven labs ============ */
+  makeLab("lab1", {
+    no:"1", time:"~6 min", title:"Write your first PARTS prompt 寫出你的第一個 PARTS 提示詞",
+    goal:"Generate a draft for YOUR research topic with the PARTS template. 用 PARTS 框架為你自己的研究題目生成一份草案。",
+    steps:[
+      {t:"Open gemini.google.com and sign in.", zh:"打開 gemini.google.com 並登入。"},
+      {t:"Fill the template below with your own content (or use the builder above).", zh:"把下方模板填入你的內容（或用上面的組裝器）。"},
+      {t:"Send it and study the result.", zh:"送出，觀察結果。"},
+      {t:"Follow up: “請補上限制與可能的干擾因子”.", zh:"追問一句「請補上限制與可能的干擾因子」。"}
+    ],
+    prompt:"你是一位 ＿＿（研究角色）（P）。\n請設計／綜整／分析（A）一份給 ＿＿（對象）（R）\n關於 ＿＿（主題／族群／介入）（T）的內容，\n格式依 ＿＿（PICO / PRISMA / CONSORT）（S）。",
+    note:"💭 Think 想想：changing which element changes the output the most? 改了哪個要素，輸出差最多？"
+  });
+
+  makeLab("lab2", {
+    no:"2", time:"~8 min", title:"Generate a tiered patient-education sheet 生成分級病人衛教單",
+    goal:"One education sheet, three health-literacy tiers, ready to reuse. 產出一份可依病人程度選用的衛教單。",
+    steps:[
+      {t:"Pick a topic you know well (diabetes, anticoagulants…).", zh:"選一個你熟悉的衛教主題（如糖尿病、抗凝血劑）。"},
+      {t:"Paste the prompt below, replacing the topic.", zh:"貼入下方提示詞、替換主題。"},
+      {t:"Get basic / intermediate / advanced literacy versions.", zh:"請 Gemini 產出初／中／高健康識能三版。"},
+      {t:"Follow up: “為〔外語〕母語病人再出一版”.", zh:"追問：「為〔外語〕母語病人再出一版」。"},
+      {t:"Export to Google Docs to keep.", zh:"匯出到 Google 文件保存。"}
+    ],
+    prompt:"根據〔衛教主題〕，設計一份分級病人衛教單，\n提供初、中、高三種健康識能程度的版本，\n每版含重點、2 個常見問答與就醫警訊，語氣友善。",
+    note:"⚠ Clinical content must be reviewed before real-world use. 臨床內容請覆核後再用。"
+  });
+
+  makeLab("lab3", {
+    no:"3", time:"~8 min (runs in background 背景執行)", title:"Run a Deep Research literature review 跑一次 Deep Research 文獻回顧",
+    goal:"A multi-page, cited literature-review report — plus an audio version. 一份含引用的多頁文獻回顧報告，外加語音版。",
+    steps:[
+      {t:"In Gemini, choose Deep Research mode.", zh:"在 Gemini 選 Deep Research 模式。"},
+      {t:"Enter the research question below.", zh:"輸入下方研究題目。"},
+      {t:"Review the research plan; ask it to “增加一段實施挑戰與研究缺口”.", zh:"審閱研究計畫，要求「增加一段實施挑戰與研究缺口」。"},
+      {t:"Start the research and watch it work.", zh:"點「開始研究」，觀看執行。"},
+      {t:"When done, follow up: “幫我做成語音摘要”.", zh:"完成後追問：「幫我做成語音摘要」。"}
+    ],
+    prompt:"總結近年遠距醫療對慢性病管理成效的研究，\n比較不同介入模式，附引用並歸納研究缺口。",
+    note:"🎧 The podcast version turns your commute into literature time. 語音摘要讓通勤時間變文獻時間。"
+  });
+
+  makeLab("lab4", {
+    no:"4", time:"~8 min", title:"Build your research Gem 建立你的研究 Gem",
+    goal:"A reusable systematic-review screening assistant. 一個可重複使用的文獻篩選助手。",
+    steps:[
+      {t:"Gem manager → “新增 Gem”.", zh:"Gem 管理工具 →「新增 Gem」。"},
+      {t:"Name it, e.g. “文獻篩選助手”.", zh:"命名，例如「文獻篩選助手」。"},
+      {t:"Paste the instructions below.", zh:"貼入使用說明（下方模板）。"},
+      {t:"Upload your PICO and inclusion/exclusion criteria.", zh:"上傳你的 PICO 與納入排除條件。"},
+      {t:"Test in the right-hand preview, then SAVE.", zh:"右側預覽測試，儲存後重複使用。"}
+    ],
+    prompt:"你是系統性文獻回顧助理。依我提供的 PICO 與納入／排除條件，\n判斷一篇摘要是否符合納入，並以表格輸出：\n符合與否、理由、需人工確認之處。語氣嚴謹、學術。",
+    note:"Remember Unit 9's warning: preview chats are not saved — press Save. 記得第九單元的提醒：預覽對話不會保存，務必按儲存。"
+  });
+
+  makeLab("lab5", {
+    no:"5", time:"~8 min", title:"Build your first literature notebook 建立你的第一個文獻筆記本",
+    goal:"A source-grounded knowledge base from 2–3 papers. 用兩三篇論文建立來源錨定的知識庫。",
+    steps:[
+      {t:"Go to notebooklm.google.com → “新建”.", zh:"到 notebooklm.google.com →「新建」。"},
+      {t:"Upload 2–3 paper PDFs (or guidelines).", zh:"上傳 2–3 篇論文 PDF（或指引）。"},
+      {t:"Read the auto-generated summary and suggested questions.", zh:"看它自動產生的摘要與建議問題。"},
+      {t:"Ask a cross-paper question, e.g. “主要結果差異？”.", zh:"問一個跨文獻問題（如「主要結果差異？」）。"},
+      {t:"Hover the citation numbers to trace back to the original text.", zh:"滑過答案的數字，回溯引用原文。"}
+    ],
+    prompt:"比較這幾篇研究的主要結果與異質性來源，\n並指出這些研究尚未回答哪些問題。",
+    note:"No papers with you? Use 探索來源 to find candidates. 沒帶文獻？用「探索來源」讓它幫你找。"
+  });
+
+  makeLab("lab6", {
+    no:"6", time:"~10 min", title:"Study guide + paper podcast 研讀指南＋論文語音摘要",
+    goal:"A revision pack and a podcast episode of your own literature. 一份文獻研讀指南＋一集你的論文 Podcast。",
+    steps:[
+      {t:"Use the notebook from Lab 5.", zh:"用實作 5 的文獻筆記本。"},
+      {t:"Studio → “研讀指南” to generate the revision pack.", zh:"Studio →「研讀指南」生成複習包。"},
+      {t:"Studio → “語音摘要” → generate.", zh:"Studio →「語音摘要」→ 生成。"},
+      {t:"Use “自訂” to focus on methodology and key findings.", zh:"點「自訂」：聚焦方法學與主要發現。"},
+      {t:"Download the audio; imagine using it for commutes or team alignment.", zh:"下載音檔，想像用於通勤／團隊對齊。"}
+    ],
+    note:"Interactive mode (Beta) lets you interrupt the hosts with questions. 互動模式（Beta）可邊聽邊向主持人提問。"
+  });
+
+  makeLab("lab7", {
+    no:"7", time:"~12 min (pick 2–3 steps in class 課堂可挑 2–3 步)", title:"The complete research super-workflow 完整研究工作流（總整合）",
+    goal:"Scenario: launching a new research topic — leave with a knowledge base, a protocol draft, analysis code, a review draft, and a slide deck. 情境：啟動新研究主題——帶走文獻知識庫、方案草稿、統計程式、回顧初稿與簡報。",
+    steps:[
+      {t:"NotebookLM: use 探索來源 to find literature and build the knowledge base.", zh:"NotebookLM：用「探索來源」找文獻、建立知識庫。"},
+      {t:"Generate a briefing doc for key points and a mind map for concept gaps.", zh:"生成簡介文件抓重點、心智圖看概念缺口。"},
+      {t:"Gemini: draft the research question and protocol with PARTS.", zh:"Gemini：用 PARTS 草擬研究問題與方案。"},
+      {t:"Canvas: generate the statistical analysis code and figure legends.", zh:"Canvas 生成統計分析程式與圖表說明。"},
+      {t:"Fact-check + verify citations, then export as manuscript / slides.", zh:"查證＋核實引用，匯出成手稿／簡報。"}
+    ],
+    note:"NotebookLM reads, Gemini creates, Workspace lands it. NotebookLM 讀、Gemini 創造、Workspace 落地。"
+  });
+
+  renderTracker();
+
+  /* ============ copy buttons ============ */
+  document.querySelectorAll(".copybtn").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const txt = document.getElementById(b.dataset.copy).textContent;
+      navigator.clipboard.writeText(txt).then(()=>{
+        const old = b.textContent;
+        b.textContent = "✅ Copied 已複製";
+        setTimeout(()=>{ b.textContent = old; }, 1500);
+      });
+    });
+  });
+
+  /* ============ PARTS builder ============ */
+  (function(){
+    const ids = ["pb-p","pb-a","pb-r","pb-t","pb-s"];
+    const out = document.getElementById("pb-out");
+    function build(){
+      const v = ids.map(id => document.getElementById(id).value);
+      out.textContent = v[0] + "（P）。" + v[1] + "（A），" + v[2] + "（R），" + v[3] + "（T）。" + v[4] + "（S）。";
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener("change", build));
+    build();
+  })();
+
+  /* ============ tabs / pickers / inspector ============ */
+  initTabs("lvl-tabs");
+  initInspector("parts", "parts-note");
+  initPicker(".filebox.uc", "uc-note");
+  initPicker(".filebox.st", "st-note");
+
+  /* ============ Deep Research stepper ============ */
+  makeStepper({
+    steps:[
+      {msg:"<b>Step 1 · Ask.</b> Enter your research question.<span class='zh'>提出請求：輸入研究問題。</span>",
+       panel:"Deep Research is <b>agentic</b>: it will search hundreds of websites on its own and assemble a multi-page, cited report — ideal for a first-pass literature review.<span class='zh'>Deep Research 是代理式研究：自動搜尋數百個網站，整理成含引用的多頁報告——最適合文獻回顧初探。</span>"},
+      {msg:"<b>Step 2 · Select Deep Research mode.</b><span class='zh'>選擇 Deep Research 模式。</span>",
+       panel:"Switch modes in the prompt bar before sending — plain Gemini answers immediately; Deep Research plans first.<span class='zh'>送出前在輸入區切換模式——一般 Gemini 立即回答；Deep Research 會先擬定計畫。</span>"},
+      {msg:"<b>Step 3 · Review and refine the plan.</b><span class='zh'>審閱並完善研究計畫（可增修章節）。</span>",
+       panel:"This is YOUR editorial moment: add sections (e.g., implementation challenges, research gaps), remove noise, narrow scope. The plan is editable before any searching starts.<span class='zh'>這是你的編輯時刻：加章節（如實施挑戰與研究缺口）、刪雜訊、收斂範圍。搜尋開始前計畫都可修改。</span>"},
+      {msg:"<b>Step 4 · Start, watch, read.</b><span class='zh'>開始研究，即時觀看並閱讀報告。</span>",
+       panel:"Minutes later: a multi-page cited report. Then ask for a <b>podcast audio overview</b> and take your review for a walk. 🎧<span class='zh'>幾分鐘後：一份含引用的多頁報告。再要求生成 Podcast 語音摘要，帶著你的文獻回顧去散步。</span>"}
+    ],
+    render(s){
+      document.getElementById("dr-msg").innerHTML = '<span>'+s.msg+'</span>';
+      document.getElementById("dr-panel").innerHTML = s.panel;
+    },
+    prev:"dr-prev", next:"dr-next", play:"dr-play", reset:"dr-reset", no:"dr-no"
+  });
+
+  /* ============ quiz ============ */
+  initQuiz("quiz", [
+    {
+      en:"In PARTS, the element CRISPE doesn't make explicit is…",
+      zh:"PARTS 中，CRISPE 沒有明確化的要素是……",
+      opts:["Persona 角色","Recipient — who the output is for 對象——產出是給誰看的","Structure 結構"],
+      ans:1,
+      exp_en:"R (Recipient) is PARTS' research twist: IRB reviewers, co-investigators, and patients need very different documents.",
+      exp_zh:"R（對象）是 PARTS 的研究特色：給 IRB、共同研究者、病人的文件是完全不同的東西。"
+    },
+    {
+      en:"“Summarize hypertension research for me” is a weak prompt mainly because…",
+      zh:"「幫我整理高血壓的研究」是弱提示詞，主要因為……",
+      opts:["it is in Chinese 因為是中文",
+            "scope, study type, and output format are all undefined 範圍、研究類型、輸出格式都未定義",
+            "it is too long 太長了"],
+      ans:1,
+      exp_en:"The best version names a role, narrows to SGLT2i-in-HFrEF RCTs, and demands PRISMA style with Vancouver citations.",
+      exp_zh:"最棒的版本定義角色、收斂到 SGLT2i 用於 HFrEF 的 RCT，並要求 PRISMA 風格＋Vancouver 引用。"
+    },
+    {
+      en:"Deep Research differs from a normal Gemini chat in that it…",
+      zh:"Deep Research 與一般 Gemini 對話的差別在於它……",
+      opts:["answers faster 回答更快",
+            "drafts an editable research plan, then agentically searches hundreds of sites into a cited report 先擬可編輯的研究計畫，再代理式搜尋數百網站產出含引用報告",
+            "works offline 可離線使用"],
+      ans:1,
+      exp_en:"The review-the-plan step is where you steer it — add sections like implementation challenges before it runs.",
+      exp_zh:"「審閱計畫」那一步是你掌舵的時刻——執行前先加上實施挑戰等章節。"
+    },
+    {
+      en:"Your NotebookLM notebook holds 5 RCTs. You ask about a drug none of them mentions. It will most likely…",
+      zh:"你的 NotebookLM 筆記本放了 5 篇 RCT。你問一個文獻中都沒提到的藥物，它最可能……",
+      opts:["answer from web knowledge 用網路知識回答",
+            "say the sources don't cover it — source-grounded means no invention 說來源中沒有相關內容——來源錨定代表不無中生有",
+            "invent a plausible answer 編一個合理的答案"],
+      ans:1,
+      exp_en:"Only-your-sources is the whole design: fewer hallucinations, every claim traceable via inline citations.",
+      exp_zh:"「只用你的來源」正是它的設計：少幻覺，每句話都能用內嵌引用回溯。"
+    },
+    {
+      en:"Per the workshop's ethics rules, which is acceptable?",
+      zh:"依工作坊的倫理原則，下列哪個做法可接受？",
+      opts:["Uploading identifiable patient charts to build a notebook 上傳可識別病歷建筆記本",
+            "Listing Gemini as a co-author 把 Gemini 列為共同作者",
+            "Using AI-drafted text after verifying citations, rewriting it yourself, and disclosing AI use 查核引用、自行改寫並揭露 AI 使用後採用"],
+      ans:2,
+      exp_en:"De-identify before upload; AI is never an author; verify + rewrite + disclose is the legitimate path.",
+      exp_zh:"上傳前去識別化；AI 不得列作者；查核＋改寫＋揭露才是正路。"
+    }
+  ], {stat:"q-stat", fill:"q-fill", msg:"q-msg"});
+
+});
+</script>
+
+</body>
+</html>
