@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U9 · Knowledge Platforms: Gemini × NotebookLM × Claude｜生成式AI暨醫療產業應用</title>
+<title>U9 · Knowledge Platforms: Gemini, Gemini Notebook &amp; Claude｜生成式AI暨醫療產業應用</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
 </head>
@@ -15,7 +15,7 @@
     <nav>
       <a href="index.html">Home 首頁</a>
       <a href="#s1">1 Gem</a>
-      <a href="#s2">2 NotebookLM</a>
+      <a href="#s2">2 Gemini Notebook</a>
       <a href="#s3">3 Integration</a>
       <a href="#s4">4 Claude</a>
       <a href="#s5">5 Quiz</a>
@@ -26,17 +26,17 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">Unit 9 · NotebookLM/Gemini 2 · HW3 released 作業三釋出</div>
-    <h1>Knowledge Platforms: Gemini × NotebookLM × Claude</h1>
-    <p class="h1-zh">知識管理雙平台：Gemini × NotebookLM 與 Claude</p>
+    <div class="eyebrow">Unit 9 · Gemini Notebook / Gemini 2 · HW3 released 作業三釋出</div>
+    <h1>Knowledge Platforms: Gemini, Gemini Notebook &amp; Claude</h1>
+    <p class="h1-zh">知識管理平台：Gemini、Gemini Notebook 與 Claude</p>
     <div class="bi">
-      <p class="en lead">In Unit 8 you met the tools; in this unit you build the <em>system</em>. On the Google side: package your expertise into a reusable <b>Gem</b>, ground it in your documents with <b>NotebookLM</b>, and let the two sync inside Gemini Notebooks. On the Anthropic side: understand Claude's three working modes — Chat, Code, and Cowork — and how to delegate work to an agentic platform.</p>
-      <p class="zh">單元 8 認識工具，本單元打造<em>系統</em>。Google 這一側：把你的專業封裝成可重用的 <b>Gem</b>、用 <b>NotebookLM</b> 錨定在你的文件上，再讓兩者於 Gemini Notebooks 中同步。Anthropic 這一側：理解 Claude 的三種工作模式——Chat、Code、Cowork——以及怎麼把工作交辦給代理式平台。</p>
+      <p class="en lead">In Unit 8 you met the tools; in this unit you build the <em>system</em>. On the Google side: package your expertise into a reusable <b>Gem</b>, and ground it in your documents with <b>Gemini Notebook</b> (the research assistant formerly called NotebookLM). On the Anthropic side: understand Claude's three working modes — Chat, Code, and Cowork — and how to delegate work to an agentic platform.</p>
+      <p class="zh">單元 8 認識工具，本單元打造<em>系統</em>。Google 這一側：把你的專業封裝成可重用的 <b>Gem</b>、用 <b>Gemini Notebook</b>（前身是 NotebookLM 的研究助理）錨定在你的文件上。Anthropic 這一側：理解 Claude 的三種工作模式——Chat、Code、Cowork——以及怎麼把工作交辦給代理式平台。</p>
     </div>
     <div class="chips">
       <span class="chip">Gemini Gem 客製分身</span>
-      <span class="chip">NotebookLM: source-grounded 來源錨定</span>
-      <span class="chip">Gem × NotebookLM sync 整合</span>
+      <span class="chip">Gemini Notebook（前 NotebookLM）</span>
+      <span class="chip">Source-grounded 來源錨定</span>
       <span class="chip">Claude: Chat / Code / Cowork</span>
     </div>
     <p class="meta">Time: <b>3 hours</b> | <a href="hw.html#hw3">HW3: multimodal creation, due in the first project-presentation week 多模態創作，專題發表第一週截止</a></p>
@@ -76,12 +76,16 @@
     <div id="cp1"></div>
   </section>
 
-  <!-- ============ 2 NotebookLM ============ -->
+  <!-- ============ 2 Gemini Notebook ============ -->
   <section class="unit" id="s2">
-    <div class="sec-label"><span class="sec-num">§2</span><div><h2>NotebookLM: the Research Assistant That Cannot Make Things Up</h2><p class="h2-zh">NotebookLM：不會胡說八道的研究助理</p></div></div>
+    <div class="sec-label"><span class="sec-num">§2</span><div><h2>Gemini Notebook: the Research Assistant That Cannot Make Things Up</h2><p class="h2-zh">Gemini Notebook：不會胡說八道的研究助理</p></div></div>
+    <div class="callout info"><span class="mark">Name change<br>更名須知</span><span>
+      On <b>2026/7/16</b> Google renamed <b>NotebookLM → Gemini Notebook</b>. The "LM" (language model) — opaque to most users — was dropped, and it took on Gemini's blue-purple gradient logo. It stays a <b>research-focused standalone product</b> (30M+ users, from the Project Tailwind lineage) but folds deeper into the Gemini family: you can now create and open notebooks <em>inside the Gemini App</em>, with full two-way sync, and its "safe cloud computer" (run code over your own notebook) is rolling out to all Google AI Pro web users — with Google Search's AI Mode next. <b>Same tool, same source-grounded design — only the name and branding changed</b>; you will still see the old name "NotebookLM" in older materials and at notebooklm.google.com.
+      <span class="zh"><b>2026/7/16</b>，Google 將 <b>NotebookLM 更名為 Gemini Notebook</b>。拿掉了對一般用戶不直觀的「LM」（語言模型），並換上 Gemini 的藍紫漸層 logo。它仍是<b>以研究為核心的獨立產品</b>（3,000 萬＋用戶，源自 Project Tailwind），但更深融入 Gemini 家族：現在可<em>直接在 Gemini App 內</em>建立與開啟筆記本、完整雙向同步，「安全雲端電腦」（在你的筆記本上跑程式分析）正擴大開放給所有 Google AI Pro 網頁版用戶，下一步是 Google 搜尋的 AI Mode。<b>同一個工具、同樣的來源錨定設計——只有名稱與品牌改變</b>；舊教材與 notebooklm.google.com 仍會看到舊名「NotebookLM」。</span>
+    </span></div>
     <div class="bi">
-      <p class="en">NotebookLM is Google's Gemini-powered research assistant with a <b>source-grounded</b> design: it answers <em>only</em> from the sources you upload, and cites them sentence by sentence. That single design choice eliminates the hallucination problem from Unit 1 — and makes it fundamentally different from ChatGPT (broad web knowledge) or Notion (storage and organization).</p>
-      <p class="zh">NotebookLM 是 Google 以 Gemini 打造的研究助理，採<b>來源錨定（source-grounded）</b>設計：<em>只</em>根據你上傳的來源回答，逐句附上引用。這一個設計選擇就解決了第一單元的幻覺問題——也讓它與 ChatGPT（廣泛網路知識）或 Notion（儲存與組織）本質不同。</p>
+      <p class="en">Gemini Notebook is Google's Gemini-powered research assistant with a <b>source-grounded</b> design: it answers <em>only</em> from the sources you upload, and cites them sentence by sentence. That single design choice eliminates the hallucination problem from Unit 1 — and makes it fundamentally different from ChatGPT (broad web knowledge) or Notion (storage and organization).</p>
+      <p class="zh">Gemini Notebook 是 Google 以 Gemini 打造的研究助理，採<b>來源錨定（source-grounded）</b>設計：<em>只</em>根據你上傳的來源回答，逐句附上引用。這一個設計選擇就解決了第一單元的幻覺問題——也讓它與 ChatGPT（廣泛網路知識）或 Notion（儲存與組織）本質不同。</p>
     </div>
 
     <h3>Five highlights <span class="zh">五大亮點</span></h3>
@@ -128,7 +132,7 @@
     <h3>Which tool for which job? <span class="zh">工具怎麼選？</span></h3>
     <div class="ctable-wrap">
       <table class="ctable">
-        <thead><tr><th></th><th>NotebookLM</th><th>ChatGPT</th><th>Claude</th><th>Notion AI</th></tr></thead>
+        <thead><tr><th></th><th>Gemini Notebook</th><th>ChatGPT</th><th>Claude</th><th>Notion AI</th></tr></thead>
         <tbody>
           <tr><td><b>Strength 強項</b></td><td>Multi-document deep reading, audio summaries 多文檔研讀、語音摘要</td><td>Creative writing, image generation 創意寫作、繪圖</td><td>Coding, logical reasoning 程式、邏輯推理</td><td>Notes &amp; project management 筆記與專案管理</td></tr>
           <tr><td><b>Knowledge source 資料來源</b></td><td>Your uploads (no hallucination) 上傳資料（無幻覺）</td><td>Web + training data 網路與訓練資料</td><td>Web + training data 網路與訓練資料</td><td>Your note library 筆記庫</td></tr>
@@ -149,17 +153,17 @@
 
   <!-- ============ 3 Integration ============ -->
   <section class="unit" id="s3">
-    <div class="sec-label"><span class="sec-num">§3</span><div><h2>Gemini Notebooks: When Gem Meets NotebookLM</h2><p class="h2-zh">Gemini Notebooks：當 Gem 遇上 NotebookLM</p></div></div>
+    <div class="sec-label"><span class="sec-num">§3</span><div><h2>When Gem Meets Gemini Notebook</h2><p class="h2-zh">當 Gem 遇上 Gemini Notebook</p></div></div>
     <div class="bi">
-      <p class="en">In April 2026 Google merged the two worlds: <b>Gemini Notebooks</b> puts NotebookLM's source-grounded notebooks directly inside Gemini's sidebar, with <b>two-way sync</b> — upload lecture notes, generate a video overview in NotebookLM tonight, and draft tomorrow's report from the same sources inside Gemini. Binding a <b>Gem to a notebook</b> yields three breakthroughs:</p>
-      <p class="zh">2026 年 4 月，Google 把兩個世界接起來：<b>Gemini Notebooks</b> 讓 NotebookLM 的來源錨定筆記本直接出現在 Gemini 側邊欄，且<b>雙向同步</b>——今晚上傳課堂筆記、在 NotebookLM 生成影片概覽，明天回 Gemini 用同一份資料寫報告大綱。把 <b>Gem 綁定筆記本</b>帶來三大突破：</p>
+      <p class="en">The convergence came in two steps. In <b>April 2026</b> Google merged the two worlds — notebooks appeared directly inside Gemini's sidebar with <b>two-way sync</b> (upload lecture notes, generate a video overview tonight, draft tomorrow's report from the same sources in Gemini). Then the <b>July 2026 rename</b> (NotebookLM → Gemini Notebook, §2) sealed it: the research assistant now lives natively in the Gemini family. Binding a <b>Gem to a notebook</b> yields three breakthroughs:</p>
+      <p class="zh">整合分兩步走。<b>2026 年 4 月</b>，Google 先把兩個世界接起來——筆記本直接出現在 Gemini 側邊欄、<b>雙向同步</b>（今晚上傳課堂筆記、生成影片概覽，明天回 Gemini 用同一份資料寫報告）。接著 <b>2026 年 7 月的更名</b>（NotebookLM → Gemini Notebook，見 §2）一錘定音：這個研究助理如今原生住在 Gemini 家族裡。把 <b>Gem 綁定筆記本</b>帶來三大突破：</p>
     </div>
     <div class="cards2">
       <div class="card"><h4>1 · Expert Gem with a real knowledge base 有真知識庫的專家 Gem</h4>
         <ul><li>The Gem reads every document in the notebook and produces traceable, citable output — role ability fused with a private knowledge base.<span class="zh">Gem 直接讀筆記本所有文件、產出可追溯可引用的內容——「角色能力」與「私人知識庫」深度融合。</span></li></ul>
       </div>
       <div class="card"><h4>2 · Research → analysis → visuals 一條龍</h4>
-        <ul><li>NotebookLM organizes → Gem analyzes → images generate natively: concept maps, flowcharts, data visuals.<span class="zh">NotebookLM 整理 → Gem 分析 → 原生產出概念圖、流程圖、數據視覺化。</span></li></ul>
+        <ul><li>Gemini Notebook organizes → Gem analyzes → images generate natively: concept maps, flowcharts, data visuals.<span class="zh">Gemini Notebook 整理 → Gem 分析 → 原生產出概念圖、流程圖、數據視覺化。</span></li></ul>
       </div>
       <div class="card"><h4>3 · A true digital twin 更像數位分身</h4>
         <ul><li>Bound to a fixed knowledge base, the Gem keeps a consistent professional style and reasoning across tasks — a personal AI thinking system.<span class="zh">綁定固定知識庫後，Gem 長期維持一致的專業風格與推論邏輯——接近「個人 AI 思考系統」。</span></li></ul>
@@ -220,8 +224,8 @@
       <span class="zh">多模態創作：用第 6–9 單元的工具，以健康相關主題產出一張圖像＋一首歌或短片，並記錄提示詞與工具鏈。<b>專題發表第一週</b>截止。詳見作業頁。</span>
     </span></div>
     <div class="callout info"><span class="mark">Hands-on<br>實作場</span><span>
-      Ready to practice? The companion <a href="ws01.html"><b>3-hour workshop: Gemini × NotebookLM for Medical Research</b></a> turns this unit into seven step-by-step labs — PARTS prompts, Deep Research, your own Gem, a literature notebook, and the full research workflow.
-      <span class="zh">想動手了？搭配的 <a href="ws01.html"><b>三小時實作工作坊：Gemini × NotebookLM 於醫療研究的應用</b></a>把本單元化為七個逐步實作——PARTS 提示詞、Deep Research、專屬 Gem、文獻筆記本，以及完整研究工作流。</span>
+      Ready to practice? The companion <a href="ws01.html"><b>3-hour workshop: Gemini × Gemini Notebook for Medical Research</b></a> turns this unit into seven step-by-step labs — PARTS prompts, Deep Research, your own Gem, a literature notebook, and the full research workflow.
+      <span class="zh">想動手了？搭配的 <a href="ws01.html"><b>三小時實作工作坊：Gemini × Gemini Notebook 於醫療研究的應用</b></a>把本單元化為七個逐步實作——PARTS 提示詞、Deep Research、專屬 Gem、文獻筆記本，以及完整研究工作流。</span>
     </span></div>
     <div class="quiz-list" id="quiz"></div>
     <div class="scorebar"><span class="stat" id="q-stat">Answered 0 / 5</span><div class="bar"><div class="fill" id="q-fill"></div></div><span class="score-msg" id="q-msg">Ungraded self-check 不計分自主練習</span></div>
@@ -229,7 +233,7 @@
 
   <nav class="weeknav">
     <a href="u08.html"><span class="dir">← Previous · Unit 8</span>AI-Assisted Research &amp; Writing AI 輔助研究與寫作</a>
-    <a href="ws01.html"><span class="dir">Next · Workshop →</span>Gemini × NotebookLM for Medical Research 醫療研究實作工作坊</a>
+    <a href="ws01.html"><span class="dir">Next · Workshop →</span>Gemini × Gemini Notebook for Medical Research 醫療研究實作工作坊</a>
   </nav>
 
 </main>
@@ -275,8 +279,8 @@ document.addEventListener("DOMContentLoaded", () => {
     exp_zh:"封裝一次、權限分享、全隊輸出一致——正是共享 Gem 的知識傳承用法。"
   });
   initCheckpoint("cp2", {
-    en:"You ask a NotebookLM notebook (holding only cardiology guidelines) for a creative slogan for the hospital marathon. It refuses. Why?",
-    zh:"你問一本只放心臟科指引的 NotebookLM 筆記本：「幫院慶馬拉松想個創意口號」。它拒答了。為什麼？",
+    en:"You ask a Gemini Notebook (holding only cardiology guidelines) for a creative slogan for the hospital marathon. It refuses. Why?",
+    zh:"你問一本只放心臟科指引的 Gemini Notebook：「幫院慶馬拉松想個創意口號」。它拒答了。為什麼？",
     opts:["The free-plan quota ran out 免費額度用完了",
           "Source-grounded design: it cannot answer beyond the uploaded sources 來源錨定設計：來源之外的問題它不回答",
           "Slogans are copyrighted 口號有版權"],
@@ -296,8 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
       exp_zh:"「相關資訊」上傳 PDF／表格／Drive 檔案，讓 Gem 根據私有資料回答——它的最強功能。"
     },
     {
-      en:"NotebookLM cites a source after every sentence. Which earlier concept does this productize?",
-      zh:"NotebookLM 每句話後面都附引用。這是把先前哪個概念產品化？",
+      en:"Gemini Notebook cites a source after every sentence. Which earlier concept does this productize?",
+      zh:"Gemini Notebook 每句話後面都附引用。這是把先前哪個概念產品化？",
       opts:["Chain-of-Thought 思維鏈",
             "RAG — retrieval-augmented, source-grounded answering RAG——檢索增強、來源錨定的回答",
             "Fine-tuning 微調"],
@@ -306,8 +310,8 @@ document.addEventListener("DOMContentLoaded", () => {
       exp_zh:"第一單元知識來源圖第④象限：把參考資料交給模型，讓每個回答都有依據。"
     },
     {
-      en:"Which is a REAL, documented limit of NotebookLM?",
-      zh:"下列哪個是 NotebookLM 實測記載的限制？",
+      en:"Which is a REAL, documented limit of Gemini Notebook?",
+      zh:"下列哪個是 Gemini Notebook 實測記載的限制？",
       opts:["It trains Google's models on your uploads 會拿你的上傳去訓練模型",
             "Notebooks are isolated — you cannot query across notebooks 筆記本彼此獨立，不能跨本查詢",
             "It cannot read PDFs 不能讀 PDF"],
@@ -316,14 +320,14 @@ document.addEventListener("DOMContentLoaded", () => {
       exp_zh:"每本筆記本獨立運作。（隱私恰好相反：Google 承諾上傳資料絕不用於訓練。）"
     },
     {
-      en:"Gemini Notebooks (2026/4) added what key mechanic between Gemini and NotebookLM?",
-      zh:"Gemini Notebooks（2026/4）在 Gemini 與 NotebookLM 之間加入了什麼關鍵機制？",
-      opts:["one-way export 單向匯出",
-            "two-way automatic sync of notebooks 筆記本雙向自動同步",
-            "shared billing 合併計費"],
+      en:"In July 2026 NotebookLM was renamed Gemini Notebook. What actually changed?",
+      zh:"2026 年 7 月 NotebookLM 更名為 Gemini Notebook，實際改變了什麼？",
+      opts:["Its source-grounded design was dropped 拿掉了來源錨定設計",
+            "Mainly name and branding, plus deeper Gemini integration (notebooks inside the Gemini App, two-way sync) 主要是名稱與品牌，並更深整合進 Gemini（可在 Gemini App 內建立、雙向同步）",
+            "It became paid-only 變成純付費"],
       ans:1,
-      exp_en:"Upload once, use in both: generate a video overview in NotebookLM tonight, draft a report from the same sources in Gemini tomorrow.",
-      exp_zh:"上傳一次、兩邊可用：今晚在 NotebookLM 生成影片概覽，明天回 Gemini 用同一份資料寫報告。"
+      exp_en:"Same tool, same source-grounded design: Google dropped the opaque 'LM', gave it the Gemini gradient logo, and folded it into the Gemini App — core features stay free.",
+      exp_zh:"同一個工具、同樣的來源錨定設計：Google 拿掉不直觀的「LM」、換上 Gemini 漸層 logo，並整合進 Gemini App——核心功能仍免費。"
     },
     {
       en:"You need finished edits across a folder of Word and Excel files, done semi-autonomously from a colleague-style brief. Which Claude entry point fits?",

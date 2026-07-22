@@ -26,7 +26,7 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">Unit 8 · NotebookLM/Gemini 1</div>
+    <div class="eyebrow">Unit 8 · Gemini Notebook/Gemini 1</div>
     <h1>AI-Assisted Research &amp; Writing</h1>
     <p class="h1-zh">AI 輔助研究與寫作</p>
     <div class="bi">
@@ -54,7 +54,7 @@
       <button class="filebox ws" data-note="<b>② Find similar papers 找相似論文</b><br><b>Connected Papers</b> draws a similarity graph around one seed paper — the digital version of Citation Pearl Growing 引文滾雪球.<span class='zh'>Connected Papers 以一篇種子論文畫出相似度圖——引文滾雪球法的數位版。</span>"><span class="fb-code">②</span><span class="fb-name">Similar 找相似</span><span class="fb-en">Connected Papers</span></button>
       <button class="filebox ws" data-note="<b>③ Read 讀論文</b><br><b>ChatPDF</b>: upload a PDF, ask it questions. <b>Explainpaper</b>: highlight any confusing passage, get a plain-language explanation.<span class='zh'>ChatPDF：上傳 PDF 直接問。Explainpaper：把看不懂的段落反白，取得白話解釋。</span>"><span class="fb-code">③</span><span class="fb-name">Read 精讀</span><span class="fb-en">ChatPDF · Explainpaper</span></button>
       <button class="filebox ws" data-note="<b>④ Mind map 心智圖</b><br><b>GitMind</b> and <b>Whimsical</b> auto-draft AI mind maps and flowcharts; <b>Markmap</b> turns Markdown outlines into interactive maps.<span class='zh'>GitMind、Whimsical 用 AI 起草心智圖與流程圖；Markmap 把 Markdown 大綱變互動地圖。</span>"><span class="fb-code">④</span><span class="fb-name">Map 畫觀念</span><span class="fb-en">GitMind · Whimsical · Markmap</span></button>
-      <button class="filebox ws" data-note="<b>⑤ Integrate 整合</b><br><b>NotebookLM</b> (source-grounded notes — the star of Unit 9), <b>Perplexity</b> (cited web answers), <b>Napkin.ai</b> (text → visuals), <b>GenApe</b> (multi-tool writing suite).<span class='zh'>NotebookLM（來源錨定筆記——第九單元主角）、Perplexity（附引用的網路答案）、Napkin.ai（文字變視覺圖）、GenApe（多合一寫作套件）。</span>"><span class="fb-code">⑤</span><span class="fb-name">Integrate 整合</span><span class="fb-en">NotebookLM · Perplexity · Napkin</span></button>
+      <button class="filebox ws" data-note="<b>⑤ Integrate 整合</b><br><b>Gemini Notebook</b> (formerly NotebookLM; source-grounded notes — the star of Unit 9), <b>Perplexity</b> (cited web answers), <b>Napkin.ai</b> (text → visuals), <b>GenApe</b> (multi-tool writing suite).<span class='zh'>Gemini Notebook（前 NotebookLM，來源錨定筆記——第九單元主角）、Perplexity（附引用的網路答案）、Napkin.ai（文字變視覺圖）、GenApe（多合一寫作套件）。</span>"><span class="fb-code">⑤</span><span class="fb-name">Integrate 整合</span><span class="fb-en">Gemini Notebook · Perplexity · Napkin</span></button>
       <button class="filebox ws" data-note="<b>⑥ Present 簡報</b><br><b>Gamma</b> generates a slide deck from an outline or document — then you re-design and fact-check before presenting.<span class='zh'>Gamma 從大綱或文件直接生成簡報——上台前再由你重新排版並查核事實。</span>"><span class="fb-code">⑥</span><span class="fb-name">Present 簡報</span><span class="fb-en">Gamma</span></button>
     </div>
     <div class="filedetail" id="ws-note"><b>Click a station.</b> 點擊站點看工具細節。</div>
@@ -124,8 +124,8 @@
   <section class="unit" id="s4">
     <div class="sec-label"><span class="sec-num">§4</span><div><h2>Integrate the Notes, Present the Story</h2><p class="h2-zh">整合筆記、說出故事</p></div></div>
     <div class="cards2">
-      <div class="card"><h4>NotebookLM ⭐</h4>
-        <ul><li>Source-grounded research assistant: answers ONLY from your uploaded documents, with citations. Full deep-dive in the next unit (<a href="u09.html">Unit 9</a>).<span class="zh">來源錨定的研究助理：只根據你上傳的文件回答並附引用。下一單元（第九單元）完整深入。</span></li></ul>
+      <div class="card"><h4>Gemini Notebook ⭐</h4>
+        <ul><li>Source-grounded research assistant (renamed from <b>NotebookLM</b> on 2026/7/16): answers ONLY from your uploaded documents, with citations. Full deep-dive in the next unit (<a href="u09.html">Unit 9</a>).<span class="zh">來源錨定的研究助理（2026/7/16 由 <b>NotebookLM</b> 更名）：只根據你上傳的文件回答並附引用。下一單元（第九單元）完整深入。</span></li></ul>
       </div>
       <div class="card"><h4>Perplexity</h4>
         <ul><li>Web answers with inline citations — a search engine that shows its work.<span class="zh">附行內引用的網路答案——會「秀出計算過程」的搜尋引擎。</span></li></ul>
@@ -246,10 +246,10 @@ document.addEventListener("DOMContentLoaded", () => {
       exp_zh:"反白→解釋，程度可調。ChatPDF 則補上整份文件的問答。"
     },
     {
-      en:"What makes NotebookLM different from asking ChatGPT about your papers?",
-      zh:"用 NotebookLM 和直接問 ChatGPT 讀論文，差在哪？",
-      opts:["NotebookLM answers only from your uploaded sources, with citations NotebookLM 只根據你上傳的來源回答並附引用",
-            "NotebookLM is faster 比較快",
+      en:"What makes Gemini Notebook (formerly NotebookLM) different from asking ChatGPT about your papers?",
+      zh:"用 Gemini Notebook（前 NotebookLM）和直接問 ChatGPT 讀論文，差在哪？",
+      opts:["Gemini Notebook answers only from your uploaded sources, with citations Gemini Notebook 只根據你上傳的來源回答並附引用",
+            "It is faster 比較快",
             "There is no difference 沒有差別"],
       ans:0,
       exp_en:"Source-grounded design: scenario ④ (RAG) from Unit 1's knowledge map, productized. Full treatment in Unit 9.",
